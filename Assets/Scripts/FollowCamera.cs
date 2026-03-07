@@ -22,4 +22,6 @@ public class FollowCamera : MonoBehaviour
         Quaternion targetRotation = target.rotation;
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * turnSpeed);
     }
+
+   
 }

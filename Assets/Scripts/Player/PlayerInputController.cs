@@ -71,9 +71,14 @@ namespace Player
             _motion = value.Get<Vector2>();
         }
 
-        public void OnJump()
+        public void OnJump(InputValue value)
         {
-            jumping = true;
+            jumping = value.isPressed;
+        }
+        
+        private void OnAttack(InputValue value)
+        {
+            _animator.SetBool("dance", value.isPressed);
         }
     }
 }
