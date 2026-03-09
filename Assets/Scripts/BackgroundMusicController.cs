@@ -39,7 +39,7 @@ public class BackgroundMusicController : MonoBehaviour
         SetupClips();
 
         // For testing; should be done dynamically
-        LoadTrack("TUTORIAL");
+        LoadTrack("MAIN_MENU");
         TogglePlayPause();
     }
 
