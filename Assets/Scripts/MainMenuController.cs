@@ -18,7 +18,6 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        Debug.Log("Hello?");
         // TODO: Should probably load the tutorial?
         SceneManager.LoadScene("Scenes/Blank");
         Time.timeScale = 1f;
@@ -42,7 +41,6 @@ public class MainMenuController : MonoBehaviour
 
     public void QuitGame()
     {
-        Debug.Log("Hello?");
 #if UNITY_EDITOR
 UnityEditor.EditorApplication.isPlaying = false;
 #else
