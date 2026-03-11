@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor;
 using UnityEngine;
 
 [RequireComponent(typeof(AudioSource))]
@@ -17,7 +16,7 @@ public class BackgroundMusicController : MonoBehaviour
     private const int BASE_FREQ = 44100;
     private const int BASE_CHANNELS = 2;
     private const int BASE_SPLIT_SAMPLE_SIZE = 2205;
-    private const float BEAT_THRESHOLD = 0.1f; 
+    private const float BEAT_THRESHOLD = 0.1f;
 
     private struct BPMMatchData
     {
@@ -49,7 +48,7 @@ public class BackgroundMusicController : MonoBehaviour
         if (m_AudioSource.isPlaying)
         {
             timeCounter += Time.deltaTime;
-        } 
+        }
 
         onBeat = CheckOnBeat();
 
@@ -63,8 +62,8 @@ public class BackgroundMusicController : MonoBehaviour
 
     private void SetupClips()
     {
-        backgroundMusicMap.Add("MAIN_MENU", "Assets/AudioClips/Ether_Disco.mp3");
-        backgroundMusicMap.Add("TUTORIAL", "Assets/AudioClips/Juniper.mp3");
+        backgroundMusicMap.Add("MAIN_MENU", "AudioClips/Ether_Disco");
+        backgroundMusicMap.Add("TUTORIAL", "AudioClips/Juniper");
 
         // TODO: Maybe add sanity checking for all AudioClips?
     }
@@ -72,7 +71,7 @@ public class BackgroundMusicController : MonoBehaviour
     // Should be called when a music change is needed.
     public void LoadTrack(string key)
     {
-        m_AudioSource.clip = (AudioClip) AssetDatabase.LoadAssetAtPath(backgroundMusicMap[key], typeof(AudioClip));
+        m_AudioSource.clip = Resources.Load<AudioClip>(backgroundMusicMap[key]);
         nowPlaying = m_AudioSource.clip;
         computedBPM = AnalyzeBPM();
         cycleLength = 1f / (computedBPM/60);
