@@ -18,8 +18,7 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        // TODO: Should probably load the tutorial?
-        SceneManager.LoadScene("Scenes/Blank");
+        SceneManager.LoadScene("Scenes/BasicCity");
         Time.timeScale = 1f;
     }
 
