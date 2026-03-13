@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(AudioSource))]
 public class BackgroundMusicController : MonoBehaviour
@@ -9,6 +11,9 @@ public class BackgroundMusicController : MonoBehaviour
     public AudioClip nowPlaying;
     public bool onBeat;
     public Dictionary<string, string> backgroundMusicMap = new();
+    public GameObject rhythmPanel;
+    public GameObject rhythmMidpoint;
+    public GameObject rhythmIndicatorPrefab;
 
     private const int MIN_BPM = 60;
     private const int MAX_BPM = 180;
@@ -27,9 +32,10 @@ public class BackgroundMusicController : MonoBehaviour
     private AudioSource m_AudioSource;
     private int computedBPM;
     private float cycleLength;
-    private double timeCounter = 0;
+    private float timeCounter = 0;
+    private readonly GameObject[] indicators;
 
-    private static BPMMatchData[] bpmData = new BPMMatchData[(MAX_BPM - MIN_BPM)/BPM_RESOLUTION + 1];
+    private static BPMMatchData[] bpmData = new BPMMatchData[(MAX_BPM - MIN_BPM) / BPM_RESOLUTION + 1];
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -74,7 +80,7 @@ public class BackgroundMusicController : MonoBehaviour
         m_AudioSource.clip = Resources.Load<AudioClip>(backgroundMusicMap[key]);
         nowPlaying = m_AudioSource.clip;
         computedBPM = AnalyzeBPM();
-        cycleLength = 1f / (computedBPM/60);
+        cycleLength = 1f / (computedBPM / 60);
     }
 
     private void TogglePlayPause()
@@ -112,7 +118,29 @@ public class BackgroundMusicController : MonoBehaviour
 
     private void UpdateUI()
     {
-        // TODO: Indicate to the player when the next beat is coming
+        if (nowPlaying == null)
+        {
+            return;
+        }
+
+        float currentValue = cycleLength - timeCounter;
+        float panelWidth = ((RectTransform) rhythmPanel.transform).rect.width;
+
+        while (currentValue < 2.5)
+        {
+            GameObject left = Instantiate(rhythmIndicatorPrefab, rhythmMidpoint.transform);
+            GameObject right = Instantiate(rhythmIndicatorPrefab, rhythmMidpoint.transform);
+
+            left.transform.localPosition = new Vector3(0,0,0);
+            left.transform.position -= new Vector3(currentValue / 5f * panelWidth, 0, 0);
+            right.transform.localPosition = new Vector3(0,0,0);
+            right.transform.position += new Vector3(currentValue / 5f * panelWidth, 0, 0);
+
+            currentValue += cycleLength;
+
+            Destroy(left, 0.05f);
+            Destroy(right, 0.05f);
+        }
     }
 
     // Much of the below is adapted from https://github.com/westhillapps/UniBpmAnalyzer
