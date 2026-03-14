@@ -72,7 +72,7 @@ namespace Player
             // Stop all player motion when talking to something
             if (talking)
             {
-                _motion = Vector2.zero;
+                move = Vector2.zero;
                 jumping = false;
             }
 
