@@ -3,15 +3,13 @@ using UnityEngine.AI;
 
 public class Projectile : MonoBehaviour
 {
-    public bool is_parryable;
     public bool parryed;
     public bool enemy_immune = true;
     private EnemyMovement parent;
     private float projectile_expire = 5f;
     private float expire_remaining;
+
     private int parry_speed = 8;
-
-
     private int target_waypoint = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
