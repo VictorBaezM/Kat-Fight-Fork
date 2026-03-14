@@ -392,7 +392,7 @@ GameObject:
   m_Component:
   - component: {fileID: 97049129}
   - component: {fileID: 97049131}
-  - component: {fileID: 97049130}
+  - component: {fileID: 97049132}
   m_Layer: 0
   m_Name: PickupObject
   m_TagString: Untagged
@@ -417,20 +417,6 @@ Transform:
   - {fileID: 655997977}
   m_Father: {fileID: 1327410401}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &97049130
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 97049128}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d06e92997f1c841cd9acd303461875ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  promptCanvas: {fileID: 655997976}
-  dialogueCanvas: {fileID: 0}
 --- !u!135 &97049131
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -452,6 +438,20 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.25
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &97049132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97049128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6ae8abd333f4e268beb35a534d3e6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  promptCanvas: {fileID: 655997976}
+  itemName: Catnip
 --- !u!1 &202550378
 GameObject:
   m_ObjectHideFlags: 0
@@ -2707,7 +2707,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &655997977
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5307,7 +5307,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1574479639
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7409,7 +7409,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '[E] PICK UP'
+  m_text: '[E] Catnip'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

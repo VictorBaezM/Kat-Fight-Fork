@@ -6,6 +6,8 @@ public class PromptScript : MonoBehaviour, InterfaceInteractable
     [SerializeField] private GameObject promptCanvas;
     [SerializeField] private GameObject dialogueCanvas;
 
+    private PlayerInputController playerInput;
+
     private void Start()
     {   
         if (promptCanvas == null)
@@ -24,7 +26,7 @@ public class PromptScript : MonoBehaviour, InterfaceInteractable
         {
             promptCanvas.SetActive(true);
 
-            var playerInput = other.GetComponent<PlayerInputController>();
+            playerInput = other.GetComponent<PlayerInputController>();
             if (playerInput != null)
             {
                 playerInput.SetInteractable(this);
@@ -39,10 +41,10 @@ public class PromptScript : MonoBehaviour, InterfaceInteractable
             promptCanvas.SetActive(false);
             dialogueCanvas.SetActive(false);
 
-            var playerInput = other.GetComponent<PlayerInputController>();
+            playerInput = other.GetComponent<PlayerInputController>();
             if (playerInput != null)
             {
-                playerInput.SetInteractable(this);
+                playerInput.ClearInteractable();
             }
         }
     }
