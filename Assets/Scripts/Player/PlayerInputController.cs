@@ -164,5 +164,15 @@ namespace Player
         {
             _currentInteractable = null;
         }
+        
+        
+        // private void OnTriggerEnter(Collider other)
+        // {
+        //     Debug.Log(other.ToString());
+        //     if (other.gameObject.CompareTag("Projectile"))
+        //     {
+        //         Debug.Log("I am hit!");
+        //     }
+        // }
     }
 }
