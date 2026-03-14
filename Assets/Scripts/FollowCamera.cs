@@ -1,29 +1,60 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class FollowCamera : MonoBehaviour
 {
-    public Transform target; // Reference to the player/target object
+    [Header("References")]
+    [SerializeField] private Transform playerHead;
     private Vector3 offset; // The initial distance from the camera to the target
-    private float turnSpeed = 2f;
+    // private float turnSpeed = 2f;
 
-    private Quaternion rotationOffset;
+    // [Header("Settings")]
+    // [SerializeField] private float mouseSensitivity = 0.15f;
+    // [SerializeField] private float stickSensitivity = 120f;
+    // [SerializeField] private float minPitch = -80f;
+    // [SerializeField] private float maxPitch =  80f;
+    // [SerializeField] private float mouseSpeed = 2f;
+    //
 
-    // Start is called before the first frame update
-    private void Start()
+    private float _yaw;
+    private float _pitch;
+
+    // private InputActionMap map;
+    // private InputAction lookAction;
+
+    void Start()
     {
-        // Calculate the initial offset between the camera and the target
-        offset = transform.position - target.position;
-        rotationOffset = Quaternion.Euler(15, 0, 0); // desired downward tilt
+        offset = transform.position - playerHead.position;
+        Cursor.lockState = CursorLockMode.Locked;
+
+        // // Initialize from current angles so camera doesn't snap on start
+        // _yaw   = transform.eulerAngles.y;
+        // _pitch = transform.eulerAngles.x;
+        //
+        // map = new InputActionMap("Follow Camera");
+        //
+        // lookAction = map.AddAction("look", type: InputActionType.Value);
+        // lookAction.AddBinding("<Gamepad>/rightStick");
+        // lookAction.AddBinding("<Mouse>/delta");
+        // lookAction.Enable();
     }
 
-    // LateUpdate is called once per frame, after all Update functions
+    
     private void LateUpdate()
     {
-        // Set the camera's position to the target's position plus the original offset
-        transform.position = target.position + offset;
-
-        Quaternion targetRotation = target.rotation * rotationOffset;
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * turnSpeed);
+        // bool isMouse = Mouse.current != null &&
+        //                Mouse.current.delta.ReadValue() != Vector2.zero;
+        //
+        // float scale = isMouse ? mouseSensitivity : stickSensitivity * Time.deltaTime;
+        //
+        // _yaw   += lookAction.ReadValue<Vector2>().x * scale;
+        // _pitch -= lookAction.ReadValue<Vector2>().y * scale;
+        // _pitch  = Mathf.Clamp(_pitch, minPitch, maxPitch);
+        //
+        // // Build a rotation from yaw and pitch
+        // Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
+        
+        transform.position = playerHead.position + offset;
+        transform.rotation = playerHead.rotation;
     }
-
 }
