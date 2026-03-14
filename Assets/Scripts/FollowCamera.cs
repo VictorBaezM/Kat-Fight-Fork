@@ -55,6 +55,6 @@ public class FollowCamera : MonoBehaviour
         // Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
         
         transform.position = playerHead.position + offset;
-        transform.rotation = playerHead.rotation;
+        // transform.rotation = playerHead.rotation;
     }
 }

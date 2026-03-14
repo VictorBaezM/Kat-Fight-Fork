@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -15,18 +17,24 @@ namespace Player
         [SerializeField] private float gravityValue = -9.81f;
         [SerializeField] private float jumpHeight = 1.5f;
         [SerializeField] private GameObject musicController;
+        private Transform _camera;
+        private Vector2 _smoothedMotion;
 
 
         private Animator _animator;
-        private Vector2 _motion;
         private CharacterController _characterController;
         private BackgroundMusicController _backgroundMusicController;
 
         private bool jumping;
         private bool grounded;
         private bool dancing;
-        private Vector2 targetDirection;
         private Vector3 playerVelocity;
+        private float rotationSpeed = 100f;
+
+
+        private Vector2 look;
+        private Vector2 move;
+
 
         // talking state. NOTE: probably better way to do this with state machines? Like Exploring, Fighting, Talking instead
         public bool talking { get; set; } = false;
@@ -40,7 +48,24 @@ namespace Player
             _characterController = GetComponent<CharacterController>();
             _backgroundMusicController = musicController.GetComponent<BackgroundMusicController>();
             _animator.applyRootMotion = true;
+            _camera = transform.Find("PlayerCam");
         }
+
+        private void OnMove(InputValue value)
+        {
+            move = value.Get<Vector2>();
+        }
+
+        private void OnLook(InputValue value)
+        {
+            look = value.Get<Vector2>();
+        }
+
+        public void OnJump(InputValue value)
+        {
+            jumping = value.isPressed;
+        }
+
 
         private void Update()
         {   
@@ -54,6 +79,8 @@ namespace Player
             var state = _animator.GetCurrentAnimatorStateInfo(0);
             dancing = state.IsTag("Dance");
             grounded = _characterController.isGrounded;
+
+
             if (grounded && playerVelocity.y < 0f)
             {
                 playerVelocity.y = -2f;
@@ -66,43 +93,33 @@ namespace Player
 
             playerVelocity.y += gravityValue * Time.deltaTime;
 
-            _animator.SetFloat("vely", _motion.y);
-            _animator.SetFloat("velx", _motion.x);
-            _animator.SetBool("falling", !grounded);
+            var isFalling = !grounded && playerVelocity.y < -2.0f && !jumping; // Only "fall" if moving down
+
+            var finalMove = Vector3.zero;
+            if (true)
+            {
+                // handle moving relative to where the player is "looking"
+                var localMove = new Vector3(move.x, 0, move.y);
+                finalMove = transform.TransformDirection(localMove);
+                finalMove *= playerSpeed;
+                _animator.SetFloat("velx", move.x);
+                _animator.SetFloat("vely", move.y);
+            }
+            else
+            {
+                _animator.SetFloat("velx", 0f);
+                _animator.SetFloat("vely", 0f);
+            }
+            
+            finalMove.y = playerVelocity.y;
+            
+            _characterController.Move(finalMove * Time.deltaTime);
+
+            transform.Rotate(0, look.x * rotationSpeed * Time.deltaTime, 0f);
+            
+            _animator.SetBool("falling", isFalling);
             _animator.SetBool("jumping", jumping);
-
-            var pitch = targetDirection.y * Time.deltaTime;
-            pitch = Math.Clamp(pitch, -80f, 80f);
-            var yaw = targetDirection.x * Time.deltaTime;
-
-            transform.rotation = Quaternion.Euler(pitch, yaw, 0);
-
-
             jumping = false;
-        }
-
-        private void OnAnimatorMove()
-        {
-            var rootMotion = _animator.deltaPosition;
-            rootMotion *= playerSpeed;
-            rootMotion.y = playerVelocity.y * Time.deltaTime;
-
-            _characterController.Move(rootMotion);
-        }
-
-        public void OnMove(InputValue value)
-        {
-            _motion = value.Get<Vector2>();
-        }
-
-        public void OnJump(InputValue value)
-        {
-            jumping = value.isPressed;
-        }
-
-        public void OnLook(InputValue value)
-        {
-            targetDirection = value.Get<Vector2>();
         }
 
         IEnumerator StopDancing()
@@ -110,6 +127,14 @@ namespace Player
             yield return new WaitWhile(() => _animator.GetCurrentAnimatorStateInfo(0).IsName("StartDance"));
             yield return new WaitForSeconds(3f);
             _animator.SetBool("dance", false);
+        }
+
+        private void OnAnimatorMove()
+        {
+            var rootMotion = _animator.deltaPosition;
+            var finalMove = transform.TransformDirection(rootMotion);
+
+            _characterController.Move(finalMove);
         }
 
         private void OnAttack(InputValue value)
