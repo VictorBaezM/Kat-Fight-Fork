@@ -2,14 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.UI;
 
 [RequireComponent(typeof(AudioSource))]
 public class BackgroundMusicController : MonoBehaviour
 {
+    // Should be used to calculate how much score a player is given for a given parry
+    public enum BeatAccuracyMultiplier
+    {
+        Bad = 0,
+        Okay = 1,
+        Good = 2,
+        Perfect = 4
+    }
     public AudioClip nowPlaying;
-    public bool onBeat;
+    public BeatAccuracyMultiplier onBeat;
     public Dictionary<string, string> backgroundMusicMap = new();
     public GameObject rhythmPanel;
     public GameObject rhythmMidpoint;
@@ -95,22 +101,33 @@ public class BackgroundMusicController : MonoBehaviour
         }
     }
 
-    private bool CheckOnBeat()
+    private BeatAccuracyMultiplier CheckOnBeat()
     {
-        bool checkVal = false;
+        BeatAccuracyMultiplier checkVal = BeatAccuracyMultiplier.Bad;
+        float progress = timeCounter / cycleLength;
 
-        if (timeCounter / cycleLength < BEAT_THRESHOLD)
+        if (progress < BEAT_THRESHOLD || progress > 1 - BEAT_THRESHOLD)
         {
-            checkVal = true;
+            checkVal = BeatAccuracyMultiplier.Perfect;
         }
-        else if (timeCounter / cycleLength > (1 - BEAT_THRESHOLD))
+        else if (progress < BEAT_THRESHOLD * 2 || progress > 1 - BEAT_THRESHOLD * 2)
         {
-            checkVal = true;
+            checkVal = BeatAccuracyMultiplier.Good;
         }
-
+        else if (progress < BEAT_THRESHOLD * 3 || progress > 1 - BEAT_THRESHOLD * 3)
+        {
+            checkVal = BeatAccuracyMultiplier.Okay;
+        }
         if (checkVal != onBeat)
         {
-            Debug.Log("We are now " + (checkVal ? "ON beat" : "OFF beat"));
+            if ((int)checkVal > 0)
+            {
+                Debug.Log("We are ON beat, score multiplier " + checkVal);
+            }
+            else
+            {
+                Debug.Log("We are OFF beat");
+            }
         }
 
         return checkVal;
@@ -124,16 +141,16 @@ public class BackgroundMusicController : MonoBehaviour
         }
 
         float currentValue = cycleLength - timeCounter;
-        float panelWidth = ((RectTransform) rhythmPanel.transform).rect.width;
+        float panelWidth = ((RectTransform)rhythmPanel.transform).rect.width;
 
         while (currentValue < 2.5)
         {
             GameObject left = Instantiate(rhythmIndicatorPrefab, rhythmMidpoint.transform);
             GameObject right = Instantiate(rhythmIndicatorPrefab, rhythmMidpoint.transform);
 
-            left.transform.localPosition = new Vector3(0,0,0);
+            left.transform.localPosition = new Vector3(0, 0, 0);
             left.transform.position -= new Vector3(currentValue / 5f * panelWidth, 0, 0);
-            right.transform.localPosition = new Vector3(0,0,0);
+            right.transform.localPosition = new Vector3(0, 0, 0);
             right.transform.position += new Vector3(currentValue / 5f * panelWidth, 0, 0);
 
             currentValue += cycleLength;
