@@ -1,7 +1,7 @@
 using UnityEngine;
 using Player;
 
-public class PromptText : MonoBehaviour, InterfaceInteractable
+public class PromptScript : MonoBehaviour, InterfaceInteractable
 {
     public GameObject promptCanvas;
     public GameObject dialogueCanvas;
