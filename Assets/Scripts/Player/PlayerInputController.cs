@@ -27,6 +27,9 @@ namespace Player
         private bool grounded;
         private Vector3 playerVelocity;
 
+        // Whatever the player is standing next to
+        private InterfaceInteractable _currentInteractable;
+
         private void Awake()
         {
             _animator = GetComponent<Animator>();
@@ -79,6 +82,25 @@ namespace Player
         private void OnAttack(InputValue value)
         {
             _animator.SetBool("dance", value.isPressed);
+        }
+
+        public void OnInteract(InputValue value)
+        {
+            if (value.isPressed && _currentInteractable != null)
+            {
+                _currentInteractable.Interact();
+            }
+        }
+
+        // Methods for OBJECTS to register themselves
+        public void SetInteractable(InterfaceInteractable interactable)
+        {
+            _currentInteractable = interactable;
+        }
+
+        public void ClearInteractable()
+        {
+            _currentInteractable = null;
         }
     }
 }
