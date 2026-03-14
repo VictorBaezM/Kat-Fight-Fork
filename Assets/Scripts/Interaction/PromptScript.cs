@@ -3,11 +3,10 @@ using Player;
 
 public class PromptScript : MonoBehaviour, InterfaceInteractable
 {
-    public GameObject promptCanvas;
-    public GameObject dialogueCanvas;
+    [SerializeField] private GameObject promptCanvas;
+    [SerializeField] private GameObject dialogueCanvas;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {   
         if (promptCanvas == null)
             Debug.LogError("No prompt UI set!");
@@ -19,7 +18,7 @@ public class PromptScript : MonoBehaviour, InterfaceInteractable
         dialogueCanvas.SetActive(false);
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
@@ -33,7 +32,7 @@ public class PromptScript : MonoBehaviour, InterfaceInteractable
         }
     }
 
-    void OnTriggerExit(Collider other)
+    private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
         {

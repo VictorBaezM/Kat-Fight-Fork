@@ -27,6 +27,9 @@ namespace Player
         private bool grounded;
         private Vector3 playerVelocity;
 
+        // talking state. NOTE: probably better way to do this with state machines? Like Exploring, Fighting, Talking instead
+        public bool talking { get; set; } = false;
+
         // Whatever the player is standing next to
         private InterfaceInteractable _currentInteractable;
 
@@ -37,7 +40,15 @@ namespace Player
         }
 
         private void Update()
-        {
+        {   
+
+            // Stop all player motion when talking to something
+            if (talking)
+            {
+                _motion = Vector2.zero;
+                jumping = false;
+            }
+
             grounded = _characterController.isGrounded;
             if (grounded && playerVelocity.y < 0f)
             {
