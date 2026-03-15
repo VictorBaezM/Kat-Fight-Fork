@@ -22,6 +22,7 @@ namespace Player
         private static readonly int Vely = Animator.StringToHash("vely");
         private static readonly int Velx = Animator.StringToHash("velx");
         private static readonly int Death = Animator.StringToHash("death");
+        private static readonly int Hit = Animator.StringToHash("hit");
 
         [SerializeField] private float playerSpeed = 5.0f;
         [SerializeField] private float gravityValue = -9.81f;
@@ -33,64 +34,34 @@ namespace Player
         [SerializeField] private GameObject playerCamera;
 
 
-        public int Health { get; private set; }
+        [SerializeField] private bool kill;
+        private Vector3 _airVelocity;
 
         [Header("Components")] private Animator _animator;
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
-        private CharacterController _characterController;
         private CapsuleCollider _capsuleCollider;
-        private CinemachineCamera _danceCamera;
-        private CinemachineCamera _playerCamera;
+        private CharacterController _characterController;
 
         // Whatever the player is standing next to
         private InterfaceInteractable _currentInteractable;
+        private CinemachineCamera _danceCamera;
         private bool _dancing;
+        private bool _dead;
         private bool _grounded;
         private bool _jumping;
-        private bool _dead;
         private Vector2 _look;
         private Vector2 _move;
+        private CinemachineCamera _playerCamera;
         private Vector3 _playerVelocity = Vector3.zero;
         private Vector2 _smoothedMotion;
-        private Vector3 _airVelocity;
 
 
-        [SerializeField] private bool kill;
+        public int Health { get; private set; }
 
         // talking state. NOTE: probably better way to do this with state machines?
         // Like Exploring, Fighting, Talking instead
         public bool Talking { get; set; } = false;
-
-        public void Kill()
-        {
-            _dead = true;
-            Health = 0;
-            PlayDeathSound();
-            _characterController.enabled = false;
-            _capsuleCollider.enabled = true;
-            _animator.SetTrigger(Death);
-        }
-
-        IEnumerator ToggleDanceCam()
-        {
-            yield return null; 
-    
-            yield return new WaitWhile(() => _dancing || _animator.IsInTransition(0)); 
-            
-            _playerCamera.Priority = 10;
-            _danceCamera.Priority = 5;
-        }
-
-        private void Dance(int level)
-        {
-            _animator.SetTrigger(DanceTrigger);
-            _animator.SetInteger(DanceLevel, level);
-            _dancing = true;
-            _playerCamera.Priority = 5;
-            _danceCamera.Priority = 10;
-            StartCoroutine(ToggleDanceCam());
-        }
 
         private void Awake()
         {
@@ -122,15 +93,10 @@ namespace Player
             }
 
             var state = _animator.GetCurrentAnimatorStateInfo(0);
-            if (state.IsTag("Dance")) 
-            {
+            if (state.IsTag("Dance"))
                 _dancing = true;
-            }
-            else if (!_animator.IsInTransition(0)) 
-            {
-                _dancing = false;
-            }
-            
+            else if (!_animator.IsInTransition(0)) _dancing = false;
+
             _grounded = _characterController.isGrounded;
 
 
@@ -183,7 +149,10 @@ namespace Player
             }
 
             finalMove.y = _playerVelocity.y;
-            _characterController.Move(finalMove * Time.deltaTime);
+            if (_characterController.enabled)
+            {
+                _characterController.Move(finalMove * Time.deltaTime);
+            }
 
             transform.Rotate(0, _look.x * RotationSpeed * Time.deltaTime, 0f);
             _animator.SetBool(Falling, isFalling);
@@ -200,28 +169,54 @@ namespace Player
                 var finalMove = transform.TransformDirection(rootMotion) * playerSpeed;
 
                 finalMove.y = _playerVelocity.y;
-                _characterController.Move(finalMove * Time.deltaTime);
+                if (_characterController.enabled)
+                {
+                    _characterController.Move(finalMove * Time.deltaTime);
+                }
             }
+        }
+
+        public void Kill()
+        {
+            _dead = true;
+            Health = 0;
+            PlayDeathSound();
+            _characterController.enabled = false;
+            _capsuleCollider.enabled = true;
+            _animator.SetTrigger(Death);
+        }
+
+        private IEnumerator ToggleDanceCam()
+        {
+            yield return null;
+
+            yield return new WaitWhile(() => _dancing || _animator.IsInTransition(0));
+
+            _playerCamera.Priority = 10;
+            _danceCamera.Priority = 5;
+        }
+
+        private void Dance(int level)
+        {
+            _animator.SetTrigger(DanceTrigger);
+            _animator.SetInteger(DanceLevel, level);
+            _dancing = true;
+            _playerCamera.Priority = 5;
+            _danceCamera.Priority = 10;
+            StartCoroutine(ToggleDanceCam());
         }
 
         private void OnMove(InputValue value)
         {
             if (_grounded && !_dead) // we can't move through the air like we can on ground
-            {
                 _move = value.Get<Vector2>();
-            }
             else
-            {
                 _move = Vector2.zero;
-            }
         }
 
         private void OnLook(InputValue value)
         {
-            if (!_dancing && _grounded && !_dead)
-            {
-                _look = value.Get<Vector2>();
-            }
+            if (!_dancing && _grounded && !_dead) _look = value.Get<Vector2>();
         }
 
         public void OnJump(InputValue value)
@@ -234,18 +229,13 @@ namespace Player
 
         private void PlayFootStep()
         {
-            if (!_audioSource.isPlaying && _audioSource.resource != footstep)
-            {
-                _audioSource.PlayOneShot(footstep, 0.5f);
-            }
+            if (!_audioSource.isPlaying && _audioSource.resource != footstep) _audioSource.PlayOneShot(footstep, 0.5f);
         }
 
         private void PlayDeathSound()
         {
             if (!_audioSource.isPlaying && _audioSource.resource != footstep)
-            {
                 _audioSource.PlayOneShot(deathSound, 0.5f);
-            }
         }
 
         private void OnAttack(InputValue value)
@@ -281,14 +271,34 @@ namespace Player
             _currentInteractable = null;
         }
 
+        void TakeOnDamange(int damage = 10)
+        {
+            if (_dead) return;
+            
+            Health -= damage;
+            
+            _animator.SetTrigger(Hit);
+            
+            if (Health <= 0)
+            {
+                Kill();
+            }
+        }
 
-        // private void OnTriggerEnter(Collider other)
-        // {
-        //     Debug.Log(other.ToString());
-        //     if (other.gameObject.CompareTag("Projectile"))
-        //     {
-        //         Debug.Log("I am hit!");
-        //     }
-        // }
+        public void OnTriggerEnter(Collider hit)
+        {
+            if (hit.gameObject.CompareTag("Projectile"))
+            {
+                var projectile = hit.gameObject.GetComponent<Projectile>();
+                if (_dancing && projectile != null)
+                {
+                   projectile.Parry();
+                }
+                else
+                {
+                    TakeOnDamange();
+                }
+            }
+        }
     }
 }

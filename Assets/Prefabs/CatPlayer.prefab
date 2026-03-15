@@ -949,7 +949,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7362d5a2f8ea3347bfcc808a1e9290e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  FocusTarget: 1
+  FocusTarget: 2
   CustomTarget: {fileID: 0}
   FocusDepthOffset: 3.38
   Damping: 3.98
