@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,36 +10,45 @@ namespace Player
     [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(AudioSource))]
-    public class PlayerInputController : MonoBehaviour
+    [RequireComponent(typeof(CapsuleCollider))]
+    public class PlayerController : MonoBehaviour
     {
         private const float RotationSpeed = 100f;
 
         private static readonly int DanceLevel = Animator.StringToHash("danceLevel");
-        private static readonly int Dance = Animator.StringToHash("dance");
+        private static readonly int DanceTrigger = Animator.StringToHash("dance");
         private static readonly int Jumping = Animator.StringToHash("jumping");
         private static readonly int Falling = Animator.StringToHash("falling");
         private static readonly int Vely = Animator.StringToHash("vely");
         private static readonly int Velx = Animator.StringToHash("velx");
+        private static readonly int Death = Animator.StringToHash("death");
 
         [SerializeField] private float playerSpeed = 5.0f;
         [SerializeField] private float gravityValue = -9.81f;
         [SerializeField] private float jumpHeight = 1.5f;
         [SerializeField] private GameObject musicController;
         [SerializeField] private AudioClip footstep;
+        [SerializeField] private AudioClip deathSound;
+        [SerializeField] private GameObject danceCamera;
+        [SerializeField] private GameObject playerCamera;
 
-        private Animator _animator;
+
+        public int Health { get; private set; }
+
+        [Header("Components")] private Animator _animator;
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
         private CharacterController _characterController;
+        private CapsuleCollider _capsuleCollider;
+        private CinemachineCamera _danceCamera;
+        private CinemachineCamera _playerCamera;
 
         // Whatever the player is standing next to
         private InterfaceInteractable _currentInteractable;
         private bool _dancing;
-
         private bool _grounded;
-
         private bool _jumping;
-
+        private bool _dead;
         private Vector2 _look;
         private Vector2 _move;
         private Vector3 _playerVelocity = Vector3.zero;
@@ -45,20 +56,64 @@ namespace Player
         private Vector3 _airVelocity;
 
 
-        // talking state. NOTE: probably better way to do this with state machines? Like Exploring, Fighting, Talking instead
+        [SerializeField] private bool kill;
+
+        // talking state. NOTE: probably better way to do this with state machines?
+        // Like Exploring, Fighting, Talking instead
         public bool Talking { get; set; } = false;
+
+        public void Kill()
+        {
+            _dead = true;
+            Health = 0;
+            PlayDeathSound();
+            _characterController.enabled = false;
+            _capsuleCollider.enabled = true;
+            _animator.SetTrigger(Death);
+        }
+
+        IEnumerator ToggleDanceCam()
+        {
+            yield return null; 
+    
+            yield return new WaitWhile(() => _dancing || _animator.IsInTransition(0)); 
+            
+            _playerCamera.Priority = 10;
+            _danceCamera.Priority = 5;
+        }
+
+        private void Dance(int level)
+        {
+            _animator.SetTrigger(DanceTrigger);
+            _animator.SetInteger(DanceLevel, level);
+            _dancing = true;
+            _playerCamera.Priority = 5;
+            _danceCamera.Priority = 10;
+            StartCoroutine(ToggleDanceCam());
+        }
 
         private void Awake()
         {
+            Health = 100;
             _animator = GetComponent<Animator>();
             _characterController = GetComponent<CharacterController>();
             _backgroundMusicController = musicController.GetComponent<BackgroundMusicController>();
             _animator.applyRootMotion = true;
             _audioSource = GetComponent<AudioSource>();
+            _capsuleCollider = GetComponent<CapsuleCollider>();
+            _capsuleCollider.enabled = false;
+            _danceCamera = danceCamera.GetComponent<CinemachineCamera>();
+            _playerCamera = playerCamera.GetComponent<CinemachineCamera>();
         }
 
         private void Update()
         {
+            if (kill)
+            {
+                kill = false;
+                Kill();
+            }
+
             // Stop all player motion when talking to something
             if (Talking)
             {
@@ -67,7 +122,15 @@ namespace Player
             }
 
             var state = _animator.GetCurrentAnimatorStateInfo(0);
-            _dancing = state.IsTag("Dance");
+            if (state.IsTag("Dance")) 
+            {
+                _dancing = true;
+            }
+            else if (!_animator.IsInTransition(0)) 
+            {
+                _dancing = false;
+            }
+            
             _grounded = _characterController.isGrounded;
 
 
@@ -91,13 +154,13 @@ namespace Player
             _playerVelocity.y += gravityValue * Time.deltaTime;
 
             var isFalling = !_grounded && _playerVelocity.y < -2.0f && !_jumping; // Only "fall" if moving down
-            
+
             var finalMove = _playerVelocity;
             if (_dancing)
             {
                 finalMove = Vector3.zero;
             }
-            else if ( _grounded && _move.magnitude > 0.1f)
+            else if (_grounded && _move.magnitude > 0.1f)
             {
                 // handle moving relative to where the player is "looking"
                 var localMove = new Vector3(_move.x, 0, _move.y);
@@ -113,7 +176,7 @@ namespace Player
                 _animator.SetFloat(Velx, 0f);
                 _animator.SetFloat(Vely, 0f);
             }
-            else 
+            else
             {
                 _animator.SetFloat(Velx, 0f);
                 _animator.SetFloat(Vely, 0f);
@@ -143,7 +206,7 @@ namespace Player
 
         private void OnMove(InputValue value)
         {
-            if (_grounded) // we can't move through the air like we can on ground
+            if (_grounded && !_dead) // we can't move through the air like we can on ground
             {
                 _move = value.Get<Vector2>();
             }
@@ -155,7 +218,7 @@ namespace Player
 
         private void OnLook(InputValue value)
         {
-            if (!_dancing && _grounded)
+            if (!_dancing && _grounded && !_dead)
             {
                 _look = value.Get<Vector2>();
             }
@@ -163,6 +226,8 @@ namespace Player
 
         public void OnJump(InputValue value)
         {
+            if (_dead || !_grounded) return;
+
             _jumping = value.isPressed;
         }
 
@@ -175,21 +240,29 @@ namespace Player
             }
         }
 
+        private void PlayDeathSound()
+        {
+            if (!_audioSource.isPlaying && _audioSource.resource != footstep)
+            {
+                _audioSource.PlayOneShot(deathSound, 0.5f);
+            }
+        }
+
         private void OnAttack(InputValue value)
         {
             if (!value.isPressed || _backgroundMusicController.onBeat ==
                 BackgroundMusicController.BeatAccuracyMultiplier.Bad) return;
 
-
-            _animator.SetTrigger(Dance);
-            _animator.SetInteger(DanceLevel, _backgroundMusicController.onBeat switch
+            var level = _backgroundMusicController.onBeat switch
             {
                 BackgroundMusicController.BeatAccuracyMultiplier.Bad => 0,
                 BackgroundMusicController.BeatAccuracyMultiplier.Good => 1,
                 BackgroundMusicController.BeatAccuracyMultiplier.Okay => 2,
                 BackgroundMusicController.BeatAccuracyMultiplier.Perfect => 3,
                 _ => throw new ArgumentOutOfRangeException()
-            });
+            };
+
+            Dance(level);
         }
 
         public void OnInteract(InputValue value)

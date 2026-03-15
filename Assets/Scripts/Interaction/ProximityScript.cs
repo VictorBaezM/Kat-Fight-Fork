@@ -6,7 +6,7 @@ public class PromximityScript : MonoBehaviour, InterfaceInteractable
     [SerializeField] private GameObject dialogueCanvas;
     // [SerializeField] private GameObject talkingCamera; // TODO: Set up system to move camera to player and object talking
 
-    private PlayerInputController playerInput;
+    private PlayerController _player;
 
     private void Start()
     {
@@ -21,11 +21,11 @@ public class PromximityScript : MonoBehaviour, InterfaceInteractable
     {
         if (other.CompareTag("Player"))
         {
-            playerInput = other.GetComponent<PlayerInputController>();
-            if (playerInput != null && !playerInput.Talking)
+            _player = other.GetComponent<PlayerController>();
+            if (_player != null && !_player.Talking)
             {
-                playerInput.Talking = true;
-                playerInput.SetInteractable(this);
+                _player.Talking = true;
+                _player.SetInteractable(this);
                 dialogueCanvas.SetActive(true);
             }
         }
@@ -36,11 +36,11 @@ public class PromximityScript : MonoBehaviour, InterfaceInteractable
     {
         dialogueCanvas.SetActive(false);
 
-        if (playerInput != null)
+        if (_player != null)
         {
-            playerInput.Talking = false;
-            playerInput.ClearInteractable();
-            playerInput = null;
+            _player.Talking = false;
+            _player.ClearInteractable();
+            _player = null;
         }
     }
 }

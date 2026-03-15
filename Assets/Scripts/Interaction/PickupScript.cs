@@ -6,7 +6,7 @@ public class PickupScript : MonoBehaviour, InterfaceInteractable
     [SerializeField] private GameObject promptCanvas;
     [SerializeField] private string itemName = "Catnip";
 
-    private PlayerInputController playerInput;
+    private PlayerController _player;
 
     private void Start()
     {
@@ -23,8 +23,8 @@ public class PickupScript : MonoBehaviour, InterfaceInteractable
         {
             promptCanvas.SetActive(true);
 
-            playerInput = other.GetComponent<PlayerInputController>();
-            if (playerInput != null) playerInput.SetInteractable(this);
+            _player = other.GetComponent<PlayerController>();
+            if (_player != null) _player.SetInteractable(this);
         }
     }
 
@@ -34,8 +34,8 @@ public class PickupScript : MonoBehaviour, InterfaceInteractable
         {
             promptCanvas.SetActive(false);
 
-            playerInput = other.GetComponent<PlayerInputController>();
-            if (playerInput != null) playerInput.ClearInteractable();
+            _player = other.GetComponent<PlayerController>();
+            if (_player != null) _player.ClearInteractable();
         }
     }
 
@@ -46,10 +46,10 @@ public class PickupScript : MonoBehaviour, InterfaceInteractable
 
         Destroy(gameObject);
 
-        if (playerInput != null)
+        if (_player != null)
         {
-            playerInput.ClearInteractable();
-            playerInput = null;
+            _player.ClearInteractable();
+            _player = null;
         }
     }
 }
