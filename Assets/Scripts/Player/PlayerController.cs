@@ -104,6 +104,18 @@ namespace Player
                 _dancing = true;
             else if (!_animator.IsInTransition(0)) _dancing = false;
 
+
+            if (_dancing)
+            {
+                _danceCamera.Priority = 10;
+                _playerCamera.Priority = 5;
+            }
+            else
+            {
+                _playerCamera.Priority = 10;
+                _danceCamera.Priority = 5;
+            }
+
             _grounded = _characterController.isGrounded;
 
 
@@ -193,24 +205,13 @@ namespace Player
             _animator.SetTrigger(Death);
         }
 
-        private IEnumerator ToggleDanceCam()
-        {
-            yield return null;
 
-            yield return new WaitWhile(() => _dancing || _animator.IsInTransition(0));
-
-            _playerCamera.Priority = 10;
-            _danceCamera.Priority = 5;
-        }
 
         private void Dance(int level)
         {
             _animator.SetTrigger(DanceTrigger);
             _animator.SetInteger(DanceLevel, level);
             _dancing = true;
-            _playerCamera.Priority = 5;
-            _danceCamera.Priority = 10;
-            StartCoroutine(ToggleDanceCam());
         }
 
         private void OnMove(InputValue value)
