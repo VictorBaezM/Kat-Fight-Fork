@@ -1,0 +1,159 @@
+using UnityEngine;
+
+using TMPro;
+using UnityEngine.UI;
+using Player;
+using UnityEngine.EventSystems;
+
+public class DialogueUIController : MonoBehaviour
+{
+    [Header("UI References")]
+    [SerializeField] private GameObject dialoguePanel;
+
+    [SerializeField] private TextMeshProUGUI speakerNameText;
+
+    [SerializeField] private TextMeshProUGUI dialogueBodyText;
+
+    [SerializeField] private Button continueButton;
+
+    [SerializeField] private Transform choicesContainer;
+
+    [SerializeField] private GameObject choiceButtonPrefab;
+
+    private DialogueNode _currentNode;
+    private PlayerInputController _playerInput;
+
+    private DialogueInteractable _sourceInteractable;
+
+    public void StartDialogue(DialogueTree tree, PlayerInputController playerInput, DialogueInteractable source = null)
+    {
+        _sourceInteractable = source;
+
+        if (tree == null || tree.startNode == null)
+        {
+            Debug.LogWarning("DialogueUIController: Tried to start a null or empty dialogue tree.");
+            return;
+        }
+
+        _playerInput = playerInput;
+        _playerInput.Talking = true;
+
+        dialoguePanel.SetActive(true);
+        ShowNode(tree.startNode);
+    }
+
+    private void ShowNode(DialogueNode node)
+    {
+        _currentNode = node;
+
+        speakerNameText.text = string.IsNullOrEmpty(node.speakerName) ? "" : node.speakerName;
+        dialogueBodyText.text = node.dialogueText;
+
+        ClearChoices();
+
+        if (node.HasChoices)
+        {
+            continueButton.gameObject.SetActive(false);
+            SpawnChoiceButtons(node);
+        }
+        else
+        {
+            continueButton.gameObject.SetActive(true);
+
+            var buttonLabel = continueButton.GetComponentInChildren<TextMeshProUGUI>();
+            if (buttonLabel != null)
+            {
+                buttonLabel.text = node.nextNode != null ? "Continue" : "Close";
+            }
+        }
+
+        StartCoroutine(SelectButtonNextFrame());
+    }
+
+    public void OnContinue()
+    {
+        if (_currentNode.nextNode != null)
+        {
+            ShowNode(_currentNode.nextNode);
+        }
+        else
+        {
+            EndDialogue();
+        }
+    }
+
+    private void OnChoiceSelected(DialogueNode nextNode)
+    {
+        if (nextNode != null)
+        {
+            ShowNode(nextNode);
+        }
+        else
+        {
+            EndDialogue();
+        }
+    }
+
+    private void EndDialogue()
+    {
+        dialoguePanel.SetActive(false);
+        _currentNode = null;
+
+        if (_playerInput != null)
+        {
+            _playerInput.Talking = false;
+            _playerInput = null;
+        }
+
+        if (_sourceInteractable != null)
+        {
+            _sourceInteractable.OnDialogueEnded();
+            _sourceInteractable = null;
+        }
+    }
+
+    private void SpawnChoiceButtons(DialogueNode node)
+    {
+        for (int i = 0; i < node.choices.Length; i++)
+        {
+            DialogueChoice choice = node.choices[i];
+
+            GameObject buttonObj = Instantiate(choiceButtonPrefab, choicesContainer);
+            buttonObj.SetActive(true);
+
+            var label = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
+            if (label != null)
+            {
+                label.text = choice.choiceLabel;
+            }
+
+            DialogueNode targetNode = choice.nextNode;
+            buttonObj.GetComponent<Button>().onClick.AddListener(() =>
+            {
+                OnChoiceSelected(targetNode);
+            });
+        }
+    }
+
+   private void ClearChoices()
+   {
+       foreach (Transform child in choicesContainer)
+       {
+           Destroy(child.gameObject);
+       }
+   }
+
+   private System.Collections.IEnumerator SelectButtonNextFrame()
+   {
+       yield return null; // wait one frame for Destroy() to finish
+
+       if (_currentNode.HasChoices && choicesContainer.childCount > 0)
+       {
+           EventSystem.current.SetSelectedGameObject(choicesContainer.GetChild(0).gameObject);
+       }
+       else
+       {
+           EventSystem.current.SetSelectedGameObject(continueButton.gameObject);
+       }
+   }
+}
