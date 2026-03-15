@@ -1,5 +1,5 @@
-using UnityEngine;
 using Player;
+using UnityEngine;
 
 public class PromximityScript : MonoBehaviour, InterfaceInteractable
 {
@@ -9,7 +9,7 @@ public class PromximityScript : MonoBehaviour, InterfaceInteractable
     private PlayerInputController playerInput;
 
     private void Start()
-    {   
+    {
         if (dialogueCanvas == null)
             Debug.LogError("No dialogue UI set!");
 
@@ -17,14 +17,14 @@ public class PromximityScript : MonoBehaviour, InterfaceInteractable
         dialogueCanvas.SetActive(false);
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             playerInput = other.GetComponent<PlayerInputController>();
-            if (playerInput != null && !playerInput.talking)
+            if (playerInput != null && !playerInput.Talking)
             {
-                playerInput.talking = true;
+                playerInput.Talking = true;
                 playerInput.SetInteractable(this);
                 dialogueCanvas.SetActive(true);
             }
@@ -33,12 +33,12 @@ public class PromximityScript : MonoBehaviour, InterfaceInteractable
 
     // What happens when player press the Interact key. Default is E
     public void Interact()
-    {   
+    {
         dialogueCanvas.SetActive(false);
 
         if (playerInput != null)
         {
-            playerInput.talking = false;
+            playerInput.Talking = false;
             playerInput.ClearInteractable();
             playerInput = null;
         }

@@ -1,5 +1,5 @@
-using UnityEngine;
 using Player;
+using UnityEngine;
 
 public class PromptScript : MonoBehaviour, InterfaceInteractable
 {
@@ -9,7 +9,7 @@ public class PromptScript : MonoBehaviour, InterfaceInteractable
     private PlayerInputController playerInput;
 
     private void Start()
-    {   
+    {
         if (promptCanvas == null)
             Debug.LogError("No prompt UI set!");
         if (dialogueCanvas == null)
@@ -27,10 +27,7 @@ public class PromptScript : MonoBehaviour, InterfaceInteractable
             promptCanvas.SetActive(true);
 
             playerInput = other.GetComponent<PlayerInputController>();
-            if (playerInput != null)
-            {
-                playerInput.SetInteractable(this);
-            }
+            if (playerInput != null) playerInput.SetInteractable(this);
         }
     }
 
@@ -42,17 +39,14 @@ public class PromptScript : MonoBehaviour, InterfaceInteractable
             dialogueCanvas.SetActive(false);
 
             playerInput = other.GetComponent<PlayerInputController>();
-            if (playerInput != null)
-            {
-                playerInput.ClearInteractable();
-            }
+            if (playerInput != null) playerInput.ClearInteractable();
         }
     }
 
     // What happens when player press the Interact key. Default is E
     public void Interact()
-    {   
-        bool isDialogueOn = dialogueCanvas.activeSelf;
+    {
+        var isDialogueOn = dialogueCanvas.activeSelf;
 
         dialogueCanvas.SetActive(!isDialogueOn);
         promptCanvas.SetActive(isDialogueOn);

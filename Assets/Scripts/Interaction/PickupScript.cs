@@ -1,5 +1,5 @@
-using UnityEngine;
 using Player;
+using UnityEngine;
 
 public class PickupScript : MonoBehaviour, InterfaceInteractable
 {
@@ -9,7 +9,7 @@ public class PickupScript : MonoBehaviour, InterfaceInteractable
     private PlayerInputController playerInput;
 
     private void Start()
-    {   
+    {
         if (promptCanvas == null)
             Debug.LogError("No prompt UI set!");
 
@@ -24,10 +24,7 @@ public class PickupScript : MonoBehaviour, InterfaceInteractable
             promptCanvas.SetActive(true);
 
             playerInput = other.GetComponent<PlayerInputController>();
-            if (playerInput != null)
-            {
-                playerInput.SetInteractable(this);
-            }
+            if (playerInput != null) playerInput.SetInteractable(this);
         }
     }
 
@@ -38,16 +35,13 @@ public class PickupScript : MonoBehaviour, InterfaceInteractable
             promptCanvas.SetActive(false);
 
             playerInput = other.GetComponent<PlayerInputController>();
-            if (playerInput != null)
-            {
-                playerInput.ClearInteractable();
-            }
+            if (playerInput != null) playerInput.ClearInteractable();
         }
     }
 
     // What happens when player press the Interact key. Default is E
     public void Interact()
-    {   
+    {
         Debug.Log($"You got {itemName}! That good stuff!");
 
         Destroy(gameObject);
