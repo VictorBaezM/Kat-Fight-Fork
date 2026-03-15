@@ -16,7 +16,7 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
    [Header("Behavior")]
    [SerializeField] private bool autoStartOnProximity = false;
 
-    private PlayerInputController _playerInput;
+    private PlayerController _playerInput;
     private bool _dialogueActive = false;
 
     private void Start()
@@ -38,7 +38,7 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
             promptCanvas.SetActive(true);
 
         // Register with the player's interaction system
-        _playerInput = other.GetComponent<PlayerInputController>();
+        _playerInput = other.GetComponent<PlayerController>();
         if (_playerInput != null)
         {
             _playerInput.SetInteractable(this);
@@ -54,6 +54,9 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
     private void OnTriggerExit(Collider other)
     {
         if (!other.CompareTag("Player")) return;
+
+        // Don't process exit while dialogue is active (e.g., player jumped)
+        if (_dialogueActive) return;
 
         // Hide prompt
         if (promptCanvas != null)

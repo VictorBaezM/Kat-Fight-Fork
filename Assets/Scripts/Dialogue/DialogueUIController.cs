@@ -21,11 +21,11 @@ public class DialogueUIController : MonoBehaviour
     [SerializeField] private GameObject choiceButtonPrefab;
 
     private DialogueNode _currentNode;
-    private PlayerInputController _playerInput;
+    private PlayerController _playerInput;
 
     private DialogueInteractable _sourceInteractable;
 
-    public void StartDialogue(DialogueTree tree, PlayerInputController playerInput, DialogueInteractable source = null)
+    public void StartDialogue(DialogueTree tree, PlayerController playerInput, DialogueInteractable source = null)
     {
         _sourceInteractable = source;
 
@@ -36,7 +36,7 @@ public class DialogueUIController : MonoBehaviour
         }
 
         _playerInput = playerInput;
-        _playerInput.Talking = true;
+        _playerInput.currentState = PlayerController.PlayerState.Interacting;
 
         dialoguePanel.SetActive(true);
         ShowNode(tree.startNode);
@@ -99,9 +99,16 @@ public class DialogueUIController : MonoBehaviour
         dialoguePanel.SetActive(false);
         _currentNode = null;
 
+        StartCoroutine(RestorePlayerControlNextFrame());
+    }
+
+    private System.Collections.IEnumerator RestorePlayerControlNextFrame()
+    {
+        yield return null; // wait one frame so the button press isn't also read as a jump
+
         if (_playerInput != null)
         {
-            _playerInput.Talking = false;
+            _playerInput.currentState = PlayerController.PlayerState.Exploring;
             _playerInput = null;
         }
 
