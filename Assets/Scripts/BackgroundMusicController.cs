@@ -122,11 +122,11 @@ public class BackgroundMusicController : MonoBehaviour
         {
             if ((int)checkVal > 0)
             {
-                Debug.Log("We are ON beat, score multiplier " + checkVal);
+                // Debug.Log("We are ON beat, score multiplier " + checkVal);
             }
             else
             {
-                Debug.Log("We are OFF beat");
+                // Debug.Log("We are OFF beat");
             }
         }
 
@@ -139,6 +139,8 @@ public class BackgroundMusicController : MonoBehaviour
         {
             return;
         }
+
+        if (rhythmPanel == null) return;
 
         float currentValue = cycleLength - timeCounter;
         float panelWidth = ((RectTransform)rhythmPanel.transform).rect.width;
