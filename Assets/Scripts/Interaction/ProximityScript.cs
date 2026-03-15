@@ -22,9 +22,9 @@ public class PromximityScript : MonoBehaviour, InterfaceInteractable
         if (other.CompareTag("Player"))
         {
             _player = other.GetComponent<PlayerController>();
-            if (_player != null && !_player.Talking)
+            if (_player != null && _player.currentState != PlayerController.PlayerState.Fighting)
             {
-                _player.Talking = true;
+                _player.currentState = PlayerController.PlayerState.Interacting;
                 _player.SetInteractable(this);
                 dialogueCanvas.SetActive(true);
             }
@@ -38,7 +38,7 @@ public class PromximityScript : MonoBehaviour, InterfaceInteractable
 
         if (_player != null)
         {
-            _player.Talking = false;
+            _player.currentState = PlayerController.PlayerState.Exploring;
             _player.ClearInteractable();
             _player = null;
         }
