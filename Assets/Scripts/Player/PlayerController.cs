@@ -299,7 +299,7 @@ namespace Player
         {
             if (value.isPressed && _currentInteractable != null && !_dead)
             {
-                if (_currentInteractable is PickupScript)
+                if (_currentInteractable is Pickup)
                 {
                     if (Health != 100)
                     {
