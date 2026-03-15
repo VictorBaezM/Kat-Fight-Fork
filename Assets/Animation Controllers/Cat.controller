@@ -22,23 +22,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1109 &-8686482041298800943
-AnimatorTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: exitDance
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: -476982152462248690}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 1
 --- !u!1107 &-7959450155435004362
 AnimatorStateMachine:
   serializedVersion: 6
@@ -130,21 +113,21 @@ AnimatorStateMachine:
     m_Position: {x: 410, y: 40, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -2754278453285806429}
-    m_Position: {x: -50, y: 130, z: 0}
+    m_Position: {x: -230, y: 140, z: 0}
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: -7959450155435004362}
-    m_Position: {x: -100, y: 220, z: 0}
+    m_Position: {x: -150, y: 240, z: 0}
   m_AnyStateTransitions:
   - {fileID: -7896818330815474769}
   - {fileID: 4480929084027435639}
+  - {fileID: -1941182822334307267}
   m_EntryTransitions:
   - {fileID: -6769400385560594888}
   m_StateMachineTransitions:
   - first: {fileID: -7959450155435004362}
     second:
     - {fileID: 2512851648716342090}
-    - {fileID: -8686482041298800943}
   m_StateMachineBehaviours: []
   m_AnyStatePosition: {x: -90, y: 40, z: 0}
   m_EntryPosition: {x: -50, y: 330, z: 0}
@@ -551,6 +534,31 @@ BlendTree:
   m_UseAutomaticThresholds: 0
   m_NormalizedBlendValues: 0
   m_BlendType: 2
+--- !u!1101 &-1941182822334307267
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: exitDance
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: -476982152462248690}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0.25
+  m_TransitionOffset: 0
+  m_ExitTime: 0.75
+  m_HasExitTime: 0
+  m_HasFixedDuration: 1
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
 --- !u!1101 &-1076291860412465012
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
