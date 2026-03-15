@@ -60,9 +60,15 @@ namespace Player
 
         public int Health { get; private set; }
 
-        // talking state. NOTE: probably better way to do this with state machines?
-        // Like Exploring, Fighting, Talking instead
-        public bool Talking { get; set; } = false;
+
+        // STATES: Exploring, Fighting, Talking
+        public PlayerState currentState = PlayerState.Exploring;
+        public enum PlayerState
+        {
+            Exploring,
+            Fighting,
+            Interacting
+        }
 
         private void Awake()
         {
@@ -87,7 +93,7 @@ namespace Player
             }
 
             // Stop all player motion when talking to something
-            if (Talking)
+            if (currentState == PlayerState.Interacting)
             {
                 _move = Vector2.zero;
                 _jumping = false;
@@ -234,7 +240,6 @@ namespace Player
 
             _jumping = value.isPressed;
         }
-
 
         private void PlayFootStep()
         {

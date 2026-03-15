@@ -46,9 +46,22 @@ public class PromptScript : MonoBehaviour, InterfaceInteractable
     // What happens when player press the Interact key. Default is E
     public void Interact()
     {
-        var isDialogueOn = dialogueCanvas.activeSelf;
 
-        dialogueCanvas.SetActive(!isDialogueOn);
-        promptCanvas.SetActive(isDialogueOn);
+
+        if (_player != null)
+        {
+            if (_player.currentState == PlayerController.PlayerState.Exploring)
+            {
+                _player.currentState = PlayerController.PlayerState.Interacting;
+            } else
+            {
+                _player.currentState = PlayerController.PlayerState.Exploring;
+            }
+
+            var isDialogueOn = dialogueCanvas.activeSelf;
+
+            dialogueCanvas.SetActive(!isDialogueOn);
+            promptCanvas.SetActive(isDialogueOn);
+        }
     }
 }
