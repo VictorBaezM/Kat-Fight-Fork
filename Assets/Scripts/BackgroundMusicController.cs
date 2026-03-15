@@ -18,7 +18,6 @@ public class BackgroundMusicController : MonoBehaviour
     public BeatAccuracyMultiplier onBeat;
     public Dictionary<string, string> backgroundMusicMap = new();
     public GameObject rhythmPanel;
-    public GameObject rhythmMidpoint;
     public GameObject rhythmIndicatorPrefab;
 
     private const int MIN_BPM = 60;
@@ -39,6 +38,7 @@ public class BackgroundMusicController : MonoBehaviour
     private int computedBPM;
     private float cycleLength;
     private float timeCounter = 0;
+    private GameObject rhythmMidpoint;
     private readonly GameObject[] indicators;
 
     private static BPMMatchData[] bpmData = new BPMMatchData[(MAX_BPM - MIN_BPM) / BPM_RESOLUTION + 1];
@@ -48,6 +48,12 @@ public class BackgroundMusicController : MonoBehaviour
     {
         m_AudioSource = GetComponent<AudioSource>();
         SetupClips();
+
+        rhythmMidpoint = rhythmPanel.transform.GetChild(0).gameObject;
+        if (rhythmMidpoint == null)
+        {
+            Debug.LogWarning("Could not get midpoint of beat panel!");
+        }
 
         // For testing; should be done dynamically
         LoadTrack("MAIN_MENU");
