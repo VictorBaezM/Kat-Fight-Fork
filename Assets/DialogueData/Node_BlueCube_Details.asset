@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2e43bf1dfb794ddaaa0832d4e01f1dc, type: 3}
+  m_Name: Node_BlueCube_Details
+  m_EditorClassIdentifier: 
+  speakerName: Blue Cube
+  dialogueText: "It's called the Spinning Claw. Fast, flashy, and it hits twice on
+    a Perfect beat. \n\nInterested?"
+  nextNode: {fileID: 0}
+  choices:
+  - choiceLabel: Teach me.
+    nextNode: {fileID: 11400000, guid: 409250ad9a112480eb87973a55f59403, type: 2}
+  - choiceLabel: Nah, I'm good.
+    nextNode: {fileID: 11400000, guid: de8625297128945dfa22f753a0cf861d, type: 2}

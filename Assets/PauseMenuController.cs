@@ -9,13 +9,13 @@ public class PauseMenuController : MonoBehaviour
     void Start()
     {
         pauseAction = InputSystem.actions.FindAction("Pause");
-       cGroup = GetComponent<CanvasGroup>(); 
+       cGroup = GetComponent<CanvasGroup>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (pauseAction.WasPerformedThisDynamicUpdate())
+        if (pauseAction != null && pauseAction.WasPerformedThisDynamicUpdate())
         {
             if (cGroup.interactable)
             {
