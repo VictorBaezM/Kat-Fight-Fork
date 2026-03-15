@@ -2259,7 +2259,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -4000,6 +4000,11 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &966828577 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6362039805172228244, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+  m_PrefabInstance: {fileID: 1379057510}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &973523548
 GameObject:
   m_ObjectHideFlags: 0
@@ -5466,29 +5471,73 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 567730752}
     m_Modifications:
+    - target: {fileID: 2289045980326398803, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2289045980326398803, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2289045980326398803, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 2289045980326398803, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2289045980326398803, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2289045980326398803, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542097142488933151, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542097142488933151, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542097142488933151, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 65
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542097142488933151, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542097142488933151, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7671533038129880264, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_Name
       value: RhythmPanel
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_Pivot.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
-      propertyPath: m_Pivot.y
       value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_AnchorMin.y
@@ -5496,11 +5545,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -1
+      value: 1120
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -380
+      value: 630
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5532,11 +5585,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -190
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8102117210083964105, guid: 7ec1910f764a5a7f4b0e524d7f0ed975, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -8713,7 +8766,7 @@ Camera:
     height: 1
   near clip plane: 0.48
   far clip plane: 1000
-  field of view: 48.34965
+  field of view: 80
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -8739,8 +8792,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1954639548}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.067749664, y: 0, z: 0, w: 0.9977024}
-  m_LocalPosition: {x: 0, y: 1, z: -3.244}
+  m_LocalRotation: {x: 0.15040465, y: 0.072340354, z: -0.011035792, w: 0.98591256}
+  m_LocalPosition: {x: -0.5172625, y: 1, z: -0.49097222}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9279,6 +9332,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2586258253306844299, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: m_Volume
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3112205360409859241, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: m_Name
       value: MusicController
@@ -9327,6 +9384,10 @@ PrefabInstance:
       propertyPath: rhythmPanel
       value: 
       objectReference: {fileID: 825663351}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: feedbackPanel
+      value: 
+      objectReference: {fileID: 966828577}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(AudioSource))]
 public class BackgroundMusicController : MonoBehaviour
@@ -12,21 +14,27 @@ public class BackgroundMusicController : MonoBehaviour
         Bad = 0,
         Okay = 1,
         Good = 2,
-        Perfect = 4
+        Perfect = 4,
+        Debug = 999
     }
     public AudioClip nowPlaying;
     public BeatAccuracyMultiplier onBeat;
     public Dictionary<string, string> backgroundMusicMap = new();
     public GameObject rhythmPanel;
     public GameObject rhythmIndicatorPrefab;
+    public GameObject feedbackPanel;
 
-    private const int MIN_BPM = 60;
-    private const int MAX_BPM = 180;
-    private const int BPM_RESOLUTION = 10;
     private const int BASE_FREQ = 44100;
     private const int BASE_CHANNELS = 2;
     private const int BASE_SPLIT_SAMPLE_SIZE = 2205;
     private const float BEAT_THRESHOLD = 0.1f;
+    private const int BPM_RESOLUTION = 10;
+    private const int MAX_BPM = 180;
+    private const int MIN_BPM = 60;
+    private Color FEEDBACK_COLOR_BAD = Color.red;
+    private Color FEEDBACK_COLOR_OKAY = Color.white;
+    private Color FEEDBACK_COLOR_GOOD = Color.yellow;
+    private Color FEEDBACK_COLOR_PERFECT = Color.green;
 
     private struct BPMMatchData
     {
@@ -34,16 +42,18 @@ public class BackgroundMusicController : MonoBehaviour
         public float match;
     }
 
-    private AudioSource m_AudioSource;
+    private static BPMMatchData[] bpmData = new BPMMatchData[(MAX_BPM - MIN_BPM) / BPM_RESOLUTION + 1];
     private int computedBPM;
     private float cycleLength;
-    private float timeCounter = 0;
+    private GameObject feedbackTextBad;
+    private GameObject feedbackTextOkay;
+    private GameObject feedbackTextGood;
+    private GameObject feedbackTextPerfect;
+    private bool hitRegisteredThisCycle = false;
+    private AudioSource m_AudioSource;
     private GameObject rhythmMidpoint;
-    private readonly GameObject[] indicators;
+    private float timeCounter = 0;
 
-    private static BPMMatchData[] bpmData = new BPMMatchData[(MAX_BPM - MIN_BPM) / BPM_RESOLUTION + 1];
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         m_AudioSource = GetComponent<AudioSource>();
@@ -57,13 +67,31 @@ public class BackgroundMusicController : MonoBehaviour
                 Debug.LogWarning("Could not get midpoint of beat panel!");
             }
         }
+        else
+        {
+            Debug.LogWarning("Cannot find rhythm indicator panel!");
+        }
 
-        // For testing; should be done dynamically
-        LoadTrack("MAIN_MENU");
+        if (feedbackPanel != null)
+        {
+            feedbackTextBad = feedbackPanel.transform.GetChild(0).gameObject;
+            feedbackTextOkay = feedbackPanel.transform.GetChild(1).gameObject;
+            feedbackTextGood = feedbackPanel.transform.GetChild(2).gameObject;
+            feedbackTextPerfect = feedbackPanel.transform.GetChild(3).gameObject;
+        }
+        else
+        {
+            Debug.LogWarning("Cannot get rhythm feedback panel!");
+        }
+
+        if (nowPlaying == null)
+        {
+            // TODO: Remove this, for testing only
+            LoadTrack("MAIN_MENU");
+        }
         TogglePlayPause();
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (m_AudioSource.isPlaying)
@@ -81,14 +109,6 @@ public class BackgroundMusicController : MonoBehaviour
         UpdateUI();
     }
 
-    private void SetupClips()
-    {
-        backgroundMusicMap.Add("MAIN_MENU", "AudioClips/Ether_Disco");
-        backgroundMusicMap.Add("TUTORIAL", "AudioClips/Juniper");
-
-        // TODO: Maybe add sanity checking for all AudioClips?
-    }
-
     // Should be called when a music change is needed.
     public void LoadTrack(string key)
     {
@@ -98,7 +118,58 @@ public class BackgroundMusicController : MonoBehaviour
         cycleLength = 1f / (computedBPM / 60);
     }
 
-    private void TogglePlayPause()
+    // Should be called when the player attempts to parry. Will change the
+    // midpoint of the rhythm indicator to a color that corresponds to how
+    // close we are to being on-beat.
+    public void RegisterHit(bool forceBad = false)
+    {
+        DisableAllFeedbackText();
+        RawImage r = rhythmMidpoint.GetComponent<RawImage>();
+        hitRegisteredThisCycle = true;
+        switch (forceBad ? BeatAccuracyMultiplier.Bad : onBeat)
+        {
+            case BeatAccuracyMultiplier.Bad:
+                r.color = FEEDBACK_COLOR_BAD;
+                feedbackTextBad.SetActive(true);
+                break;
+            case BeatAccuracyMultiplier.Okay:
+                r.color = FEEDBACK_COLOR_OKAY;
+                feedbackTextOkay.SetActive(true);
+                break;
+            case BeatAccuracyMultiplier.Good:
+                r.color = FEEDBACK_COLOR_GOOD;
+                feedbackTextGood.SetActive(true);
+                break;
+            case BeatAccuracyMultiplier.Perfect:
+                r.color = FEEDBACK_COLOR_PERFECT;
+                feedbackTextPerfect.SetActive(true);
+                break;
+            default:
+                Debug.LogWarning("Invalid on beat type");
+                break;
+        }
+    }
+
+    private void DisableAllFeedbackText()
+    {
+        feedbackTextBad.SetActive(false);
+        feedbackTextOkay.SetActive(false);
+        feedbackTextGood.SetActive(false);
+        feedbackTextPerfect.SetActive(false);
+    }
+
+    // Adds the music tracks to the backgroundMusicMap, to be loaded with
+    // LoadTrack().
+    private void SetupClips()
+    {
+        backgroundMusicMap.Add("MAIN_MENU", "AudioClips/Ether_Disco");
+        backgroundMusicMap.Add("TUTORIAL", "AudioClips/Juniper");
+
+        // TODO: Maybe add sanity checking for all AudioClips?
+    }
+
+    // Should be used to start or stop the music and rhythm tracking.
+    public void TogglePlayPause()
     {
         if (m_AudioSource.isPlaying)
         {
@@ -110,9 +181,12 @@ public class BackgroundMusicController : MonoBehaviour
         }
     }
 
+    // Returns a BeatAccuracyMultipler indicating how close or far the player is
+    // to be on or off-beat. Also checks to see whether the player has missed
+    // this cycle entirely.
     private BeatAccuracyMultiplier CheckOnBeat()
     {
-        BeatAccuracyMultiplier checkVal = BeatAccuracyMultiplier.Bad;
+        BeatAccuracyMultiplier checkVal = BeatAccuracyMultiplier.Debug;
         float progress = timeCounter / cycleLength;
 
         if (progress < BEAT_THRESHOLD || progress > 1 - BEAT_THRESHOLD)
@@ -127,21 +201,34 @@ public class BackgroundMusicController : MonoBehaviour
         {
             checkVal = BeatAccuracyMultiplier.Okay;
         }
+        else
+        {
+            // If we're here, then we are completely between beats. Check to see whether
+            // this is the first frame for which that's true - and tell the player that
+            // they missed a beat.
+            if (checkVal != BeatAccuracyMultiplier.Bad && !hitRegisteredThisCycle)
+            {
+                RegisterHit(true);
+            }
+            checkVal = BeatAccuracyMultiplier.Bad;
+        }
         if (checkVal != onBeat)
         {
             if ((int)checkVal > 0)
             {
-                // Debug.Log("We are ON beat, score multiplier " + checkVal);
+                Debug.Log("We are ON beat, score multiplier " + checkVal);
             }
             else
             {
-                // Debug.Log("We are OFF beat");
+                Debug.Log("We are OFF beat");
             }
         }
 
         return checkVal;
     }
 
+    // Adds moving rhythm indicators to the rhythm panel to show the player when the
+    // next beat will arrive.
     private void UpdateUI()
     {
         if (nowPlaying == null)
