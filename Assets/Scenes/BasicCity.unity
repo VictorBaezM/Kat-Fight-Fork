@@ -2905,6 +2905,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+--- !u!1 &920663515 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3112205360409859241, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+  m_PrefabInstance: {fileID: 920663514}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1021806739
 GameObject:
   m_ObjectHideFlags: 0
@@ -4016,7 +4021,7 @@ PrefabInstance:
     - target: {fileID: 1794261316835802876, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: musicController
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 920663515}
     - target: {fileID: 7661853294496059791, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

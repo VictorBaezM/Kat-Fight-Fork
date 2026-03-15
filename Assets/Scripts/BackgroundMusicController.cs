@@ -49,10 +49,13 @@ public class BackgroundMusicController : MonoBehaviour
         m_AudioSource = GetComponent<AudioSource>();
         SetupClips();
 
-        rhythmMidpoint = rhythmPanel.transform.GetChild(0).gameObject;
-        if (rhythmMidpoint == null)
+        if (rhythmPanel != null)
         {
-            Debug.LogWarning("Could not get midpoint of beat panel!");
+            rhythmMidpoint = rhythmPanel.transform.GetChild(0).gameObject;
+            if (rhythmMidpoint == null)
+            {
+                Debug.LogWarning("Could not get midpoint of beat panel!");
+            }
         }
 
         // For testing; should be done dynamically
