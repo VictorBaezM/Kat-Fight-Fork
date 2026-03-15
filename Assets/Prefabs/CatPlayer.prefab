@@ -1116,8 +1116,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.0734878
-  m_Center: {x: 0, y: 0.0734878, z: 0}
+  m_Radius: 0.002
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &6263733499022144468
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3827,6 +3827,7 @@ MonoBehaviour:
   danceCamera: {fileID: 2199301147179125521}
   playerCamera: {fileID: 6603010759384409493}
   kill: 0
+  currentState: 0
 --- !u!143 &677302822301184415
 CharacterController:
   m_ObjectHideFlags: 0
