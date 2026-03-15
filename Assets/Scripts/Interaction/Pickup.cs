@@ -1,7 +1,7 @@
 using Player;
 using UnityEngine;
 
-public class PickupScript : MonoBehaviour, InterfaceInteractable
+public class Pickup : MonoBehaviour, InterfaceInteractable
 {
     [SerializeField] private GameObject promptCanvas;
     [SerializeField] private string itemName = "Catnip";
