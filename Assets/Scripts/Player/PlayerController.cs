@@ -23,6 +23,7 @@ namespace Player
         private static readonly int Velx = Animator.StringToHash("velx");
         private static readonly int Death = Animator.StringToHash("death");
         private static readonly int Hit = Animator.StringToHash("hit");
+        private static readonly int ExitDance = Animator.StringToHash("exitDance");
 
         [SerializeField] private float playerSpeed = 5.0f;
         [SerializeField] private float gravityValue = -9.81f;
@@ -209,7 +210,15 @@ namespace Player
         private void OnMove(InputValue value)
         {
             if (_grounded && !_dead) // we can't move through the air like we can on ground
+            {
+                if (_dancing)
+                {
+                    _animator.SetTrigger(ExitDance);
+                    _dancing = false;
+                }
+                
                 _move = value.Get<Vector2>();
+            }
             else
                 _move = Vector2.zero;
         }
