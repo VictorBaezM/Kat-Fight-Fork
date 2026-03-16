@@ -9,7 +9,8 @@ public class TutorialController : MonoBehaviour
         PROMPT,
         PROXIMITY,
         ENEMY,
-        COLLECTIBLE
+        COLLECTIBLE,
+        EXIT
     }
 
     public GameObject tutorialPanel;
@@ -53,6 +54,9 @@ public class TutorialController : MonoBehaviour
                     break;
                 case TutorialType.ENEMY:
                     tutorialText.text = "Bad guys! They'll shoot projectiles at you.";
+                    break;
+                case TutorialType.EXIT:
+                    tutorialText.text = "Got all that? Interact with this arcade machine and let's go!";
                     break;
                 default:
                     tutorialText.text = "?";
