@@ -122,6 +122,10 @@ public class BackgroundMusicController : MonoBehaviour
     // close we are to being on-beat.
     public void RegisterHit(bool forceBad = false)
     {
+        if (feedbackPanel == null)
+        {
+            return;
+        }
         DisableAllFeedbackText();
         RawImage r = rhythmMidpoint.GetComponent<RawImage>();
         hitRegisteredThisCycle = true;
@@ -239,7 +243,7 @@ public class BackgroundMusicController : MonoBehaviour
         if (rhythmPanel == null) return;
 
         float currentValue = cycleLength - timeCounter;
-        float panelWidth = ((RectTransform) rhythmPanel.transform).rect.width;
+        float panelWidth = ((RectTransform)rhythmPanel.transform).rect.width;
 
         while (currentValue < 2.5)
         {

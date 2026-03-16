@@ -5,25 +5,25 @@ using UnityEngine.SceneManagement;
 public class ExitTutorial : MonoBehaviour, InterfaceInteractable
 {
     public GameObject promptCanvas;
-    private string itemName = "Catnip";    
-    
+    private string itemName = "Exit Tutorial";
+
     private PlayerController _player;
     void Start()
     {
-     if (promptCanvas == null)
+        if (promptCanvas == null)
             Debug.LogError("No prompt UI set!");
 
         // Disable UI on game start
-        promptCanvas.SetActive(false);   
+        promptCanvas.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
-private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
@@ -45,13 +45,13 @@ private void OnTriggerEnter(Collider other)
         }
     }
 
-// What happens when player press the Interact key. Default is E
+    // What happens when player press the Interact key. Default is E
     public void Interact()
     {
         Debug.Log($"Exiting tutorial!");
 
         Destroy(gameObject);
 
-        SceneManager.LoadScene("Scenes/BasicCity");
+        SceneManager.LoadScene("Scenes/CityBattle");
     }
 }
