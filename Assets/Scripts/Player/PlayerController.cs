@@ -65,6 +65,9 @@ namespace Player
         [SerializeField] private DrawCombatZone _combatZone;
         public Vector3 CombatCenter { get; private set; }
 
+        // used for enemy encounter
+        public static event Action<bool, GameObject> OnCombatStateChanged;
+
         private int _health = 100;
         public int Health
         {
@@ -289,13 +292,15 @@ namespace Player
                 _audioSource.PlayOneShot(deathSound, 0.5f);
         }
 
-        public void EnterCombatState()
+        public void EnterCombatState(GameObject enemy)
         {
             if (currentState != PlayerState.Fighting)
             {
                 currentState = PlayerState.Fighting;
                 CombatCenter = transform.position; // current player pos
                 _combatZone.drawZone(CombatCenter);
+
+                OnCombatStateChanged?.Invoke(true, enemy);
             }
         }
 
@@ -303,6 +308,8 @@ namespace Player
         {
             currentState = PlayerState.Exploring;
             _combatZone.hideZone();
+
+            OnCombatStateChanged?.Invoke(false, null);
         }
 
         private void OnAttack(InputValue value)
