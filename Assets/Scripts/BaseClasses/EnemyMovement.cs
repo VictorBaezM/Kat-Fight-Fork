@@ -93,7 +93,7 @@ public class EnemyMovement : MonoBehaviour
             }
             if (GameManager.Instance != null)
                 GameManager.Instance.UnregisterEnemy(this);
-            Destroy(gameObject);
+            Destroy(this.gameObject);
             return;
         }
 

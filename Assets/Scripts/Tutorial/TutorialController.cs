@@ -20,59 +20,72 @@ public class TutorialController : MonoBehaviour
 
     void Start()
     {
-        tutorialText = tutorialPanel.transform.GetChild(0).GetComponent<TMP_Text>();
+        if (tutorialPanel != null)
+        {
+            tutorialText = tutorialPanel.transform.GetChild(0).GetComponent<TMP_Text>();
+        }
     }
 
     void Update()
     {
-        if (timerCounter > 0)
+        if (tutorialPanel != null)
         {
-            timerCounter -= Time.deltaTime;
-        }
-        if (timerCounter < 0)
-        {
-            tutorialPanel.SetActive(false);
-            timerCounter = 0;
+            if (timerCounter > 0)
+            {
+                timerCounter -= Time.deltaTime;
+            }
+            if (timerCounter < 0)
+            {
+                tutorialPanel.SetActive(false);
+                timerCounter = 0;
+            }
         }
     }
 
     public void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.name.Equals("CatPlayer"))
+        if (tutorialPanel != null)
         {
-            timerCounter = 0;
-            tutorialPanel.SetActive(true);
-            switch (type)
+            if (other.gameObject.name.Equals("CatPlayer"))
             {
-                case TutorialType.PROMPT:
-                    tutorialText.text = "Interacting with objects like these will display some dialogue.";
-                    break;
-                case TutorialType.PROXIMITY:
-                    tutorialText.text = "Getting close with objects like this will trigger something.";
-                    break;
-                case TutorialType.COLLECTIBLE:
-                    tutorialText.text = "Here's some catnip! Catnip will heal you. Yum!";
-                    break;
-                case TutorialType.ENEMY:
-                    tutorialText.text = "Bad guys! They'll shoot projectiles at you. Parry them back - if you want to. And don't forget that you can always run away like a scaredy-cat!";
-                    break;
-                case TutorialType.EXIT:
-                    tutorialText.text = "Got all that? Interact with this arcade machine and let's go!";
-                    break;
-                default:
-                    tutorialText.text = "?";
-                    break;
+                timerCounter = 0;
+                tutorialPanel.SetActive(true);
+                switch (type)
+                {
+                    case TutorialType.PROMPT:
+                        tutorialText.text = "Interacting with objects like these will display some dialogue.";
+                        break;
+                    case TutorialType.PROXIMITY:
+                        tutorialText.text = "Getting close with objects like this will trigger something.";
+                        break;
+                    case TutorialType.COLLECTIBLE:
+                        tutorialText.text = "Here's some catnip! Catnip will heal you. Yum!";
+                        break;
+                    case TutorialType.ENEMY:
+                        tutorialText.text = "Bad guys! They'll shoot projectiles at you. Parry them back - if you want to. And don't forget that you can always run away like a scaredy-cat!";
+                        break;
+                    case TutorialType.EXIT:
+                        tutorialText.text = "Got all that? Interact with this arcade machine and let's go!";
+                        break;
+                    default:
+                        tutorialText.text = "?";
+                        break;
+                }
+                timerCounter = 2;
             }
-            timerCounter = 2;
         }
     }
 
     public void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.name.Equals("CatPlayer"))
+        if (tutorialPanel != null)
         {
-            tutorialPanel.SetActive(false);
-            timerCounter = 0;
+            if (other.gameObject.name.Equals("CatPlayer"))
+            {
+                tutorialPanel.SetActive(false);
+                Destroy(GetComponent<Collider>());
+                timerCounter = 0;
+            }
         }
     }
 }

@@ -329,9 +329,16 @@ namespace Player
             {
                 if (_currentInteractable is Pickup)
                 {
-                    if (Health != 100)
+                    if (Health < 100)
                     {
-                        Health += 5;
+                        if (Health + 50 >= 100)
+                        {
+                            Health = 100;
+                        }
+                        else
+                        {
+                            Health += 50;
+                        }
                     }
                 }
 
