@@ -1,0 +1,55 @@
+using Player;
+using UnityEngine;
+
+public class Pickup : MonoBehaviour, InterfaceInteractable
+{
+    [SerializeField] private GameObject promptCanvas;
+    [SerializeField] private string itemName = "Catnip";
+
+    private PlayerController _player;
+
+    private void Start()
+    {
+        if (promptCanvas == null)
+            Debug.LogError("No prompt UI set!");
+
+        // Disable UI on game start
+        promptCanvas.SetActive(false);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            promptCanvas.SetActive(true);
+
+            _player = other.GetComponent<PlayerController>();
+            if (_player != null) _player.SetInteractable(this);
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            promptCanvas.SetActive(false);
+
+            _player = other.GetComponent<PlayerController>();
+            if (_player != null) _player.ClearInteractable();
+        }
+    }
+
+    // What happens when player press the Interact key. Default is E
+    public void Interact()
+    {
+        Debug.Log($"You got {itemName}! That good stuff!");
+
+        Destroy(gameObject);
+
+        if (_player != null)
+        {
+            _player.ClearInteractable();
+            _player = null;
+        }
+    }
+}

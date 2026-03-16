@@ -48,7 +48,12 @@ namespace Player
         private InterfaceInteractable _currentInteractable;
         private CinemachineCamera _danceCamera;
         private bool _dancing;
-        private bool _dead;
+
+        private bool _dead
+        {
+            get => Health <= 0;
+        }
+
         private bool _grounded;
         private bool _jumping;
         private Vector2 _look;
@@ -60,10 +65,17 @@ namespace Player
         [SerializeField] private DrawCombatZone _combatZone;
         private Vector3 _combatCenter;
 
-        public int Health { get; private set; }
+        private int _health = 100;
+        public int Health
+        {
+            get => _health;
+            private set => _health = Math.Clamp(value, 0, 100);
+        }
 
         // STATES: Exploring, Fighting, Talking
         public PlayerState currentState = PlayerState.Exploring;
+        private float _smoothedTurnBlend;
+
         public enum PlayerState
         {
             Exploring,
@@ -73,11 +85,10 @@ namespace Player
 
         private void Awake()
         {
-            Health = 100;
             _animator = GetComponent<Animator>();
             _characterController = GetComponent<CharacterController>();
             _backgroundMusicController = musicController.GetComponent<BackgroundMusicController>();
-            _animator.applyRootMotion = true;
+            _animator.ApplyBuiltinRootMotion();
             _audioSource = GetComponent<AudioSource>();
             _capsuleCollider = GetComponent<CapsuleCollider>();
             _capsuleCollider.enabled = false;
@@ -164,7 +175,15 @@ namespace Player
             }
             else
             {
-                _animator.SetFloat(Velx, 0f);
+                // float rawTurn = Mathf.Clamp(_look.x / 5f, -1f, 1f); // 5f = sensitivity tuning
+                _smoothedTurnBlend = Mathf.Lerp(_smoothedTurnBlend, _look.x, Time.deltaTime * 10f);
+
+                if (_smoothedTurnBlend > 0.5f)
+                {
+                    PlayFootStep();
+                }
+
+                _animator.SetFloat(Velx, _smoothedTurnBlend);
                 _animator.SetFloat(Vely, 0f);
             }
 
@@ -221,7 +240,6 @@ namespace Player
 
         public void Kill()
         {
-            _dead = true;
             Health = 0;
             PlayDeathSound();
             _characterController.enabled = false;
@@ -230,7 +248,6 @@ namespace Player
 
             ExitCombatState();
         }
-
 
 
         private void Dance(int level)
@@ -242,14 +259,15 @@ namespace Player
 
         private void OnMove(InputValue value)
         {
-            if (_grounded && !_dead) // we can't move through the air like we can on ground
+            if (_grounded && !_dead &&
+                currentState != PlayerState.Interacting) // we can't move through the air like we can on ground
             {
                 if (_dancing)
                 {
                     _animator.SetTrigger(ExitDance);
                     _dancing = false;
                 }
-                
+
                 _move = value.Get<Vector2>();
             }
             else
@@ -258,12 +276,16 @@ namespace Player
 
         private void OnLook(InputValue value)
         {
-            if (!_dancing && _grounded && !_dead) _look = value.Get<Vector2>();
+            if (!_dancing && _grounded && !_dead && currentState != PlayerState.Interacting)
+            {
+                _look = value.Get<Vector2>();
+                // _animator.SetFloat("velx", _look.y);
+            }
         }
 
         public void OnJump(InputValue value)
         {
-            if (_dead || !_grounded) return;
+            if (_dead || !_grounded && currentState != PlayerState.Interacting) return;
 
             _jumping = value.isPressed;
         }
@@ -297,8 +319,13 @@ namespace Player
 
         private void OnAttack(InputValue value)
         {
-            if (!value.isPressed || _backgroundMusicController.onBeat ==
-                BackgroundMusicController.BeatAccuracyMultiplier.Bad) return;
+            _backgroundMusicController.RegisterHit();
+
+            if (!value.isPressed ||
+                _backgroundMusicController.onBeat ==
+                BackgroundMusicController.BeatAccuracyMultiplier.Bad ||
+                currentState == PlayerState.Interacting)
+                return;
 
             var level = _backgroundMusicController.onBeat switch
             {
@@ -314,7 +341,18 @@ namespace Player
 
         public void OnInteract(InputValue value)
         {
-            if (value.isPressed && _currentInteractable != null && currentState != PlayerState.Fighting) _currentInteractable.Interact();
+            if (value.isPressed && _currentInteractable != null && !_dead && && currentState != PlayerState.Fighting)
+            {
+                if (_currentInteractable is Pickup)
+                {
+                    if (Health != 100)
+                    {
+                        Health += 5;
+                    }
+                }
+
+                _currentInteractable.Interact();
+            }
         }
 
         // Methods for OBJECTS to register themselves
@@ -331,11 +369,11 @@ namespace Player
         void TakeOnDamange(int damage = 10)
         {
             if (_dead) return;
-            
+
             Health -= damage;
-            
+
             _animator.SetTrigger(Hit);
-            
+
             if (Health <= 0)
             {
                 Kill();
@@ -349,7 +387,7 @@ namespace Player
                 var projectile = hit.gameObject.GetComponent<Projectile>();
                 if (_dancing && projectile != null)
                 {
-                   projectile.Parry();
+                    projectile.Parry();
                 }
                 else
                 {
