@@ -31,7 +31,7 @@ public class DialogueUIController : MonoBehaviour
 
         if (tree == null || tree.startNode == null)
         {
-            Debug.LogWarning("DialogueUIController: Tried to start a null or empty dialogue tree.");
+            // Debug.LogWarning("DialogueUIController: Tried to start a null or empty dialogue tree.");
             return;
         }
 

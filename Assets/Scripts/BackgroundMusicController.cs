@@ -14,8 +14,7 @@ public class BackgroundMusicController : MonoBehaviour
         Bad = 0,
         Okay = 1,
         Good = 2,
-        Perfect = 4,
-        Debug = 999
+        Perfect = 4
     }
     public AudioClip nowPlaying;
     public BeatAccuracyMultiplier onBeat;
@@ -64,12 +63,12 @@ public class BackgroundMusicController : MonoBehaviour
             rhythmMidpoint = rhythmPanel.transform.GetChild(0).gameObject;
             if (rhythmMidpoint == null)
             {
-                Debug.LogWarning("Could not get midpoint of beat panel!");
+                // Debug.LogWarning("Could not get midpoint of beat panel!");
             }
         }
         else
         {
-            Debug.LogWarning("Cannot find rhythm indicator panel!");
+            // Debug.LogWarning("Cannot find rhythm indicator panel!");
         }
 
         if (feedbackPanel != null)
@@ -81,7 +80,7 @@ public class BackgroundMusicController : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Cannot get rhythm feedback panel!");
+            // Debug.LogWarning("Cannot get rhythm feedback panel!");
         }
 
         if (nowPlaying == null)
@@ -123,6 +122,10 @@ public class BackgroundMusicController : MonoBehaviour
     // close we are to being on-beat.
     public void RegisterHit(bool forceBad = false)
     {
+        if (feedbackPanel == null)
+        {
+            return;
+        }
         DisableAllFeedbackText();
         RawImage r = rhythmMidpoint.GetComponent<RawImage>();
         hitRegisteredThisCycle = true;
@@ -145,7 +148,7 @@ public class BackgroundMusicController : MonoBehaviour
                 feedbackTextPerfect.SetActive(true);
                 break;
             default:
-                Debug.LogWarning("Invalid on beat type");
+                // Debug.LogWarning("Invalid on beat type");
                 break;
         }
     }
@@ -186,7 +189,7 @@ public class BackgroundMusicController : MonoBehaviour
     // this cycle entirely.
     private BeatAccuracyMultiplier CheckOnBeat()
     {
-        BeatAccuracyMultiplier checkVal = BeatAccuracyMultiplier.Debug;
+        BeatAccuracyMultiplier checkVal = BeatAccuracyMultiplier.Bad;
         float progress = timeCounter / cycleLength;
 
         if (progress < BEAT_THRESHOLD || progress > 1 - BEAT_THRESHOLD)
@@ -206,9 +209,9 @@ public class BackgroundMusicController : MonoBehaviour
             // If we're here, then we are completely between beats. Check to see whether
             // this is the first frame for which that's true - and tell the player that
             // they missed a beat.
-            if (checkVal != BeatAccuracyMultiplier.Bad && !hitRegisteredThisCycle)
+            if (onBeat != BeatAccuracyMultiplier.Bad && !hitRegisteredThisCycle)
             {
-                Debug.Log("Forcing a miss");
+                // Debug.Log("Forcing a miss");
                 RegisterHit(true);
             }
             checkVal = BeatAccuracyMultiplier.Bad;
@@ -217,11 +220,11 @@ public class BackgroundMusicController : MonoBehaviour
         {
             if ((int)checkVal > 0)
             {
-                Debug.Log("We are ON beat, score multiplier " + checkVal);
+                // Debug.Log("We are ON beat, score multiplier " + checkVal);
             }
             else
             {
-                Debug.Log("We are OFF beat");
+                // Debug.Log("We are OFF beat");
             }
         }
 
@@ -240,7 +243,7 @@ public class BackgroundMusicController : MonoBehaviour
         if (rhythmPanel == null) return;
 
         float currentValue = cycleLength - timeCounter;
-        float panelWidth = ((RectTransform) rhythmPanel.transform).rect.width;
+        float panelWidth = ((RectTransform)rhythmPanel.transform).rect.width;
 
         while (currentValue < 2.5)
         {
@@ -278,7 +281,7 @@ public class BackgroundMusicController : MonoBehaviour
 
         int bpm = FindBPM(volume, freq, splitFrameSize);
 
-        Debug.Log("BPM: " + bpm);
+        // Debug.Log("BPM: " + bpm);
 
         return bpm;
     }

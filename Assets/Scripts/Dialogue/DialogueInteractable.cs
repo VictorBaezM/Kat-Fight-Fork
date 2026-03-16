@@ -74,7 +74,7 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
     {
         if (dialogueTree == null || dialogueUI == null)
         {
-            Debug.LogWarning($"DialogueInteractable on {gameObject.name}: missing tree or UI controller.");
+            // Debug.LogWarning($"DialogueInteractable on {gameObject.name}: missing tree or UI controller.");
             return;
         }
 

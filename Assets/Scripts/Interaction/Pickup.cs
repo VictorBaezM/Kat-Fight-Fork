@@ -11,7 +11,7 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
     private void Start()
     {
         if (promptCanvas == null)
-            Debug.LogError("No prompt UI set!");
+            // Debug.LogError("No prompt UI set!");
 
         // Disable UI on game start
         promptCanvas.SetActive(false);
@@ -42,7 +42,7 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
     // What happens when player press the Interact key. Default is E
     public void Interact()
     {
-        Debug.Log($"You got {itemName}! That good stuff!");
+        // Debug.Log($"You got {itemName}! That good stuff!");
 
         Destroy(gameObject);
 

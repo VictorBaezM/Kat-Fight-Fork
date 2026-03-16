@@ -40,6 +40,7 @@ public class TutorialController : MonoBehaviour
     {
         if (other.gameObject.name.Equals("CatPlayer"))
         {
+            timerCounter = 0;
             tutorialPanel.SetActive(true);
             switch (type)
             {
@@ -62,7 +63,7 @@ public class TutorialController : MonoBehaviour
                     tutorialText.text = "?";
                     break;
             }
-            timerCounter = 5;
+            timerCounter = 2;
         }
     }
 
