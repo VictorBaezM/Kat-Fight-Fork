@@ -4051,7 +4051,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 671226259127570091, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019577347439576553, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 4019577347439576553, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4361842696629991129, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590861525029215835, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 7405775779041972633, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
       propertyPath: m_Pivot.x
@@ -4087,15 +4103,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7405775779041972633, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.2160666
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7405775779041972633, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.2160666
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7405775779041972633, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2.2160666
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7405775779041972633, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
       propertyPath: m_LocalPosition.x
