@@ -63,12 +63,12 @@ public class BackgroundMusicController : MonoBehaviour
             rhythmMidpoint = rhythmPanel.transform.GetChild(0).gameObject;
             if (rhythmMidpoint == null)
             {
-                Debug.LogWarning("Could not get midpoint of beat panel!");
+                // Debug.LogWarning("Could not get midpoint of beat panel!");
             }
         }
         else
         {
-            Debug.LogWarning("Cannot find rhythm indicator panel!");
+            // Debug.LogWarning("Cannot find rhythm indicator panel!");
         }
 
         if (feedbackPanel != null)
@@ -80,7 +80,7 @@ public class BackgroundMusicController : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Cannot get rhythm feedback panel!");
+            // Debug.LogWarning("Cannot get rhythm feedback panel!");
         }
 
         if (nowPlaying == null)
@@ -148,7 +148,7 @@ public class BackgroundMusicController : MonoBehaviour
                 feedbackTextPerfect.SetActive(true);
                 break;
             default:
-                Debug.LogWarning("Invalid on beat type");
+                // Debug.LogWarning("Invalid on beat type");
                 break;
         }
     }
@@ -211,7 +211,7 @@ public class BackgroundMusicController : MonoBehaviour
             // they missed a beat.
             if (onBeat != BeatAccuracyMultiplier.Bad && !hitRegisteredThisCycle)
             {
-                Debug.Log("Forcing a miss");
+                // Debug.Log("Forcing a miss");
                 RegisterHit(true);
             }
             checkVal = BeatAccuracyMultiplier.Bad;
@@ -220,11 +220,11 @@ public class BackgroundMusicController : MonoBehaviour
         {
             if ((int)checkVal > 0)
             {
-                Debug.Log("We are ON beat, score multiplier " + checkVal);
+                // Debug.Log("We are ON beat, score multiplier " + checkVal);
             }
             else
             {
-                Debug.Log("We are OFF beat");
+                // Debug.Log("We are OFF beat");
             }
         }
 
@@ -281,7 +281,7 @@ public class BackgroundMusicController : MonoBehaviour
 
         int bpm = FindBPM(volume, freq, splitFrameSize);
 
-        Debug.Log("BPM: " + bpm);
+        // Debug.Log("BPM: " + bpm);
 
         return bpm;
     }

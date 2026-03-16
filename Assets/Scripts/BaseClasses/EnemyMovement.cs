@@ -86,7 +86,7 @@ public class EnemyMovement : MonoBehaviour
             {
                 setState(State.Attacking);
                 audio_player.PlayOneShot(encounter_clip);
-                Debug.Log("Started Attacking: " + player);
+                // Debug.Log("Started Attacking: " + player);
                 projectile_handler.initiate(player);
             }
         }
@@ -113,7 +113,7 @@ public class EnemyMovement : MonoBehaviour
         var projectile = other.GetComponentInParent<Projectile>();
         if (projectile && !projectile.enemy_immune)
         {
-            Debug.Log("This projectile has hurt the enemy");
+            // Debug.Log("This projectile has hurt the enemy");
             Destroy(projectile.gameObject);
         }
     }
@@ -164,7 +164,7 @@ public class EnemyMovement : MonoBehaviour
         }
 
         var destination_waypoint = waypoints.transform.GetChild(current_waypoint);
-        Debug.Log("Going to waypoint: " + current_waypoint);
+        // Debug.Log("Going to waypoint: " + current_waypoint);
         nav_mesh_agent.SetDestination(destination_waypoint.position);
         nav_mesh_agent.speed = speed;
         nav_mesh_agent.acceleration = speed * 1000;

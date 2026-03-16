@@ -98,7 +98,7 @@ public class Projectile : MonoBehaviour
         var normalize_vector = Vector3.Normalize(waypoint_distance);
         var velocity_vector = normalize_vector * parry_speed;
         var time_expected = waypoint_distance.magnitude / velocity_vector.magnitude;
-        Debug.Log(time_expected);
+        // Debug.Log(time_expected);
         return time_expected;
     }
 }

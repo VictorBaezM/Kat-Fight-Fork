@@ -11,7 +11,7 @@ public class ExitTutorial : MonoBehaviour, InterfaceInteractable
     void Start()
     {
         if (promptCanvas == null)
-            Debug.LogError("No prompt UI set!");
+            // Debug.LogError("No prompt UI set!");
 
         // Disable UI on game start
         promptCanvas.SetActive(false);
@@ -48,7 +48,7 @@ public class ExitTutorial : MonoBehaviour, InterfaceInteractable
     // What happens when player press the Interact key. Default is E
     public void Interact()
     {
-        Debug.Log($"Exiting tutorial!");
+        // Debug.Log($"Exiting tutorial!");
 
         Destroy(gameObject);
 
