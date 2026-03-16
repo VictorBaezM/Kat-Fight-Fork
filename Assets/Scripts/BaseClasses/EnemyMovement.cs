@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class EnemyMovement : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class EnemyMovement : MonoBehaviour
     public GameObject waypoints;
     public AudioClip encounter_clip;
     public Boolean debug;
+    public Slider slider;
+    public float life =100;
     private AudioSource audio_player;
 
     public float speed = 10f;
@@ -28,6 +31,9 @@ public class EnemyMovement : MonoBehaviour
     public float aggro_range = 8f;
     private float arrival_time; //time that it takes the enemy to reach a waypoint
     private float delay_remaining;
+    private float life_bleed_interval = 1;
+    private float life_bleed_remaining;
+    private float bleed_amount = 1;
     private NavMeshAgent nav_mesh_agent;
     private ProjectileHandler projectile_handler;
     private Rigidbody rigid_body;
@@ -40,6 +46,8 @@ public class EnemyMovement : MonoBehaviour
         projectile_handler = GetComponent<ProjectileHandler>();
         audio_player = GetComponent<AudioSource>();
         current_state = State.Patroling;
+        slider.value = life;
+        life_bleed_remaining = life_bleed_interval;
         current_waypoint = 0;
         arrival_time = 0;
         nextWaypoint();
@@ -62,6 +70,24 @@ public class EnemyMovement : MonoBehaviour
 
     private void Update()
     {
+
+        if (current_state == State.Attacking)
+        {
+            life_bleed_remaining-=Time.deltaTime;
+            if(life_bleed_remaining < 0 && life>0)
+            {
+                life_bleed_remaining = life_bleed_interval;
+                life -= bleed_amount;
+                slider.value = life;
+            }
+        }
+
+          if (life <= 0)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         if (debug == true)
         {
             Debug.DrawRay(rigid_body.transform.position, Quaternion.Euler(0, 0, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
@@ -113,6 +139,9 @@ public class EnemyMovement : MonoBehaviour
         var projectile = other.GetComponentInParent<Projectile>();
         if (projectile && !projectile.enemy_immune)
         {
+            life -= 25;
+            if(life>=0)
+            slider.value = life;
             // Debug.Log("This projectile has hurt the enemy");
             Destroy(projectile.gameObject);
         }
