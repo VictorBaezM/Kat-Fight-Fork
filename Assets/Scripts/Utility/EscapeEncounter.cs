@@ -25,7 +25,7 @@ public class EscapeEncounter : MonoBehaviour
         ResetEscapeTimer();
     }
     
-    void LateUpdate()
+    void LateUpdate() // need late update or conflicts with playerController update
     {
         if (_player.currentState == PlayerController.PlayerState.Fighting)
         {
