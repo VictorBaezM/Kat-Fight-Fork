@@ -121,10 +121,10 @@ namespace Player
             }
 
             // Stop camera from rotating
-            if (_dancing)
-            {
-                _look = Vector2.zero;
-            }
+            // if (_dancing)
+            // {
+            //     _look = Vector2.zero;
+            // }
 
             var state = _animator.GetCurrentAnimatorStateInfo(0);
             if (state.IsTag("Dance"))
