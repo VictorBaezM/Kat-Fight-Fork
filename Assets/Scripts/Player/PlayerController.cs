@@ -123,16 +123,17 @@ namespace Player
             else if (!_animator.IsInTransition(0)) _dancing = false;
 
 
-            if (_dancing)
-            {
-                _danceCamera.Priority = 10;
-                _playerCamera.Priority = 5;
-            }
-            else
-            {
-                _playerCamera.Priority = 10;
-                _danceCamera.Priority = 5;
-            }
+            // Uncomment to enable dance cam transition.
+            // if (_dancing)
+            // {
+            //     _danceCamera.Priority = 10;
+            //     _playerCamera.Priority = 5;
+            // }
+            // else
+            // {
+            //     _playerCamera.Priority = 10;
+            //     _danceCamera.Priority = 5;
+            // }
 
             _grounded = _characterController.isGrounded;
 
