@@ -365,7 +365,12 @@ namespace Player
         {
             if (hit.gameObject.CompareTag("Projectile"))
             {
+                //Debug.Log("I am hit");
                 var projectile = hit.gameObject.GetComponent<Projectile>();
+                if (projectile == null)
+                {
+                    projectile = hit.gameObject.GetComponentInParent<Projectile>();
+                }
                 if (_dancing && projectile != null)
                 {
                     projectile.Parry();
@@ -373,6 +378,7 @@ namespace Player
                 else
                 {
                     TakeOnDamange();
+                    Destroy(projectile.gameObject);
                 }
             }
         }
