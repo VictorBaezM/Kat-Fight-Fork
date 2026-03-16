@@ -9,29 +9,25 @@ public class DrawCombatZone : MonoBehaviour
 {
 
     public int steps = 50;
-    public float radius = 3f;
+    public float radius = 10f;
     
     private LineRenderer line;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         line = GetComponent<LineRenderer>();
         
         // Base settings in case we want more circles in the future.
-        line.useWorldSpace = false;        
+        line.useWorldSpace = true;        
         line.loop = true;
         
-        DrawZone();
+        hideZone();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void drawZone(Vector3 centerPosition)
     {
-        
-    }
+        line.enabled = true;
 
-    void DrawZone()
-    {
         line.positionCount = steps;
 
         for (int i = 0; i < steps; i++)
@@ -42,7 +38,12 @@ public class DrawCombatZone : MonoBehaviour
             float x = Mathf.Sin(angle) * radius;
             float z = Mathf.Cos(angle) * radius;
 
-            line.SetPosition(i, new Vector3(x, 0f, z));
+            line.SetPosition(i, new Vector3(centerPosition.x + x, centerPosition.y + 0.1f, centerPosition.z + z));
         }
+    }
+
+    public void hideZone()
+    {
+        line.enabled = false;
     }
 }
