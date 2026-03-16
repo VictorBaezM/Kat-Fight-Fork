@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using Player;
 
 public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
@@ -15,6 +16,9 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
 
    [Header("Behavior")]
    [SerializeField] private bool autoStartOnProximity = false;
+
+    [Header("Events")]
+    [SerializeField] private UnityEvent onDialogueFinished;
 
     private PlayerController _playerInput;
     private bool _dialogueActive = false;
@@ -89,5 +93,6 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
     public void OnDialogueEnded()
     {
         _dialogueActive = false;
+        onDialogueFinished?.Invoke();
     }
 }

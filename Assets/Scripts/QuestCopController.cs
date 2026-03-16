@@ -1,23 +1,29 @@
 using UnityEngine;
-using System.Linq;
 
 public class QuestCopController : MonoBehaviour
 {
-    public GameObject[] enemies;
     public GameObject boss;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    private bool _bossSpawned;
+
+    private void Start()
     {
-        
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnAllEnemiesDefeated += OnAllEnemiesDefeated;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDestroy()
     {
-        if (enemies.All(enemy => enemy == null) && boss != null)
-        {
-            // Spawn the boss
-            boss = Instantiate(boss);
-        }
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnAllEnemiesDefeated -= OnAllEnemiesDefeated;
+    }
+
+    private void OnAllEnemiesDefeated()
+    {
+        if (_bossSpawned || boss == null) return;
+        _bossSpawned = true;
+
+        Instantiate(boss);
+        Debug.Log("Boss spawned!");
     }
 }
