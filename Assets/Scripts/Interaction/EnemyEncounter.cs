@@ -15,7 +15,7 @@ public class EnemyEncounter : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             _player = other.GetComponent<PlayerController>();
-            if (_player != null && _player.currentState != PlayerController.PlayerState.Interacting)
+            if (_player != null && _player.currentState == PlayerController.PlayerState.Exploring)
             {
                 _player.EnterCombatState();
             }

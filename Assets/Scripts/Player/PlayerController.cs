@@ -314,7 +314,7 @@ namespace Player
 
         public void OnInteract(InputValue value)
         {
-            if (value.isPressed && _currentInteractable != null) _currentInteractable.Interact();
+            if (value.isPressed && _currentInteractable != null && currentState != PlayerState.Fighting) _currentInteractable.Interact();
         }
 
         // Methods for OBJECTS to register themselves

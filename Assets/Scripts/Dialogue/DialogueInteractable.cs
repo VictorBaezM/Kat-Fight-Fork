@@ -44,7 +44,7 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
             _playerInput.SetInteractable(this);
         }
 
-        if (autoStartOnProximity && !_dialogueActive)
+        if (autoStartOnProximity && !_dialogueActive && _playerInput.currentState != PlayerController.PlayerState.Fighting)
         {
             _dialogueActive = true;
             Interact();
