@@ -56,10 +56,11 @@ namespace Player
         private CinemachineCamera _playerCamera;
         private Vector3 _playerVelocity = Vector3.zero;
         private Vector2 _smoothedMotion;
-
+        // COMBAT ZONE 
+        [SerializeField] private DrawCombatZone _combatZone;
+        private Vector3 _combatCenter;
 
         public int Health { get; private set; }
-
 
         // STATES: Exploring, Fighting, Talking
         public PlayerState currentState = PlayerState.Exploring;
@@ -171,6 +172,29 @@ namespace Player
             if (_characterController.enabled)
             {
                 _characterController.Move(finalMove * Time.deltaTime);
+
+                // CLAMPING THE PLAYER IN FIGHTING ZONE
+                if (currentState == PlayerState.Fighting)
+                {
+                    Vector3 currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
+                    Vector3 centerXZ = new Vector3(_combatCenter.x, 0f, _combatCenter.z);
+
+                    float maxDist = _combatZone.radius - _characterController.radius - 0.05f;
+
+                    if (Vector3.Distance(currentXZ, centerXZ) > maxDist)
+                    {
+                        // find arena edge point
+                        Vector3 arenaEdge = centerXZ + (currentXZ - centerXZ).normalized * maxDist;
+
+                        // just moving the character back causes it to get stuck in circle sometimes.
+                        // so we teleport
+                        Vector3 safePosition = new Vector3(arenaEdge.x, transform.position.y, arenaEdge.z);
+
+                        // _characterController.enabled = false;
+                        transform.position = safePosition;
+                        // _characterController.enabled = true;
+                    }
+                }
             }
 
             transform.Rotate(0, _look.x * RotationSpeed * Time.deltaTime, 0f);
@@ -203,6 +227,8 @@ namespace Player
             _characterController.enabled = false;
             _capsuleCollider.enabled = true;
             _animator.SetTrigger(Death);
+
+            ExitCombatState();
         }
 
 
@@ -251,6 +277,22 @@ namespace Player
         {
             if (!_audioSource.isPlaying && _audioSource.resource != footstep)
                 _audioSource.PlayOneShot(deathSound, 0.5f);
+        }
+
+        public void EnterCombatState()
+        {
+            if (currentState != PlayerState.Fighting)
+            {
+                currentState = PlayerState.Fighting;
+                _combatCenter = transform.position; // current player pos
+                _combatZone.drawZone(_combatCenter);
+            }
+        }
+
+        public void ExitCombatState()
+        {
+            currentState = PlayerState.Exploring;
+            _combatZone.hideZone();
         }
 
         private void OnAttack(InputValue value)
