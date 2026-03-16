@@ -3554,6 +3554,10 @@ PrefabInstance:
       propertyPath: musicController
       value: 
       objectReference: {fileID: 1064394903}
+    - target: {fileID: 4729964519031585799, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7661853294496059791, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: m_LocalPosition.x
       value: -59.699997
@@ -4051,7 +4055,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 671226259127570091, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4019577347439576553, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
       propertyPath: m_VerticalAlignment
