@@ -106,7 +106,7 @@ public class DialogueUIController : MonoBehaviour
     {
         yield return null; // wait one frame so the button press isn't also read as a jump
 
-        if (_playerInput != null)
+        if (_playerInput != null && _playerInput.currentState != PlayerController.PlayerState.Fighting)
         {
             _playerInput.currentState = PlayerController.PlayerState.Exploring;
             _playerInput = null;
