@@ -9,7 +9,7 @@ public class PauseMenuController : MonoBehaviour
     void Start()
     {
         pauseAction = InputSystem.actions.FindAction("Pause");
-       cGroup = GetComponent<CanvasGroup>();
+        cGroup = GetComponent<CanvasGroup>();
     }
 
     // Update is called once per frame
@@ -22,11 +22,17 @@ public class PauseMenuController : MonoBehaviour
                 cGroup.interactable = false;
                 cGroup.blocksRaycasts = false;
                 cGroup.alpha = 0f;
+
+                Time.timeScale = 1f;
+                AudioListener.pause = false;
             } else
             {
                 cGroup.interactable = true;
                 cGroup.blocksRaycasts = true;
                 cGroup.alpha = 1f;
+
+                Time.timeScale = 0f;
+                AudioListener.pause = true;
             }
         }
     }
