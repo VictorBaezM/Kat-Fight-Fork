@@ -1,13 +1,18 @@
-using System.Numerics;
 using Player;
 using UnityEngine;
 
 public class EnemyEncounter : MonoBehaviour
 {
+    [SerializeField] private DrawCombatZone combatZone;
+
     private PlayerController _player;
+
+    // things from enemy
     private UnityEngine.AI.NavMeshAgent _navAgent;
     private EnemyMovement _enemyMovement;
     private Animator _animator;
+    
+    private Vector3 _combatCenter;
 
     private bool _isActiveFighter = false;
 
@@ -16,6 +21,14 @@ public class EnemyEncounter : MonoBehaviour
         _navAgent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         _enemyMovement = GetComponent<EnemyMovement>();
         _animator = GetComponent<Animator>();
+    }
+
+    private void LateUpdate()
+    {
+        if (_isActiveFighter)
+        {
+            TrapActiveFighter();
+        }
     }
 
     private void OnEnable()
@@ -40,6 +53,30 @@ public class EnemyEncounter : MonoBehaviour
         }
     }
 
+    private void TrapActiveFighter()
+    {
+        Vector3 currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
+        Vector3 centerXZ = new Vector3(_combatCenter.x, 0f, _combatCenter.z);
+
+        float maxDist = combatZone.radius - _navAgent.radius - 0.05f;
+
+        if (Vector3.Distance(currentXZ, centerXZ) > maxDist)
+        {
+            Vector3 arenaEdge = centerXZ + (currentXZ - centerXZ).normalized * maxDist;
+            Vector3 safePosition = new Vector3(arenaEdge.x, transform.position.y, arenaEdge.z);
+
+            _navAgent.Warp(safePosition);
+        }
+
+        // clamp the destination so the agent doesn't keep going out the zone
+        Vector3 destXZ = new Vector3(_navAgent.destination.x, 0f, _navAgent.destination.z);
+        if (Vector3.Distance(destXZ, centerXZ) > maxDist)
+        {
+            Vector3 clampedDest = centerXZ + (destXZ - centerXZ).normalized * maxDist;
+            _navAgent.SetDestination(new Vector3(clampedDest.x, _navAgent.destination.y, clampedDest.z));
+        }
+    }
+
     private void HandleCombatStateChange(bool isCombatActive, GameObject activeEnemy)
     {
         if (isCombatActive)
@@ -48,7 +85,9 @@ public class EnemyEncounter : MonoBehaviour
             if (activeEnemy == this.gameObject)
             {
                 _isActiveFighter = true;
-            } 
+                _combatCenter = _player.CombatCenter;
+                _activeArenaRadius = combatZone.radius;
+            }
             else
             {
                 _isActiveFighter = false;
