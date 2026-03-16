@@ -89,7 +89,7 @@ public class HUDController : MonoBehaviour
     private void UpdateEnemyCount(int defeated, int total)
     {
         if (enemyCountText != null)
-            enemyCountText.text = $"Enemies: {defeated} / {total}";
+            enemyCountText.text = $"Enemies defeated: {defeated} / {total}";
     }
 
     private void UpdateTimerDisplay()
