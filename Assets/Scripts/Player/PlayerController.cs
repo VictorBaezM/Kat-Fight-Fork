@@ -277,6 +277,8 @@ namespace Player
 
         private void OnAttack(InputValue value)
         {
+            _backgroundMusicController.RegisterHit();
+
             if (!value.isPressed ||
                 _backgroundMusicController.onBeat ==
                 BackgroundMusicController.BeatAccuracyMultiplier.Bad ||
