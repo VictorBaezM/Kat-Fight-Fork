@@ -18,7 +18,12 @@ public class GameManager : MonoBehaviour
 
     public State CurrentState { get; private set; } = State.Playing;
 
+    public GameObject bossPrefab;
+
+    private GameObject bossEnemy;
+
     [Header("UI References")]
+    [SerializeField] private GameObject victoryUI;
     [SerializeField] private GameObject gameOverUI;
 
     private readonly List<EnemyMovement> _activeEnemies = new List<EnemyMovement>();
@@ -63,13 +68,30 @@ public class GameManager : MonoBehaviour
 
         if (_activeEnemies.Count == 0 && CurrentState == State.Playing)
         {
-            OnAllEnemiesDefeated?.Invoke();
+            if (bossEnemy == null)
+            {
+                bossEnemy = Instantiate(bossPrefab).gameObject;
+            }
+            else
+            {
+                TriggerVictory();
+            }
         }
     }
 
     public int GetEnemyCount()
     {
         return _activeEnemies.Count;
+    }
+
+    public void TriggerVictory()
+    {
+        if (CurrentState != State.Playing) return;
+
+        CurrentState = State.Victory;
+
+        // Small delay so the death animation can play
+        Invoke(nameof(ShowVictoryUI), 1.5f);
     }
 
     public void TriggerGameOver()
@@ -80,6 +102,15 @@ public class GameManager : MonoBehaviour
 
         // Small delay so the death animation can play
         Invoke(nameof(ShowGameOverUI), 1.5f);
+    }
+
+    private void ShowVictoryUI()
+    {
+        if (victoryUI != null)
+        {
+            victoryUI.SetActive(true);
+        }
+        FreezeAndUnlockCursor();
     }
 
     private void ShowGameOverUI()
