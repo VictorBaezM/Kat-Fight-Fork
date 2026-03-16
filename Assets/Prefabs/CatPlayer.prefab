@@ -3729,6 +3729,7 @@ GameObject:
   - component: {fileID: 677302822301184415}
   - component: {fileID: 2101882652325833012}
   - component: {fileID: 8679149698092240875}
+  - component: {fileID: 1884041113594506674}
   m_Layer: 0
   m_Name: CatPlayer
   m_TagString: Player
@@ -3974,6 +3975,22 @@ CapsuleCollider:
   m_Height: 1
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1884041113594506674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7967858297834894787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efda7d84aeaf048f7b060e1008677616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  combatZone: {fileID: 0}
+  escapePanel: {fileID: 0}
+  escapeText: {fileID: 0}
+  maxEscapeTime: 5
 --- !u!1 &8043730262657568658
 GameObject:
   m_ObjectHideFlags: 0
