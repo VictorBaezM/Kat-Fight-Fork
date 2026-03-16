@@ -39,6 +39,10 @@ public class Projectile : MonoBehaviour
 
     public void Parry()
     {
+        if (parent==null)
+        {
+            Destroy(gameObject);
+        }
         enemy_immune = false;
         expire_remaining = projectile_expire + 2f;
         changeColor();
