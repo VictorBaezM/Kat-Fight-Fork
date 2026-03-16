@@ -20,19 +20,25 @@ public class TutorialController : MonoBehaviour
 
     void Start()
     {
-        tutorialText = tutorialPanel.transform.GetChild(0).GetComponent<TMP_Text>();
+        if (tutorialPanel != null)
+        {
+            tutorialText = tutorialPanel.transform.GetChild(0).GetComponent<TMP_Text>();
+        }
     }
 
     void Update()
     {
-        if (timerCounter > 0)
+        if (tutorialPanel != null)
         {
-            timerCounter -= Time.deltaTime;
-        }
-        if (timerCounter < 0)
-        {
-            tutorialPanel.SetActive(false);
-            timerCounter = 0;
+            if (timerCounter > 0)
+            {
+                timerCounter -= Time.deltaTime;
+            }
+            if (timerCounter < 0)
+            {
+                tutorialPanel.SetActive(false);
+                timerCounter = 0;
+            }
         }
     }
 
@@ -72,6 +78,7 @@ public class TutorialController : MonoBehaviour
         if (other.gameObject.name.Equals("CatPlayer"))
         {
             tutorialPanel.SetActive(false);
+            Destroy(GetComponent<Collider>());
             timerCounter = 0;
         }
     }
