@@ -869,7 +869,7 @@ Transform:
   m_GameObject: {fileID: 2199301147179125521}
   serializedVersion: 2
   m_LocalRotation: {x: 0.003504774, y: -0.99467295, z: 0.036133997, w: 0.09647712}
-  m_LocalPosition: {x: 1.5535133, y: 1, z: 2.3893714}
+  m_LocalPosition: {x: 1.7988058, y: 1.04, z: 2.7666404}
   m_LocalScale: {x: 1.13, y: 1.22, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -936,7 +936,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 1, z: -2.85}
+  FollowOffset: {x: 0, y: 1.04, z: -3.3}
 --- !u!114 &6342216709131878430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -952,7 +952,7 @@ MonoBehaviour:
   FocusTarget: 2
   CustomTarget: {fileID: 0}
   FocusDepthOffset: 3.38
-  Damping: 3.98
+  Damping: 2.24
 --- !u!1 &2249921280431567672
 GameObject:
   m_ObjectHideFlags: 0
@@ -3152,8 +3152,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6603010759384409493}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.15040463, y: 0.072340354, z: -0.011035791, w: 0.98591256}
-  m_LocalPosition: {x: -0.5172625, y: 1, z: -1.2469722}
+  m_LocalRotation: {x: 0.08854427, y: 0.16954789, z: -0.015296751, w: 0.98141706}
+  m_LocalPosition: {x: -0.76631486, y: 1.5, z: -1.8473661}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3220,7 +3220,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 1, z: -1.35}
+  FollowOffset: {x: 0, y: 1.5, z: -2}
 --- !u!114 &3426890289732007805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3243,8 +3243,8 @@ MonoBehaviour:
       Size: {x: 0.8, y: 0.8}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
-  TargetOffset: {x: -0.05, y: 0, z: 1.92}
-  Damping: {x: 0.5, y: 0.5}
+  TargetOffset: {x: 2, y: 0, z: 5.92}
+  Damping: {x: 0, y: 0}
   Lookahead:
     Enabled: 0
     Time: 0
@@ -3818,7 +3818,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6caba5caaaf045acbfe41fc1615c4cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerSpeed: 5
+  playerSpeed: 7
   gravityValue: -9.81
   jumpHeight: 1
   musicController: {fileID: 0}
@@ -3827,6 +3827,7 @@ MonoBehaviour:
   danceCamera: {fileID: 2199301147179125521}
   playerCamera: {fileID: 6603010759384409493}
   kill: 0
+  _combatZone: {fileID: 0}
   currentState: 0
 --- !u!143 &677302822301184415
 CharacterController:
