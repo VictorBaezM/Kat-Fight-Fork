@@ -92,7 +92,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8992b61503ca71b49991ca4aff47a106, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  is_parryable: 0
   parryed: 0
   enemy_immune: 1
 --- !u!1 &4265688509325455655

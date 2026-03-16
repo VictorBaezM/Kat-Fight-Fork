@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,6 +11,9 @@ public class EnemyMovement : MonoBehaviour
     }
 
     public GameObject waypoints;
+    public AudioClip encounter_clip;
+    public Boolean debug;
+    private AudioSource audio_player;
 
     public float speed = 10f;
     public int attack_pattern = 2; //attack pattern must be greater than 1 and less than the amount of waypoints.
@@ -27,12 +31,14 @@ public class EnemyMovement : MonoBehaviour
     private NavMeshAgent nav_mesh_agent;
     private ProjectileHandler projectile_handler;
     private Rigidbody rigid_body;
+    private GameObject player;
 
     private void Start()
     {
         nav_mesh_agent = GetComponent<NavMeshAgent>();
         rigid_body = GetComponent<Rigidbody>();
         projectile_handler = GetComponent<ProjectileHandler>();
+        audio_player = GetComponent<AudioSource>();
         current_state = State.Patroling;
         current_waypoint = 0;
         arrival_time = 0;
@@ -42,20 +48,46 @@ public class EnemyMovement : MonoBehaviour
             GameManager.Instance.RegisterEnemy(this);
     }
 
+    private Boolean detectPlayer(Quaternion direction)
+    {
+        Debug.DrawRay(rigid_body.transform.position, direction * (rigid_body.transform.forward * aggro_range), Color.green);
+        var result =  Physics.Raycast(direction*rigid_body.transform.position, rigid_body.transform.forward, 
+                                out var hit,aggro_range) && hit.collider.CompareTag("Player");
+        if (result)
+        {
+            player = hit.collider.gameObject;
+        }
+        return result;
+    }
+
     private void Update()
     {
-        calculateWaypointTime();
+        if (debug == true)
+        {
+            Debug.DrawRay(rigid_body.transform.position, Quaternion.Euler(0, 0, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
+            Debug.DrawRay(rigid_body.transform.position, Quaternion.Euler(0, 20, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
+            Debug.DrawRay(rigid_body.transform.position, Quaternion.Euler(0, -20, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
+        }
+            calculateWaypointTime();
         if (current_state == State.Patroling)
         {
-            var seesPlayer = Physics.Raycast(rigid_body.transform.position, rigid_body.transform.forward, out var hit,
-                                 aggro_range) &&
-                             hit.collider.CompareTag("Player");
-            Debug.DrawRay(rigid_body.transform.position, rigid_body.transform.forward, Color.green);
+
+            var direction_1 = Quaternion.Euler(0, 0, 0);
+            var direction_2 = Quaternion.Euler(0, 20, 0);
+            var direction_3 = Quaternion.Euler(0, -20, 0);
+            var detect_1 = detectPlayer(direction_1);
+            var detect_2 = detectPlayer(direction_2);
+            var detect_3 = detectPlayer(direction_3);
+
+            var seesPlayer = detect_1 || detect_2 || detect_3;
+
+            Debug.DrawRay(rigid_body.transform.position, rigid_body.transform.forward* aggro_range, Color.green);
             if (seesPlayer)
             {
                 setState(State.Attacking);
-                Debug.Log("Started Attacking: " + hit.collider.gameObject);
-                projectile_handler.initiate(hit.collider.gameObject);
+                audio_player.PlayOneShot(encounter_clip);
+                Debug.Log("Started Attacking: " + player);
+                projectile_handler.initiate(player);
             }
         }
 

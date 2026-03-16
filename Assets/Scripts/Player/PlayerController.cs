@@ -63,7 +63,7 @@ namespace Player
         private Vector2 _smoothedMotion;
         // COMBAT ZONE
         [SerializeField] private DrawCombatZone _combatZone;
-        private Vector3 _combatCenter;
+        public Vector3 CombatCenter { get; private set; }
 
         private int _health = 100;
         public int Health
@@ -191,29 +191,6 @@ namespace Player
             if (_characterController.enabled)
             {
                 _characterController.Move(finalMove * Time.deltaTime);
-
-                // CLAMPING THE PLAYER IN FIGHTING ZONE
-                if (currentState == PlayerState.Fighting)
-                {
-                    Vector3 currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
-                    Vector3 centerXZ = new Vector3(_combatCenter.x, 0f, _combatCenter.z);
-
-                    float maxDist = _combatZone.radius - _characterController.radius - 0.05f;
-
-                    if (Vector3.Distance(currentXZ, centerXZ) > maxDist)
-                    {
-                        // find arena edge point
-                        Vector3 arenaEdge = centerXZ + (currentXZ - centerXZ).normalized * maxDist;
-
-                        // just moving the character back causes it to get stuck in circle sometimes.
-                        // so we teleport
-                        Vector3 safePosition = new Vector3(arenaEdge.x, transform.position.y, arenaEdge.z);
-
-                        // _characterController.enabled = false;
-                        transform.position = safePosition;
-                        // _characterController.enabled = true;
-                    }
-                }
             }
 
             transform.Rotate(0, _look.x * RotationSpeed * Time.deltaTime, 0f);
@@ -310,8 +287,8 @@ namespace Player
             if (currentState != PlayerState.Fighting)
             {
                 currentState = PlayerState.Fighting;
-                _combatCenter = transform.position; // current player pos
-                _combatZone.drawZone(_combatCenter);
+                CombatCenter = transform.position; // current player pos
+                _combatZone.drawZone(CombatCenter);
             }
         }
 
@@ -388,7 +365,12 @@ namespace Player
         {
             if (hit.gameObject.CompareTag("Projectile"))
             {
+                //Debug.Log("I am hit");
                 var projectile = hit.gameObject.GetComponent<Projectile>();
+                if (projectile == null)
+                {
+                    projectile = hit.gameObject.GetComponentInParent<Projectile>();
+                }
                 if (_dancing && projectile != null)
                 {
                     projectile.Parry();
@@ -396,6 +378,7 @@ namespace Player
                 else
                 {
                     TakeOnDamange();
+                    Destroy(projectile.gameObject);
                 }
             }
         }
