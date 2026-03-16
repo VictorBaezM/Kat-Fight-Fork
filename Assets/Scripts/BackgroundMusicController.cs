@@ -208,6 +208,7 @@ public class BackgroundMusicController : MonoBehaviour
             // they missed a beat.
             if (checkVal != BeatAccuracyMultiplier.Bad && !hitRegisteredThisCycle)
             {
+                Debug.Log("Forcing a miss");
                 RegisterHit(true);
             }
             checkVal = BeatAccuracyMultiplier.Bad;
@@ -239,7 +240,7 @@ public class BackgroundMusicController : MonoBehaviour
         if (rhythmPanel == null) return;
 
         float currentValue = cycleLength - timeCounter;
-        float panelWidth = ((RectTransform)rhythmPanel.transform).rect.width;
+        float panelWidth = ((RectTransform) rhythmPanel.transform).rect.width;
 
         while (currentValue < 2.5)
         {
