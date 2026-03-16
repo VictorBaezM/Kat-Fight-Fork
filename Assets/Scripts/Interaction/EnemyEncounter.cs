@@ -96,11 +96,17 @@ public class EnemyEncounter : MonoBehaviour
     {
         if (isCombatActive)
         {
+            if (_player == null)
+            {
+                _player = Object.FindAnyObjectByType<PlayerController>();
+            }
+
+            _combatCenter = _player.CombatCenter;
+
             // Helps determine who we're fighting and who to freeze
             if (activeEnemy == this.gameObject)
             {
                 _isActiveFighter = true;
-                _combatCenter = _player.CombatCenter;
             }
             else // enemy isnt the active fighter
             {
