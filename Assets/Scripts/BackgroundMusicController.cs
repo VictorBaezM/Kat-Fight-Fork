@@ -56,6 +56,8 @@ public class BackgroundMusicController : MonoBehaviour
     void Start()
     {
         m_AudioSource = GetComponent<AudioSource>();
+        m_AudioSource.loop = true;
+        m_AudioSource.volume = 0.107f;
         SetupClips();
 
         if (rhythmPanel != null)
