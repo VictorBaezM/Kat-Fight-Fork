@@ -37,6 +37,9 @@ public class EnemyMovement : MonoBehaviour
         current_waypoint = 0;
         arrival_time = 0;
         nextWaypoint();
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.RegisterEnemy(this);
     }
 
     private void Update()

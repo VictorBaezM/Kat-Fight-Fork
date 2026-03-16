@@ -61,7 +61,7 @@ namespace Player
         private CinemachineCamera _playerCamera;
         private Vector3 _playerVelocity = Vector3.zero;
         private Vector2 _smoothedMotion;
-        // COMBAT ZONE 
+        // COMBAT ZONE
         [SerializeField] private DrawCombatZone _combatZone;
         private Vector3 _combatCenter;
 
@@ -247,6 +247,10 @@ namespace Player
             _animator.SetTrigger(Death);
 
             ExitCombatState();
+
+            // Notify GameManager to show Game Over screen
+            if (GameManager.Instance != null)
+                GameManager.Instance.TriggerGameOver();
         }
 
 

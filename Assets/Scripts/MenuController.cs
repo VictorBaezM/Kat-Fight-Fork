@@ -20,7 +20,7 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Scenes/BasicCity");
+        SceneManager.LoadScene("Scenes/CityBattle");
         Time.timeScale = 1f;
     }
 
