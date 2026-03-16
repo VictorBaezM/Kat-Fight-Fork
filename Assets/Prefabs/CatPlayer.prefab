@@ -3728,7 +3728,6 @@ GameObject:
   - component: {fileID: 1794261316835802876}
   - component: {fileID: 677302822301184415}
   - component: {fileID: 2101882652325833012}
-  - component: {fileID: 8679149698092240875}
   - component: {fileID: 4947002638712696580}
   m_Layer: 0
   m_Name: CatPlayer
@@ -3854,7 +3853,7 @@ CharacterController:
   m_StepOffset: 0.3
   m_SkinWidth: 0.05
   m_MinMoveDistance: 0
-  m_Center: {x: 0, y: 0.57, z: 0}
+  m_Center: {x: 0, y: 0.575, z: 0}
 --- !u!82 &2101882652325833012
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3952,29 +3951,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!136 &8679149698092240875
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7967858297834894787}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 1
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &4947002638712696580
 MonoBehaviour:
   m_ObjectHideFlags: 0
