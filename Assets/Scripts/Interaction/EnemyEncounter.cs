@@ -16,6 +16,7 @@ public class EnemyEncounter : MonoBehaviour
     private Vector3 _combatCenter;
 
     private bool _isActiveFighter = false;
+    private float _agentRadius;
 
     private void Awake()
     {
@@ -23,6 +24,7 @@ public class EnemyEncounter : MonoBehaviour
         _enemyMovement = GetComponent<EnemyMovement>();
         _animator = GetComponent<Animator>();
         _projectileHandler = GetComponent<ProjectileHandler>();
+        _agentRadius = _navAgent != null ? _navAgent.radius : 0.5f;
     }
 
     private void LateUpdate()
@@ -60,22 +62,33 @@ public class EnemyEncounter : MonoBehaviour
         Vector3 currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
         Vector3 centerXZ = new Vector3(_combatCenter.x, 0f, _combatCenter.z);
 
-        float maxDist = combatZone.radius - _navAgent.radius - 0.05f;
+        float maxDist = combatZone.radius - _agentRadius - 0.05f;
 
         if (Vector3.Distance(currentXZ, centerXZ) > maxDist)
         {
             Vector3 arenaEdge = centerXZ + (currentXZ - centerXZ).normalized * maxDist;
             Vector3 safePosition = new Vector3(arenaEdge.x, transform.position.y, arenaEdge.z);
 
-            _navAgent.Warp(safePosition);
+            // in case enemy doesnt have ai pathing logic
+            if (_navAgent != null)
+            {
+                _navAgent.Warp(safePosition);
+            }
+            else
+            {
+                transform.position = safePosition;
+            }
         }
 
         // clamp the destination so the agent doesn't keep going out the zone
-        Vector3 destXZ = new Vector3(_navAgent.destination.x, 0f, _navAgent.destination.z);
-        if (Vector3.Distance(destXZ, centerXZ) > maxDist)
+        if (_navAgent != null)
         {
-            Vector3 clampedDest = centerXZ + (destXZ - centerXZ).normalized * maxDist;
-            _navAgent.SetDestination(new Vector3(clampedDest.x, _navAgent.destination.y, clampedDest.z));
+            Vector3 destXZ = new Vector3(_navAgent.destination.x, 0f, _navAgent.destination.z);
+            if (Vector3.Distance(destXZ, centerXZ) > maxDist)
+            {
+                Vector3 clampedDest = centerXZ + (destXZ - centerXZ).normalized * maxDist;
+                _navAgent.SetDestination(new Vector3(clampedDest.x, _navAgent.destination.y, clampedDest.z));
+            }
         }
     }
 
@@ -89,7 +102,7 @@ public class EnemyEncounter : MonoBehaviour
                 _isActiveFighter = true;
                 _combatCenter = _player.CombatCenter;
             }
-            else
+            else // enemy isnt the active fighter
             {
                 _isActiveFighter = false;
                 // need a bunch of if != null or null reference errors in console
@@ -102,9 +115,32 @@ public class EnemyEncounter : MonoBehaviour
                     _projectileHandler.enabled = false;
                     _projectileHandler.ClearActiveProjectiles();
                 }
+
+                Vector3 currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
+                Vector3 centerXZ = new Vector3(_combatCenter.x, 0f, _combatCenter.z);
+
+                float distFromZone = Vector3.Distance(currentXZ, centerXZ);
+
+                if (distFromZone < combatZone.radius)
+                {
+                    Vector3 direction = (currentXZ - centerXZ).normalized;
+
+                    Vector3 outsideEdge = centerXZ + direction * (combatZone.radius * 1.2f);
+                    Vector3 safePosition = new Vector3(outsideEdge.x, transform.position.y, outsideEdge.z);
+
+                    // in case enemy doesnt have ai pathing logic
+                    if (_navAgent != null)
+                    {
+                        _navAgent.Warp(safePosition);
+                    }
+                    else
+                    {
+                        transform.position = safePosition;
+                    }
+                }
             }
         }
-        else
+        else // we arent fighting anymore
         {
             _isActiveFighter = false;
             if (_animator != null) _animator.speed = 1f;
