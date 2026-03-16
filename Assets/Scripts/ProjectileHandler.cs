@@ -36,7 +36,7 @@ public class ProjectileHandler : MonoBehaviour
                 var script_reference = projectile_reference.GetComponent<Projectile>();
                 script_reference.setParent(enemy_movement);
 
-                Debug.Log("Player vector: " + (body.transform.position - player_reference.transform.position));
+                // Debug.Log("Player vector: " + (body.transform.position - player_reference.transform.position));
 
 
                 var projectile_body = projectile_reference.GetComponent<Rigidbody>();
