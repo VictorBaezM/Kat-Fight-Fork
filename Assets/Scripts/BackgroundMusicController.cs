@@ -14,8 +14,7 @@ public class BackgroundMusicController : MonoBehaviour
         Bad = 0,
         Okay = 1,
         Good = 2,
-        Perfect = 4,
-        Debug = 999
+        Perfect = 4
     }
     public AudioClip nowPlaying;
     public BeatAccuracyMultiplier onBeat;
@@ -186,7 +185,7 @@ public class BackgroundMusicController : MonoBehaviour
     // this cycle entirely.
     private BeatAccuracyMultiplier CheckOnBeat()
     {
-        BeatAccuracyMultiplier checkVal = BeatAccuracyMultiplier.Debug;
+        BeatAccuracyMultiplier checkVal = BeatAccuracyMultiplier.Bad;
         float progress = timeCounter / cycleLength;
 
         if (progress < BEAT_THRESHOLD || progress > 1 - BEAT_THRESHOLD)
@@ -206,7 +205,7 @@ public class BackgroundMusicController : MonoBehaviour
             // If we're here, then we are completely between beats. Check to see whether
             // this is the first frame for which that's true - and tell the player that
             // they missed a beat.
-            if (checkVal != BeatAccuracyMultiplier.Bad && !hitRegisteredThisCycle)
+            if (onBeat != BeatAccuracyMultiplier.Bad && !hitRegisteredThisCycle)
             {
                 Debug.Log("Forcing a miss");
                 RegisterHit(true);

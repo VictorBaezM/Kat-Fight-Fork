@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class ExitTutorial : MonoBehaviour, InterfaceInteractable
 {
-    private GameObject promptCanvas;
+    public GameObject promptCanvas;
     private string itemName = "Catnip";    
     
     private PlayerController _player;
