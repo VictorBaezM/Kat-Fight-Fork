@@ -11,7 +11,8 @@ public class EnemyEncounter : MonoBehaviour
     private UnityEngine.AI.NavMeshAgent _navAgent;
     private EnemyMovement _enemyMovement;
     private Animator _animator;
-    
+    private ProjectileHandler _projectileHandler;
+
     private Vector3 _combatCenter;
 
     private bool _isActiveFighter = false;
@@ -21,6 +22,7 @@ public class EnemyEncounter : MonoBehaviour
         _navAgent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         _enemyMovement = GetComponent<EnemyMovement>();
         _animator = GetComponent<Animator>();
+        _projectileHandler = GetComponent<ProjectileHandler>();
     }
 
     private void LateUpdate()
@@ -86,7 +88,6 @@ public class EnemyEncounter : MonoBehaviour
             {
                 _isActiveFighter = true;
                 _combatCenter = _player.CombatCenter;
-                _activeArenaRadius = combatZone.radius;
             }
             else
             {
@@ -95,6 +96,12 @@ public class EnemyEncounter : MonoBehaviour
                 if (_animator != null) _animator.speed = 0f; 
                 if (_enemyMovement != null) _enemyMovement.enabled = false;
                 if (_navAgent != null) _navAgent.isStopped = true;
+
+                if (_projectileHandler != null)
+                {
+                    _projectileHandler.enabled = false;
+                    _projectileHandler.ClearActiveProjectiles();
+                }
             }
         }
         else
@@ -103,6 +110,13 @@ public class EnemyEncounter : MonoBehaviour
             if (_animator != null) _animator.speed = 1f;
             if (_enemyMovement != null) _enemyMovement.enabled = true;
             if (_navAgent != null) _navAgent.isStopped = false; 
+
+            if (_projectileHandler != null)
+            {   
+                // fighting over, re-enable projectile handler but don't it let actively shoot
+                _projectileHandler.enabled = true;
+                _projectileHandler.terminate();
+            }
         }
     }
 }
