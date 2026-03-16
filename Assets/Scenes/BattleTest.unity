@@ -774,6 +774,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3112205360409859241, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
   m_PrefabInstance: {fileID: 1557866117}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1084779956 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+  m_PrefabInstance: {fileID: 1557866117}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084779954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab0b175b5b4cbf408b5ce6905c00cf81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1089940703
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1062,8 +1073,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 219483094917194861, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: aggro_range
-      value: 19.8
+      value: 27
       objectReference: {fileID: 0}
+    - target: {fileID: 219483094917194861, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
+      propertyPath: background_music_controller
+      value: 
+      objectReference: {fileID: 1084779956}
     - target: {fileID: 4490486309382079155, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.6572628
