@@ -913,6 +913,8 @@ MonoBehaviour:
   waypoints: {fileID: 4774446168972389782}
   encounter_clip: {fileID: 8300000, guid: 6334959ffb1601441a60fd32c49fa5e9, type: 3}
   debug: 0
+  slider: {fileID: 0}
+  life: 100
   speed: 10
   attack_pattern: 7
   transition_delay: 6
@@ -978,7 +980,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
