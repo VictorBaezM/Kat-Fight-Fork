@@ -1363,6 +1363,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -2.48
       objectReference: {fileID: 0}
+    - target: {fileID: 2563189985147954025, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+      propertyPath: combatZone
+      value: 
+      objectReference: {fileID: 1311871100}
     - target: {fileID: 3449588242384875295, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.4
@@ -4262,6 +4266,18 @@ PrefabInstance:
       propertyPath: escapePanel
       value: 
       objectReference: {fileID: 1360425310}
+    - target: {fileID: 4947002638712696580, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: combatZone
+      value: 
+      objectReference: {fileID: 1311871100}
+    - target: {fileID: 4947002638712696580, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: escapeText
+      value: 
+      objectReference: {fileID: 1360425309}
+    - target: {fileID: 4947002638712696580, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: escapePanel
+      value: 
+      objectReference: {fileID: 1360425310}
     - target: {fileID: 7661853294496059791, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.88
@@ -5174,6 +5190,10 @@ PrefabInstance:
       propertyPath: life
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 3429990916936770413, guid: cef8a9be72043f34bb0708f8c7172d0f, type: 3}
+      propertyPath: combatZone
+      value: 
+      objectReference: {fileID: 1311871100}
     - target: {fileID: 3479316696165340585, guid: cef8a9be72043f34bb0708f8c7172d0f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -77.8
@@ -7118,6 +7138,10 @@ PrefabInstance:
       propertyPath: life
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 2865171442348667871, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
+      propertyPath: combatZone
+      value: 
+      objectReference: {fileID: 1311871100}
     - target: {fileID: 3449588242384875295, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3
@@ -9807,6 +9831,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -16.9
       objectReference: {fileID: 0}
+    - target: {fileID: 8692544510728739579, guid: b648a93e6358aaa42a0772720dec963c, type: 3}
+      propertyPath: combatZone
+      value: 
+      objectReference: {fileID: 1311871100}
     - target: {fileID: 8905986407668948630, guid: b648a93e6358aaa42a0772720dec963c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 72.8
