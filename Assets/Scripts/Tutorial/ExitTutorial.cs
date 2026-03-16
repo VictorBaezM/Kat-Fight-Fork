@@ -52,6 +52,6 @@ public class ExitTutorial : MonoBehaviour, InterfaceInteractable
 
         Destroy(gameObject);
 
-        SceneManager.LoadScene("Scenes/CityBattle");
+        SceneManager.LoadScene("Scenes/Level1");
     }
 }
