@@ -10,7 +10,6 @@ namespace Player
     [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(AudioSource))]
-    [RequireComponent(typeof(CapsuleCollider))]
     public class PlayerController : MonoBehaviour
     {
         private const float RotationSpeed = 100f;
@@ -41,13 +40,20 @@ namespace Player
         [Header("Components")] private Animator _animator;
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
-        private CapsuleCollider _capsuleCollider;
         private CharacterController _characterController;
 
         // Whatever the player is standing next to
         private InterfaceInteractable _currentInteractable;
         private CinemachineCamera _danceCamera;
-        private bool _dancing;
+
+        private bool _dancing
+        {
+            get
+            {
+                var state = _animator.GetCurrentAnimatorStateInfo(0);
+                return state.IsTag("Dance");
+            }
+        }
 
         private bool _dead
         {
@@ -98,11 +104,10 @@ namespace Player
             _characterController = GetComponent<CharacterController>();
             _backgroundMusicController = musicController.GetComponent<BackgroundMusicController>();
             _audioSource = GetComponent<AudioSource>();
-            _capsuleCollider = GetComponent<CapsuleCollider>();
-            _capsuleCollider.enabled = false;
             _danceCamera = danceCamera.GetComponent<CinemachineCamera>();
             _playerCamera = playerCamera.GetComponent<CinemachineCamera>();
         }
+        
 
         private void Update()
         {
@@ -120,29 +125,12 @@ namespace Player
                 _jumping = false;
             }
 
-            // Stop camera from rotating
-            // if (_dancing)
-            // {
-            //     _look = Vector2.zero;
-            // }
+            
 
-            var state = _animator.GetCurrentAnimatorStateInfo(0);
-            if (state.IsTag("Dance"))
-                _dancing = true;
-            else if (!_animator.IsInTransition(0)) _dancing = false;
-
-
-            // Uncomment to enable dance cam transition.
-            // if (_dancing)
-            // {
-            //     _danceCamera.Priority = 10;
-            //     _playerCamera.Priority = 5;
-            // }
-            // else
-            // {
-            //     _playerCamera.Priority = 10;
-            //     _danceCamera.Priority = 5;
-            // }
+            if (_dancing)
+            {
+                _look = Vector2.zero;
+            }
 
             _grounded = _characterController.isGrounded;
 
@@ -218,7 +206,6 @@ namespace Player
 
         private void OnAnimatorMove()
         {
-            _animator.ApplyBuiltinRootMotion();
             if (_dancing)
             {
                 var rootMotion = _animator.deltaPosition;
@@ -236,8 +223,6 @@ namespace Player
         {
             Health = 0;
             PlayDeathSound();
-            _characterController.enabled = false;
-            _capsuleCollider.enabled = true;
             _animator.SetTrigger(Death);
 
             ExitCombatState();
@@ -252,7 +237,6 @@ namespace Player
         {
             _animator.SetTrigger(DanceTrigger);
             _animator.SetInteger(DanceLevel, level);
-            _dancing = true;
         }
 
         private void OnMove(InputValue value)
@@ -263,7 +247,6 @@ namespace Player
                 if (_dancing)
                 {
                     _animator.SetTrigger(ExitDance);
-                    _dancing = false;
                 }
 
                 _move = value.Get<Vector2>();
