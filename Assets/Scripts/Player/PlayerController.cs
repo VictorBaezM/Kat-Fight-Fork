@@ -341,7 +341,7 @@ namespace Player
 
         public void OnInteract(InputValue value)
         {
-            if (value.isPressed && _currentInteractable != null && !_dead && && currentState != PlayerState.Fighting)
+            if (value.isPressed && _currentInteractable != null && !_dead && currentState != PlayerState.Fighting)
             {
                 if (_currentInteractable is Pickup)
                 {
