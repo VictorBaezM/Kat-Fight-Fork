@@ -116,7 +116,14 @@ namespace Player
             if (currentState == PlayerState.Interacting)
             {
                 _move = Vector2.zero;
+                _look = Vector2.zero;
                 _jumping = false;
+            }
+
+            // Stop camera from rotating
+            if (_dancing)
+            {
+                _look = Vector2.zero;
             }
 
             var state = _animator.GetCurrentAnimatorStateInfo(0);
@@ -270,7 +277,6 @@ namespace Player
             if (!_dancing && _grounded && !_dead && currentState != PlayerState.Interacting)
             {
                 _look = value.Get<Vector2>();
-                // _animator.SetFloat("velx", _look.y);
             }
         }
 
