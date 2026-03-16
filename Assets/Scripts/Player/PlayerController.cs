@@ -33,8 +33,6 @@ namespace Player
         [SerializeField] private GameObject danceCamera;
         [SerializeField] private GameObject playerCamera;
 
-
-        [SerializeField] private bool kill;
         private Vector3 _airVelocity;
 
         [Header("Components")] private Animator _animator;
@@ -111,12 +109,6 @@ namespace Player
 
         private void Update()
         {
-            if (kill)
-            {
-                kill = false;
-                Kill();
-            }
-
             // Stop all player motion when talking to something
             if (currentState == PlayerState.Interacting)
             {
