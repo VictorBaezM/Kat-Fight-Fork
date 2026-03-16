@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
+using Player;
 
 public class EnemyMovement : MonoBehaviour
 {
@@ -84,6 +85,10 @@ public class EnemyMovement : MonoBehaviour
 
           if (life <= 0)
         {
+            if (player != null)
+            {
+                player.GetComponent<PlayerController>().ExitCombatState();
+            }
             Destroy(gameObject);
             return;
         }

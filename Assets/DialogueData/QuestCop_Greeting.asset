@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2e43bf1dfb794ddaaa0832d4e01f1dc, type: 3}
+  m_Name: QuestCop_Greeting
+  m_EditorClassIdentifier: 
+  speakerName: QuestCop
+  dialogueText: Hey there, kitty! Are you a bad enough dude to wipe out all the bad
+    guys in this town?
+  nextNode: {fileID: 0}
+  choices:
+  - choiceLabel: Heck yes! I'm the cat for the job.
+    nextNode: {fileID: 11400000, guid: 90ec598b8a9ff8a4e91caf1ca7ebbb66, type: 2}
+  - choiceLabel: Uh, no. I don't want to.
+    nextNode: {fileID: 11400000, guid: 5c23ed9b436ef143d98ecd0e262c1c4c, type: 2}
