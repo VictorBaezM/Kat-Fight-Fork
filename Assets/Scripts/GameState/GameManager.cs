@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -22,6 +23,14 @@ public class GameManager : MonoBehaviour
 
     private readonly List<EnemyMovement> _activeEnemies = new List<EnemyMovement>();
 
+    public event Action<int, int> OnEnemyCountChanged;
+    public event Action OnAllEnemiesDefeated;
+
+    private int _totalEnemies;
+    private bool _totalEnemiesLocked;
+
+    public int TotalEnemies => _totalEnemies;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -31,6 +40,7 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+        StartCoroutine(LockEnemyCountNextFrame());
     }
 
     private void OnDestroy()
@@ -48,7 +58,13 @@ public class GameManager : MonoBehaviour
     {
         _activeEnemies.Remove(enemy);
 
-        // Check for victory condition (all enemies defeated)
+        int defeated = _totalEnemies - _activeEnemies.Count;
+        OnEnemyCountChanged?.Invoke(defeated, _totalEnemies);
+
+        if (_activeEnemies.Count == 0 && CurrentState == State.Playing)
+        {
+            OnAllEnemiesDefeated?.Invoke();
+        }
     }
 
     public int GetEnemyCount()
@@ -91,5 +107,12 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("Scenes/MainMenu");
+    }
+
+    private IEnumerator LockEnemyCountNextFrame()
+    {
+        yield return null; // wait one frame so all enemies have called RegisterEnemy()
+        _totalEnemies = _activeEnemies.Count;
+        _totalEnemiesLocked = true;
     }
 }

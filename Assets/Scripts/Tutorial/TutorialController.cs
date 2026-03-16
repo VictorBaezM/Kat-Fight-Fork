@@ -54,7 +54,7 @@ public class TutorialController : MonoBehaviour
                     tutorialText.text = "Here's some catnip! Catnip will heal you. Yum!";
                     break;
                 case TutorialType.ENEMY:
-                    tutorialText.text = "Bad guys! They'll shoot projectiles at you. Use [Square] or [X] on your controller or [Enter] on your keyboard to parry them back at them - if you want to.";
+                    tutorialText.text = "Bad guys! They'll shoot projectiles at you. Parry them back - if you want to. And don't forget that you can always run away like a scaredy-cat!";
                     break;
                 case TutorialType.EXIT:
                     tutorialText.text = "Got all that? Interact with this arcade machine and let's go!";

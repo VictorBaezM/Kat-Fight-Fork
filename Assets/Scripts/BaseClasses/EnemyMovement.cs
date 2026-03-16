@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
+using Player;
 
 public class EnemyMovement : MonoBehaviour
 {
@@ -46,7 +47,8 @@ public class EnemyMovement : MonoBehaviour
         projectile_handler = GetComponent<ProjectileHandler>();
         audio_player = GetComponent<AudioSource>();
         current_state = State.Patroling;
-        slider.value = life;
+        if (slider != null)
+            slider.value = life;
         life_bleed_remaining = life_bleed_interval;
         current_waypoint = 0;
         arrival_time = 0;
@@ -59,7 +61,7 @@ public class EnemyMovement : MonoBehaviour
     private Boolean detectPlayer(Quaternion direction)
     {
         Debug.DrawRay(rigid_body.transform.position, direction * (rigid_body.transform.forward * aggro_range), Color.green);
-        var result =  Physics.Raycast(direction*rigid_body.transform.position, rigid_body.transform.forward, 
+        var result =  Physics.Raycast(direction*rigid_body.transform.position, rigid_body.transform.forward,
                                 out var hit,aggro_range) && hit.collider.CompareTag("Player");
         if (result)
         {
@@ -78,12 +80,19 @@ public class EnemyMovement : MonoBehaviour
             {
                 life_bleed_remaining = life_bleed_interval;
                 life -= bleed_amount;
-                slider.value = life;
+                if (slider != null)
+                    slider.value = life;
             }
         }
 
           if (life <= 0)
         {
+            if (player != null)
+            {
+                player.GetComponent<PlayerController>().ExitCombatState();
+            }
+            if (GameManager.Instance != null)
+                GameManager.Instance.UnregisterEnemy(this);
             Destroy(gameObject);
             return;
         }
@@ -140,7 +149,7 @@ public class EnemyMovement : MonoBehaviour
         if (projectile && !projectile.enemy_immune)
         {
             life -= 25;
-            if(life>=0)
+            if(life>=0 && slider != null)
             slider.value = life;
             // Debug.Log("This projectile has hurt the enemy");
             Destroy(projectile.gameObject);

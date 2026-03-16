@@ -1,0 +1,104 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using Player;
+
+public class HUDController : MonoBehaviour
+{
+    [Header("Health")]
+    [SerializeField] private Image healthBarFill;
+    [SerializeField] private TextMeshProUGUI healthText;
+
+    [Header("Enemies")]
+    [SerializeField] private TextMeshProUGUI enemyCountText;
+
+    [Header("Timer")]
+    [SerializeField] private TextMeshProUGUI timerText;
+    [SerializeField] private bool showTimer = true;
+
+    private PlayerController _player;
+    private float _elapsedTime;
+    private bool _timerRunning;
+    private int _maxHealth = 100;
+
+    private void Start()
+    {
+        _player = FindFirstObjectByType<PlayerController>();
+
+        if (_player != null)
+        {
+            _player.OnHealthChanged += UpdateHealth;
+            UpdateHealth(_player.Health);
+        }
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnEnemyCountChanged += UpdateEnemyCount;
+        }
+
+        // Initialize displays
+        UpdateEnemyCount(0, 3);
+        UpdateTimerDisplay();
+
+        if (timerText != null)
+            timerText.gameObject.SetActive(showTimer);
+    }
+
+    private void OnDestroy()
+    {
+        if (_player != null)
+            _player.OnHealthChanged -= UpdateHealth;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnEnemyCountChanged -= UpdateEnemyCount;
+    }
+
+    private void Update()
+    {
+        if (_timerRunning && showTimer)
+        {
+            _elapsedTime += Time.deltaTime;
+            UpdateTimerDisplay();
+        }
+    }
+
+    public void StartTimer()
+    {
+        _timerRunning = true;
+    }
+
+    public void StopTimer()
+    {
+        _timerRunning = false;
+    }
+
+    private void UpdateHealth(int currentHealth)
+    {
+        float ratio = (float)currentHealth / _maxHealth;
+
+        if (healthBarFill != null)
+        {
+            healthBarFill.fillAmount = ratio;
+            healthBarFill.color = Color.Lerp(Color.red, Color.green, ratio);
+        }
+
+        if (healthText != null)
+            healthText.text = $"{currentHealth} / {_maxHealth}";
+    }
+
+    private void UpdateEnemyCount(int defeated, int total)
+    {
+        if (enemyCountText != null)
+            enemyCountText.text = $"Enemies: {defeated} / {total}";
+    }
+
+    private void UpdateTimerDisplay()
+    {
+        if (timerText != null)
+        {
+            int minutes = Mathf.FloorToInt(_elapsedTime / 60f);
+            int seconds = Mathf.FloorToInt(_elapsedTime % 60f);
+            timerText.text = $"{minutes:00}:{seconds:00}";
+        }
+    }
+}

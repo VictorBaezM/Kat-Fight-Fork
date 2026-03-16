@@ -69,7 +69,11 @@ namespace Player
         public int Health
         {
             get => _health;
-            private set => _health = Math.Clamp(value, 0, 100);
+            private set
+            {
+                _health = Math.Clamp(value, 0, 100);
+                OnHealthChanged?.Invoke(_health);
+            }
         }
 
         // STATES: Exploring, Fighting, Talking
@@ -82,6 +86,8 @@ namespace Player
             Fighting,
             Interacting
         }
+
+        public event Action<int> OnHealthChanged;
 
         private void Awake()
         {

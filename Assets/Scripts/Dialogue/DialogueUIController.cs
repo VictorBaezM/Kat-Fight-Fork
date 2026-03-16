@@ -142,25 +142,39 @@ public class DialogueUIController : MonoBehaviour
         }
     }
 
-   private void ClearChoices()
-   {
-       foreach (Transform child in choicesContainer)
-       {
-           Destroy(child.gameObject);
-       }
-   }
+    private void ClearChoices()
+    {
+        foreach (Transform child in choicesContainer)
+        {
+            Destroy(child.gameObject);
+        }
+    }
 
-   private System.Collections.IEnumerator SelectButtonNextFrame()
-   {
-       yield return null; // wait one frame for Destroy() to finish
+    private System.Collections.IEnumerator SelectButtonNextFrame()
+    {
+        // Wait until EventSystem is available (may not be ready on scene start)
+        while (EventSystem.current == null)
+            yield return null;
 
-       if (_currentNode.HasChoices && choicesContainer.childCount > 0)
-       {
-           EventSystem.current.SetSelectedGameObject(choicesContainer.GetChild(0).gameObject);
-       }
-       else
-       {
-           EventSystem.current.SetSelectedGameObject(continueButton.gameObject);
-       }
-   }
+        // Yield one frame to let newly instantiated buttons lay out
+        yield return null;
+
+        GameObject target = null;
+        if (_currentNode != null && _currentNode.HasChoices && choicesContainer.childCount > 0)
+        {
+            target = choicesContainer.GetChild(0).gameObject;
+        }
+        else if (continueButton != null)
+        {
+            target = continueButton.gameObject;
+        }
+
+        if (target != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(target);
+        } else {
+            Debug.LogWarning("No button to select for dialogue node: " + _currentNode.dialogueText);
+        }
+    }
 }
