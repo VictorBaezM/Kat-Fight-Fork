@@ -1,0 +1,57 @@
+using Player;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class ExitTutorial : MonoBehaviour, InterfaceInteractable
+{
+    private GameObject promptCanvas;
+    private string itemName = "Catnip";    
+    
+    private PlayerController _player;
+    void Start()
+    {
+     if (promptCanvas == null)
+            Debug.LogError("No prompt UI set!");
+
+        // Disable UI on game start
+        promptCanvas.SetActive(false);   
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            promptCanvas.SetActive(true);
+
+            _player = other.GetComponent<PlayerController>();
+            if (_player != null) _player.SetInteractable(this);
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            promptCanvas.SetActive(false);
+
+            _player = other.GetComponent<PlayerController>();
+            if (_player != null) _player.ClearInteractable();
+        }
+    }
+
+// What happens when player press the Interact key. Default is E
+    public void Interact()
+    {
+        Debug.Log($"Exiting tutorial!");
+
+        Destroy(gameObject);
+
+        SceneManager.LoadScene("Scenes/BasicCity");
+    }
+}

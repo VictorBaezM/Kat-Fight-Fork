@@ -21,7 +21,7 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Scenes/CityBattle");
+        SceneManager.LoadScene("Scenes/Tutorial");
         Time.timeScale = 1f;
     }
 
