@@ -97,7 +97,6 @@ namespace Player
             _animator = GetComponent<Animator>();
             _characterController = GetComponent<CharacterController>();
             _backgroundMusicController = musicController.GetComponent<BackgroundMusicController>();
-            _animator.ApplyBuiltinRootMotion();
             _audioSource = GetComponent<AudioSource>();
             _capsuleCollider = GetComponent<CapsuleCollider>();
             _capsuleCollider.enabled = false;
@@ -212,6 +211,7 @@ namespace Player
 
         private void OnAnimatorMove()
         {
+            _animator.ApplyBuiltinRootMotion();
             if (_dancing)
             {
                 var rootMotion = _animator.deltaPosition;
