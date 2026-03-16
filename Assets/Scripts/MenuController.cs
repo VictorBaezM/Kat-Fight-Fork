@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
 {
+    public GameObject mainMenuPanel;
     public GameObject settingsPanel;
     public GameObject creditsPanel;
 
@@ -11,6 +12,7 @@ public class MainMenuController : MonoBehaviour
     void Start()
     {
         pauseMenuCanvasGroup = transform.parent.gameObject.GetComponent<CanvasGroup>();
+        mainMenuPanel = this.transform.gameObject;
     }
 
     // Update is called once per frame
@@ -29,6 +31,7 @@ public class MainMenuController : MonoBehaviour
     {
         if (!settingsPanel.activeInHierarchy)
         {
+            mainMenuPanel.SetActive(false);
             settingsPanel.SetActive(true);
         }
     }
@@ -37,6 +40,7 @@ public class MainMenuController : MonoBehaviour
     {
         if (settingsPanel.activeInHierarchy)
         {
+            mainMenuPanel.SetActive(true);
             settingsPanel.SetActive(false);
         }
     }
@@ -45,6 +49,7 @@ public class MainMenuController : MonoBehaviour
     {
         if (!creditsPanel.activeInHierarchy)
         {
+            mainMenuPanel.SetActive(false);
             creditsPanel.SetActive(true);
         }
     }
@@ -53,6 +58,7 @@ public class MainMenuController : MonoBehaviour
     {
         if (creditsPanel.activeInHierarchy)
         {
+            mainMenuPanel.SetActive(true);
             creditsPanel.SetActive(false);
         }
     }
