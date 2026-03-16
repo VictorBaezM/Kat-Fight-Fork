@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
     public GameObject settingsPanel;
+    public GameObject creditsPanel;
 
     private CanvasGroup pauseMenuCanvasGroup;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -20,7 +21,7 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Scenes/BasicCity");
+        SceneManager.LoadScene("Scenes/CityBattle");
         Time.timeScale = 1f;
     }
 
@@ -37,6 +38,22 @@ public class MainMenuController : MonoBehaviour
         if (settingsPanel.activeInHierarchy)
         {
             settingsPanel.SetActive(false);
+        }
+    }
+
+    public void OpenCredits()
+    {
+        if (!creditsPanel.activeInHierarchy)
+        {
+            creditsPanel.SetActive(true);
+        }
+    }
+
+    public void CloseCredits()
+    {
+        if (creditsPanel.activeInHierarchy)
+        {
+            creditsPanel.SetActive(false);
         }
     }
 

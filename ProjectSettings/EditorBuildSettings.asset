@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BasicCity.unity
     guid: 5d65f9c8d97ac4efbac9946a87aafe23
+  - enabled: 1
+    path: Assets/Scenes/CityBattle.unity
+    guid: c94982d3d4ab7419fa897f3315342cea
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 53748946b722a4b7485fe7afe103361c, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
