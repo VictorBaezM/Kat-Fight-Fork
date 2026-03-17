@@ -962,8 +962,8 @@ Transform:
   m_LocalScale: {x: 1, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 141817701192984767}
   - {fileID: 217893474934807481}
+  - {fileID: 141817701192984767}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7303098457503240019
@@ -1314,6 +1314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee3c9c65edacd44fd80a42e715f11a69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  combatZone: {fileID: 0}
 --- !u!114 &7056465740924954475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1329,7 +1330,7 @@ MonoBehaviour:
   waypoints: {fileID: 4774446168972389782}
   encounter_clip: {fileID: 8300000, guid: 6334959ffb1601441a60fd32c49fa5e9, type: 3}
   debug: 0
-  slider: {fileID: 0}
+  slider: {fileID: 1010616436603387055}
   life: 100
   speed: 10
   attack_pattern: 7

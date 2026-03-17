@@ -18,6 +18,7 @@ public class EnemyMovement : MonoBehaviour
     public Slider slider;
     public float life =100;
     private AudioSource audio_player;
+    private int y_adjust = 5;
 
     public float speed = 10f;
     public int attack_pattern = 2; //attack pattern must be greater than 1 and less than the amount of waypoints.
@@ -60,8 +61,11 @@ public class EnemyMovement : MonoBehaviour
 
     private Boolean detectPlayer(Quaternion direction)
     {
-        Debug.DrawRay(rigid_body.transform.position, direction * (rigid_body.transform.forward * aggro_range), Color.green);
-        var result =  Physics.Raycast(direction*rigid_body.transform.position, rigid_body.transform.forward,
+        var vertical_adjust = rigid_body.transform.position;
+        vertical_adjust.y = 0.55f;
+        Debug.DrawRay(vertical_adjust,
+                       direction * (rigid_body.transform.forward * aggro_range), Color.green);
+        var result =  Physics.Raycast(vertical_adjust, direction * rigid_body.transform.forward,
                                 out var hit,aggro_range) && hit.collider.CompareTag("Player");
         if (result)
         {
