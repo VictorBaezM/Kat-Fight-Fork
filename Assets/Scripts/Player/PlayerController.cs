@@ -44,6 +44,8 @@ namespace Player
         private InterfaceInteractable _currentInteractable;
         private CinemachineCamera _danceCamera;
 
+        [SerializeField] private bool danceForever;
+
         private bool _dancing
         {
             get
@@ -117,7 +119,11 @@ namespace Player
                 _jumping = false;
             }
 
-            
+            if (!_dancing && danceForever)
+            {
+                _animator.SetTrigger(DanceTrigger);
+                _animator.SetInteger(DanceLevel, 1);
+            }
 
             if (_dancing)
             {
