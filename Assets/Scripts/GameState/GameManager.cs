@@ -71,7 +71,7 @@ public class GameManager : MonoBehaviour
             if (bossEnemy == null)
             {
                 if (bossPrefab != null)
-                    OnAllEnemiesDefeated?.Invoke();
+                    bossEnemy = Instantiate(bossPrefab).transform.GetChild(0).gameObject;
             }
             else
             {

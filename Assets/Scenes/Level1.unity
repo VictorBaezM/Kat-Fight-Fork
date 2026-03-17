@@ -1677,7 +1677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bossPrefab: {fileID: 7131790119723607779, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
-  victoryUI: {fileID: 0}
+  victoryUI: {fileID: 731899787}
   gameOverUI: {fileID: 2071307033}
 --- !u!4 &348731844
 Transform:
@@ -3465,7 +3465,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &731899788
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10422,7 +10422,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2071307034
 RectTransform:
   m_ObjectHideFlags: 0
