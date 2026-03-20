@@ -11,21 +11,15 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
     private void Start()
     {
         if (promptCanvas != null)
-        {
             // Disable UI on game start
             promptCanvas.SetActive(false);
-        }
-
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            if (promptCanvas != null)
-            {
-                promptCanvas.SetActive(true);
-            }
+            if (promptCanvas != null) promptCanvas.SetActive(true);
 
             _player = other.GetComponent<PlayerController>();
             if (_player != null) _player.SetInteractable(this);
@@ -36,10 +30,7 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
     {
         if (other.CompareTag("Player"))
         {
-            if (promptCanvas != null)
-            {
-                promptCanvas.SetActive(false);
-            }
+            if (promptCanvas != null) promptCanvas.SetActive(false);
 
             _player = other.GetComponent<PlayerController>();
             if (_player != null) _player.ClearInteractable();

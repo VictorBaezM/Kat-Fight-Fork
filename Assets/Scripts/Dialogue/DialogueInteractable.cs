@@ -4,21 +4,17 @@ using Player;
 
 public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
 {
-    [Header("Dialogue")]
-    [SerializeField] private DialogueTree dialogueTree;
+    [Header("Dialogue")] [SerializeField] private DialogueTree dialogueTree;
 
-    [Header("Prompt")]
-    [SerializeField] private GameObject promptCanvas;
+    [Header("Prompt")] [SerializeField] private GameObject promptCanvas;
 
-    [Header("References")]
-    [SerializeField] private DialogueUIController dialogueUI;
+    [Header("References")] [SerializeField]
+    private DialogueUIController dialogueUI;
 
 
-   [Header("Behavior")]
-   [SerializeField] private bool autoStartOnProximity = false;
+    [Header("Behavior")] [SerializeField] private bool autoStartOnProximity = false;
 
-    [Header("Events")]
-    [SerializeField] private UnityEvent onDialogueFinished;
+    [Header("Events")] [SerializeField] private UnityEvent onDialogueFinished;
 
     private PlayerController _playerInput;
     private bool _dialogueActive = false;
@@ -43,12 +39,10 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
 
         // Register with the player's interaction system
         _playerInput = other.GetComponent<PlayerController>();
-        if (_playerInput != null)
-        {
-            _playerInput.SetInteractable(this);
-        }
+        if (_playerInput != null) _playerInput.SetInteractable(this);
 
-        if (autoStartOnProximity && !_dialogueActive && _playerInput.currentState != PlayerController.PlayerState.Fighting)
+        if (autoStartOnProximity && !_dialogueActive &&
+            _playerInput.currentState != PlayerController.PlayerState.Fighting)
         {
             _dialogueActive = true;
             Interact();
@@ -77,10 +71,8 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
     public void Interact()
     {
         if (dialogueTree == null || dialogueUI == null)
-        {
             // Debug.LogWarning($"DialogueInteractable on {gameObject.name}: missing tree or UI controller.");
             return;
-        }
 
         // Hide the prompt while talking
         if (promptCanvas != null)

@@ -16,6 +16,6 @@ public class ParticleCollision : MonoBehaviour
     {
         // Debug.Log(other.ToString());
         // if (other.gameObject.CompareTag("Projectile")) 
-            // Debug.Log("I am hit!");
+        // Debug.Log("I am hit!");
     }
 }

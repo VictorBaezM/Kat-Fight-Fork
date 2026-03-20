@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class GameOverUI : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private GameManager gameManager;
+    [Header("References")] [SerializeField]
+    private GameManager gameManager;
 
     private void Start()
     {

@@ -5,15 +5,12 @@ using Player;
 
 public class HUDController : MonoBehaviour
 {
-    [Header("Health")]
-    [SerializeField] private Image healthBarFill;
+    [Header("Health")] [SerializeField] private Image healthBarFill;
     [SerializeField] private TextMeshProUGUI healthText;
 
-    [Header("Enemies")]
-    [SerializeField] private TextMeshProUGUI enemyCountText;
+    [Header("Enemies")] [SerializeField] private TextMeshProUGUI enemyCountText;
 
-    [Header("Timer")]
-    [SerializeField] private TextMeshProUGUI timerText;
+    [Header("Timer")] [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private bool showTimer = true;
 
     private PlayerController _player;
@@ -31,10 +28,7 @@ public class HUDController : MonoBehaviour
             UpdateHealth(_player.Health);
         }
 
-        if (GameManager.Instance != null)
-        {
-            GameManager.Instance.OnEnemyCountChanged += UpdateEnemyCount;
-        }
+        if (GameManager.Instance != null) GameManager.Instance.OnEnemyCountChanged += UpdateEnemyCount;
 
         // Initialize displays
         UpdateEnemyCount(0, 3);
@@ -74,7 +68,7 @@ public class HUDController : MonoBehaviour
 
     private void UpdateHealth(int currentHealth)
     {
-        float ratio = (float)currentHealth / _maxHealth;
+        var ratio = (float)currentHealth / _maxHealth;
 
         if (healthBarFill != null)
         {
@@ -96,8 +90,8 @@ public class HUDController : MonoBehaviour
     {
         if (timerText != null)
         {
-            int minutes = Mathf.FloorToInt(_elapsedTime / 60f);
-            int seconds = Mathf.FloorToInt(_elapsedTime % 60f);
+            var minutes = Mathf.FloorToInt(_elapsedTime / 60f);
+            var seconds = Mathf.FloorToInt(_elapsedTime % 60f);
             timerText.text = $"{minutes:00}:{seconds:00}";
         }
     }

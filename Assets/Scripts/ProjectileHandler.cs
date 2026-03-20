@@ -69,12 +69,7 @@ public class ProjectileHandler : MonoBehaviour
     {
         var projctiles = GameObject.FindGameObjectsWithTag("Projectile");
         if (projctiles != null)
-        {
             foreach (var proj in projctiles)
-            {
                 Destroy(proj.gameObject);
-            }
-        }
-        
     }
 }

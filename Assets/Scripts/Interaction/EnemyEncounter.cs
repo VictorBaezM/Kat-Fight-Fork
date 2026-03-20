@@ -29,10 +29,7 @@ public class EnemyEncounter : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (_isActiveFighter)
-        {
-            TrapActiveFighter();
-        }
+        if (_isActiveFighter) TrapActiveFighter();
     }
 
     private void OnEnable()
@@ -51,42 +48,36 @@ public class EnemyEncounter : MonoBehaviour
         {
             _player = other.GetComponent<PlayerController>();
             if (_player != null && _player.currentState == PlayerController.PlayerState.Exploring)
-            {
-                _player.EnterCombatState(this.gameObject);
-            }
+                _player.EnterCombatState(gameObject);
         }
     }
 
     private void TrapActiveFighter()
     {
-        Vector3 currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
-        Vector3 centerXZ = new Vector3(_combatCenter.x, 0f, _combatCenter.z);
+        var currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
+        var centerXZ = new Vector3(_combatCenter.x, 0f, _combatCenter.z);
 
-        float maxDist = combatZone.radius - _agentRadius - 0.05f;
+        var maxDist = combatZone.radius - _agentRadius - 0.05f;
 
         if (Vector3.Distance(currentXZ, centerXZ) > maxDist)
         {
-            Vector3 arenaEdge = centerXZ + (currentXZ - centerXZ).normalized * maxDist;
-            Vector3 safePosition = new Vector3(arenaEdge.x, transform.position.y, arenaEdge.z);
+            var arenaEdge = centerXZ + (currentXZ - centerXZ).normalized * maxDist;
+            var safePosition = new Vector3(arenaEdge.x, transform.position.y, arenaEdge.z);
 
             // in case enemy doesnt have ai pathing logic
             if (_navAgent != null)
-            {
                 _navAgent.Warp(safePosition);
-            }
             else
-            {
                 transform.position = safePosition;
-            }
         }
 
         // clamp the destination so the agent doesn't keep going out the zone
         if (_navAgent != null)
         {
-            Vector3 destXZ = new Vector3(_navAgent.destination.x, 0f, _navAgent.destination.z);
+            var destXZ = new Vector3(_navAgent.destination.x, 0f, _navAgent.destination.z);
             if (Vector3.Distance(destXZ, centerXZ) > maxDist)
             {
-                Vector3 clampedDest = centerXZ + (destXZ - centerXZ).normalized * maxDist;
+                var clampedDest = centerXZ + (destXZ - centerXZ).normalized * maxDist;
                 _navAgent.SetDestination(new Vector3(clampedDest.x, _navAgent.destination.y, clampedDest.z));
             }
         }
@@ -96,15 +87,12 @@ public class EnemyEncounter : MonoBehaviour
     {
         if (isCombatActive)
         {
-            if (_player == null)
-            {
-                _player = Object.FindAnyObjectByType<PlayerController>();
-            }
+            if (_player == null) _player = FindAnyObjectByType<PlayerController>();
 
             _combatCenter = _player.CombatCenter;
 
             // Helps determine who we're fighting and who to freeze
-            if (activeEnemy == this.gameObject)
+            if (activeEnemy == gameObject)
             {
                 _isActiveFighter = true;
             }
@@ -112,7 +100,7 @@ public class EnemyEncounter : MonoBehaviour
             {
                 _isActiveFighter = false;
                 // need a bunch of if != null or null reference errors in console
-                if (_animator != null) _animator.speed = 0f; 
+                if (_animator != null) _animator.speed = 0f;
                 if (_enemyMovement != null) _enemyMovement.enabled = false;
                 if (_navAgent != null) _navAgent.isStopped = true;
 
@@ -122,27 +110,23 @@ public class EnemyEncounter : MonoBehaviour
                     _projectileHandler.ClearActiveProjectiles();
                 }
 
-                Vector3 currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
-                Vector3 centerXZ = new Vector3(_combatCenter.x, 0f, _combatCenter.z);
+                var currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
+                var centerXZ = new Vector3(_combatCenter.x, 0f, _combatCenter.z);
 
-                float distFromZone = Vector3.Distance(currentXZ, centerXZ);
+                var distFromZone = Vector3.Distance(currentXZ, centerXZ);
 
                 if (distFromZone < combatZone.radius)
                 {
-                    Vector3 direction = (currentXZ - centerXZ).normalized;
+                    var direction = (currentXZ - centerXZ).normalized;
 
-                    Vector3 outsideEdge = centerXZ + direction * (combatZone.radius * 1.2f);
-                    Vector3 safePosition = new Vector3(outsideEdge.x, transform.position.y, outsideEdge.z);
+                    var outsideEdge = centerXZ + direction * (combatZone.radius * 1.2f);
+                    var safePosition = new Vector3(outsideEdge.x, transform.position.y, outsideEdge.z);
 
                     // in case enemy doesnt have ai pathing logic
                     if (_navAgent != null)
-                    {
                         _navAgent.Warp(safePosition);
-                    }
                     else
-                    {
                         transform.position = safePosition;
-                    }
                 }
             }
         }
@@ -151,10 +135,10 @@ public class EnemyEncounter : MonoBehaviour
             _isActiveFighter = false;
             if (_animator != null) _animator.speed = 1f;
             if (_enemyMovement != null) _enemyMovement.enabled = true;
-            if (_navAgent != null) _navAgent.isStopped = false; 
+            if (_navAgent != null) _navAgent.isStopped = false;
 
             if (_projectileHandler != null)
-            {   
+            {
                 // fighting over, re-enable projectile handler but don't it let actively shoot
                 _projectileHandler.enabled = true;
                 _projectileHandler.terminate();

@@ -14,9 +14,9 @@ public class EnemyMovement : MonoBehaviour
 
     public GameObject waypoints;
     public AudioClip encounter_clip;
-    public Boolean debug;
+    public bool debug;
     public Slider slider;
-    public float life =100;
+    public float life = 100;
     private AudioSource audio_player;
     private int y_adjust = 5;
 
@@ -59,28 +59,24 @@ public class EnemyMovement : MonoBehaviour
             GameManager.Instance.RegisterEnemy(this);
     }
 
-    private Boolean detectPlayer(Quaternion direction)
+    private bool detectPlayer(Quaternion direction)
     {
         var vertical_adjust = rigid_body.transform.position;
         vertical_adjust.y = 0.55f;
         Debug.DrawRay(vertical_adjust,
-                       direction * (rigid_body.transform.forward * aggro_range), Color.green);
-        var result =  Physics.Raycast(vertical_adjust, direction * rigid_body.transform.forward,
-                                out var hit,aggro_range) && hit.collider.CompareTag("Player");
-        if (result)
-        {
-            player = hit.collider.gameObject;
-        }
+            direction * (rigid_body.transform.forward * aggro_range), Color.green);
+        var result = Physics.Raycast(vertical_adjust, direction * rigid_body.transform.forward,
+            out var hit, aggro_range) && hit.collider.CompareTag("Player");
+        if (result) player = hit.collider.gameObject;
         return result;
     }
 
     private void Update()
     {
-
         if (current_state == State.Attacking)
         {
-            life_bleed_remaining-=Time.deltaTime;
-            if(life_bleed_remaining < 0 && life>0)
+            life_bleed_remaining -= Time.deltaTime;
+            if (life_bleed_remaining < 0 && life > 0)
             {
                 life_bleed_remaining = life_bleed_interval;
                 life -= bleed_amount;
@@ -89,28 +85,28 @@ public class EnemyMovement : MonoBehaviour
             }
         }
 
-          if (life <= 0)
+        if (life <= 0)
         {
-            if (player != null)
-            {
-                player.GetComponent<PlayerController>().ExitCombatState();
-            }
+            if (player != null) player.GetComponent<PlayerController>().ExitCombatState();
             if (GameManager.Instance != null)
                 GameManager.Instance.UnregisterEnemy(this);
-            Destroy(this.gameObject);
+            Destroy(gameObject);
             return;
         }
 
         if (debug == true)
         {
-            Debug.DrawRay(rigid_body.transform.position, Quaternion.Euler(0, 0, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
-            Debug.DrawRay(rigid_body.transform.position, Quaternion.Euler(0, 20, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
-            Debug.DrawRay(rigid_body.transform.position, Quaternion.Euler(0, -20, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
+            Debug.DrawRay(rigid_body.transform.position,
+                Quaternion.Euler(0, 0, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
+            Debug.DrawRay(rigid_body.transform.position,
+                Quaternion.Euler(0, 20, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
+            Debug.DrawRay(rigid_body.transform.position,
+                Quaternion.Euler(0, -20, 0) * (rigid_body.transform.forward * aggro_range), Color.green);
         }
-            calculateWaypointTime();
+
+        calculateWaypointTime();
         if (current_state == State.Patroling)
         {
-
             var direction_1 = Quaternion.Euler(0, 0, 0);
             var direction_2 = Quaternion.Euler(0, 20, 0);
             var direction_3 = Quaternion.Euler(0, -20, 0);
@@ -120,7 +116,7 @@ public class EnemyMovement : MonoBehaviour
 
             var seesPlayer = detect_1 || detect_2 || detect_3;
 
-            Debug.DrawRay(rigid_body.transform.position, rigid_body.transform.forward* aggro_range, Color.green);
+            Debug.DrawRay(rigid_body.transform.position, rigid_body.transform.forward * aggro_range, Color.green);
             if (seesPlayer)
             {
                 setState(State.Attacking);
@@ -153,8 +149,8 @@ public class EnemyMovement : MonoBehaviour
         if (projectile && !projectile.enemy_immune)
         {
             life -= 25;
-            if(life>=0 && slider != null)
-            slider.value = life;
+            if (life >= 0 && slider != null)
+                slider.value = life;
             // Debug.Log("This projectile has hurt the enemy");
             Destroy(projectile.gameObject);
         }

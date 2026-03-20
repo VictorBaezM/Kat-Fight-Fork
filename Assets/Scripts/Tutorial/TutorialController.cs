@@ -18,22 +18,16 @@ public class TutorialController : MonoBehaviour
     private TMP_Text tutorialText;
     private float timerCounter;
 
-    void Start()
+    private void Start()
     {
-        if (tutorialPanel != null)
-        {
-            tutorialText = tutorialPanel.transform.GetChild(0).GetComponent<TMP_Text>();
-        }
+        if (tutorialPanel != null) tutorialText = tutorialPanel.transform.GetChild(0).GetComponent<TMP_Text>();
     }
 
-    void Update()
+    private void Update()
     {
         if (tutorialPanel != null)
         {
-            if (timerCounter > 0)
-            {
-                timerCounter -= Time.deltaTime;
-            }
+            if (timerCounter > 0) timerCounter -= Time.deltaTime;
             if (timerCounter < 0)
             {
                 tutorialPanel.SetActive(false);
@@ -45,7 +39,6 @@ public class TutorialController : MonoBehaviour
     public void OnTriggerEnter(Collider other)
     {
         if (tutorialPanel != null)
-        {
             if (other.gameObject.name.Equals("CatPlayer"))
             {
                 timerCounter = 0;
@@ -62,7 +55,8 @@ public class TutorialController : MonoBehaviour
                         tutorialText.text = "Here's some catnip! Catnip will heal you. Yum!";
                         break;
                     case TutorialType.ENEMY:
-                        tutorialText.text = "Bad guys! They'll shoot projectiles at you. Parry them back - if you want to. And don't forget that you can always run away like a scaredy-cat!";
+                        tutorialText.text =
+                            "Bad guys! They'll shoot projectiles at you. Parry them back - if you want to. And don't forget that you can always run away like a scaredy-cat!";
                         break;
                     case TutorialType.EXIT:
                         tutorialText.text = "Got all that? Interact with this arcade machine and let's go!";
@@ -71,21 +65,19 @@ public class TutorialController : MonoBehaviour
                         tutorialText.text = "?";
                         break;
                 }
+
                 timerCounter = 2;
             }
-        }
     }
 
     public void OnTriggerExit(Collider other)
     {
         if (tutorialPanel != null)
-        {
             if (other.gameObject.name.Equals("CatPlayer"))
             {
                 tutorialPanel.SetActive(false);
                 Destroy(GetComponent<Collider>());
                 timerCounter = 0;
             }
-        }
     }
 }

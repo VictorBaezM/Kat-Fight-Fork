@@ -6,7 +6,6 @@ using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
-
     public enum State
     {
         Playing,
@@ -22,11 +21,12 @@ public class GameManager : MonoBehaviour
 
     private GameObject bossEnemy;
 
-    [Header("UI References")]
-    [SerializeField] private GameObject victoryUI;
+    [Header("UI References")] [SerializeField]
+    private GameObject victoryUI;
+
     [SerializeField] private GameObject gameOverUI;
 
-    private readonly List<EnemyMovement> _activeEnemies = new List<EnemyMovement>();
+    private readonly List<EnemyMovement> _activeEnemies = new();
 
     public event Action<int, int> OnEnemyCountChanged;
     public event Action OnAllEnemiesDefeated;
@@ -63,7 +63,7 @@ public class GameManager : MonoBehaviour
     {
         _activeEnemies.Remove(enemy);
 
-        int defeated = _totalEnemies - _activeEnemies.Count;
+        var defeated = _totalEnemies - _activeEnemies.Count;
         OnEnemyCountChanged?.Invoke(defeated, _totalEnemies);
 
         if (_activeEnemies.Count == 0 && CurrentState == State.Playing)
@@ -107,10 +107,7 @@ public class GameManager : MonoBehaviour
 
     private void ShowVictoryUI()
     {
-        if (victoryUI != null)
-        {
-            victoryUI.SetActive(true);
-        }
+        if (victoryUI != null) victoryUI.SetActive(true);
         FreezeAndUnlockCursor();
     }
 

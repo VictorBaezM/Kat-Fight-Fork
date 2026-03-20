@@ -3,14 +3,11 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "DialogueNode", menuName = "Scriptable Objects/DialogueNode")]
 public class DialogueNode : ScriptableObject
 {
-    [Header("Content")]
-    public string speakerName;
+    [Header("Content")] public string speakerName;
 
-    [TextArea(3, 6)]
-    public string dialogueText;
+    [TextArea(3, 6)] public string dialogueText;
 
-    [Header("Flow")]
-    public DialogueNode nextNode;
+    [Header("Flow")] public DialogueNode nextNode;
 
     public DialogueChoice[] choices;
 

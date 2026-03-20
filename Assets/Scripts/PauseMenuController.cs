@@ -4,16 +4,18 @@ using UnityEngine.InputSystem;
 public class PauseMenuController : MonoBehaviour
 {
     private InputAction pauseAction;
+
     private CanvasGroup cGroup;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         pauseAction = InputSystem.actions.FindAction("Pause");
         cGroup = GetComponent<CanvasGroup>();
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if (pauseAction != null && pauseAction.WasPerformedThisDynamicUpdate())
         {
@@ -25,7 +27,8 @@ public class PauseMenuController : MonoBehaviour
 
                 Time.timeScale = 1f;
                 AudioListener.pause = false;
-            } else
+            }
+            else
             {
                 cGroup.interactable = true;
                 cGroup.blocksRaycasts = true;

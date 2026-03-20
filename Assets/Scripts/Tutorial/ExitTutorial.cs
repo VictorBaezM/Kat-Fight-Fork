@@ -8,19 +8,19 @@ public class ExitTutorial : MonoBehaviour, InterfaceInteractable
     private string itemName = "Exit Tutorial";
 
     private PlayerController _player;
-    void Start()
+
+    private void Start()
     {
         if (promptCanvas == null)
             // Debug.LogError("No prompt UI set!");
 
-        // Disable UI on game start
-        promptCanvas.SetActive(false);
+            // Disable UI on game start
+            promptCanvas.SetActive(false);
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-
     }
 
     private void OnTriggerEnter(Collider other)

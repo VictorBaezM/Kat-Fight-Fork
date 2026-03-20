@@ -8,17 +8,17 @@ public class MainMenuController : MonoBehaviour
     public GameObject creditsPanel;
 
     private CanvasGroup pauseMenuCanvasGroup;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         pauseMenuCanvasGroup = transform.parent.gameObject.GetComponent<CanvasGroup>();
-        mainMenuPanel = this.transform.gameObject;
+        mainMenuPanel = transform.gameObject;
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-
     }
 
     public void StartGame()

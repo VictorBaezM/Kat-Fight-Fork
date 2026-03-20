@@ -1,5 +1,4 @@
 using UnityEngine;
-
 using TMPro;
 using UnityEngine.UI;
 using Player;
@@ -7,8 +6,8 @@ using UnityEngine.EventSystems;
 
 public class DialogueUIController : MonoBehaviour
 {
-    [Header("UI References")]
-    [SerializeField] private GameObject dialoguePanel;
+    [Header("UI References")] [SerializeField]
+    private GameObject dialoguePanel;
 
     [SerializeField] private TextMeshProUGUI speakerNameText;
 
@@ -30,10 +29,8 @@ public class DialogueUIController : MonoBehaviour
         _sourceInteractable = source;
 
         if (tree == null || tree.startNode == null)
-        {
             // Debug.LogWarning("DialogueUIController: Tried to start a null or empty dialogue tree.");
             return;
-        }
 
         _playerInput = playerInput;
         _playerInput.currentState = PlayerController.PlayerState.Interacting;
@@ -61,10 +58,7 @@ public class DialogueUIController : MonoBehaviour
             continueButton.gameObject.SetActive(true);
 
             var buttonLabel = continueButton.GetComponentInChildren<TextMeshProUGUI>();
-            if (buttonLabel != null)
-            {
-                buttonLabel.text = node.nextNode != null ? "Continue" : "Close";
-            }
+            if (buttonLabel != null) buttonLabel.text = node.nextNode != null ? "Continue" : "Close";
         }
 
         StartCoroutine(SelectButtonNextFrame());
@@ -73,25 +67,17 @@ public class DialogueUIController : MonoBehaviour
     public void OnContinue()
     {
         if (_currentNode.nextNode != null)
-        {
             ShowNode(_currentNode.nextNode);
-        }
         else
-        {
             EndDialogue();
-        }
     }
 
     private void OnChoiceSelected(DialogueNode nextNode)
     {
         if (nextNode != null)
-        {
             ShowNode(nextNode);
-        }
         else
-        {
             EndDialogue();
-        }
     }
 
     private void EndDialogue()
@@ -121,33 +107,24 @@ public class DialogueUIController : MonoBehaviour
 
     private void SpawnChoiceButtons(DialogueNode node)
     {
-        for (int i = 0; i < node.choices.Length; i++)
+        for (var i = 0; i < node.choices.Length; i++)
         {
-            DialogueChoice choice = node.choices[i];
+            var choice = node.choices[i];
 
-            GameObject buttonObj = Instantiate(choiceButtonPrefab, choicesContainer);
+            var buttonObj = Instantiate(choiceButtonPrefab, choicesContainer);
             buttonObj.SetActive(true);
 
             var label = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
-            if (label != null)
-            {
-                label.text = choice.choiceLabel;
-            }
+            if (label != null) label.text = choice.choiceLabel;
 
-            DialogueNode targetNode = choice.nextNode;
-            buttonObj.GetComponent<Button>().onClick.AddListener(() =>
-            {
-                OnChoiceSelected(targetNode);
-            });
+            var targetNode = choice.nextNode;
+            buttonObj.GetComponent<Button>().onClick.AddListener(() => { OnChoiceSelected(targetNode); });
         }
     }
 
     private void ClearChoices()
     {
-        foreach (Transform child in choicesContainer)
-        {
-            Destroy(child.gameObject);
-        }
+        foreach (Transform child in choicesContainer) Destroy(child.gameObject);
     }
 
     private System.Collections.IEnumerator SelectButtonNextFrame()
@@ -161,19 +138,16 @@ public class DialogueUIController : MonoBehaviour
 
         GameObject target = null;
         if (_currentNode != null && _currentNode.HasChoices && choicesContainer.childCount > 0)
-        {
             target = choicesContainer.GetChild(0).gameObject;
-        }
-        else if (continueButton != null)
-        {
-            target = continueButton.gameObject;
-        }
+        else if (continueButton != null) target = continueButton.gameObject;
 
         if (target != null)
         {
             EventSystem.current.SetSelectedGameObject(null);
             EventSystem.current.SetSelectedGameObject(target);
-        } else {
+        }
+        else
+        {
             Debug.LogWarning("No button to select for dialogue node: " + _currentNode.dialogueText);
         }
     }

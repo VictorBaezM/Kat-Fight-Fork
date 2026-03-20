@@ -2,8 +2,7 @@ using UnityEngine;
 
 public class LevelIntroController : MonoBehaviour
 {
-    [Header("HUD")]
-    [SerializeField] private HUDController hudController;
+    [Header("HUD")] [SerializeField] private HUDController hudController;
 
     private bool _introComplete;
 

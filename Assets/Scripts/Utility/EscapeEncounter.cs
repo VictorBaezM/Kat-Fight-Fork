@@ -18,40 +18,35 @@ public class EscapeEncounter : MonoBehaviour
     private float _currentEscapeTime;
     private bool _isEscaping;
 
-    void Awake()
+    private void Awake()
     {
         _player = GetComponent<PlayerController>();
         _characterController = GetComponent<CharacterController>();
         ResetEscapeTimer();
     }
-    
-    void LateUpdate() // need late update or conflicts with playerController update
+
+    private void LateUpdate() // need late update or conflicts with playerController update
     {
         if (_player.currentState == PlayerController.PlayerState.Fighting)
-        {
             HandleCombatZone();
-        } 
-        else if (_isEscaping)
-        {
-            ResetEscapeTimer();
-        }
+        else if (_isEscaping) ResetEscapeTimer();
     }
 
     private void HandleCombatZone()
     {
-        Vector3 currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
-        Vector3 centerXZ = new Vector3(_player.CombatCenter.x, 0f, _player.CombatCenter.z);
+        var currentXZ = new Vector3(transform.position.x, 0f, transform.position.z);
+        var centerXZ = new Vector3(_player.CombatCenter.x, 0f, _player.CombatCenter.z);
 
-        float maxDist = combatZone.radius - _characterController.radius - 0.05f;
+        var maxDist = combatZone.radius - _characterController.radius - 0.05f;
 
         if (Vector3.Distance(currentXZ, centerXZ) > maxDist)
         {
             // find arena edge point
-            Vector3 arenaEdge = centerXZ + (currentXZ - centerXZ).normalized * maxDist;
+            var arenaEdge = centerXZ + (currentXZ - centerXZ).normalized * maxDist;
 
             // just moving the character back causes it to get stuck in circle sometimes.
             // so we teleport
-            Vector3 safePosition = new Vector3(arenaEdge.x, transform.position.y, arenaEdge.z);
+            var safePosition = new Vector3(arenaEdge.x, transform.position.y, arenaEdge.z);
             transform.position = safePosition;
 
             _isEscaping = true;
@@ -80,9 +75,6 @@ public class EscapeEncounter : MonoBehaviour
         _isEscaping = false;
         _currentEscapeTime = maxEscapeTime;
 
-        if (escapePanel != null)
-        {
-            escapePanel.SetActive(false);
-        }
+        if (escapePanel != null) escapePanel.SetActive(false);
     }
 }

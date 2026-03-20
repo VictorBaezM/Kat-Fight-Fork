@@ -55,10 +55,7 @@ namespace Player
             }
         }
 
-        private bool _dead
-        {
-            get => Health <= 0;
-        }
+        private bool _dead => Health <= 0;
 
         private bool _grounded;
         private bool _jumping;
@@ -66,7 +63,9 @@ namespace Player
         private Vector2 _move;
         private CinemachineCamera _playerCamera;
         private Vector3 _playerVelocity = Vector3.zero;
+
         private Vector2 _smoothedMotion;
+
         // COMBAT ZONE
         [SerializeField] private DrawCombatZone _combatZone;
         public Vector3 CombatCenter { get; private set; }
@@ -75,6 +74,7 @@ namespace Player
         public static event Action<bool, GameObject> OnCombatStateChanged;
 
         private int _health = 100;
+
         public int Health
         {
             get => _health;
@@ -107,7 +107,7 @@ namespace Player
             _danceCamera = danceCamera.GetComponent<CinemachineCamera>();
             _playerCamera = playerCamera.GetComponent<CinemachineCamera>();
         }
-        
+
 
         private void Update()
         {
@@ -125,10 +125,7 @@ namespace Player
                 _animator.SetInteger(DanceLevel, 1);
             }
 
-            if (_dancing)
-            {
-                _look = Vector2.zero;
-            }
+            if (_dancing) _look = Vector2.zero;
 
             _grounded = _characterController.isGrounded;
 
@@ -180,20 +177,14 @@ namespace Player
                 // float rawTurn = Mathf.Clamp(_look.x / 5f, -1f, 1f); // 5f = sensitivity tuning
                 _smoothedTurnBlend = Mathf.Lerp(_smoothedTurnBlend, _look.x, Time.deltaTime * 10f);
 
-                if (_smoothedTurnBlend > 0.5f)
-                {
-                    PlayFootStep();
-                }
+                if (_smoothedTurnBlend > 0.5f) PlayFootStep();
 
                 _animator.SetFloat(Velx, _smoothedTurnBlend);
                 _animator.SetFloat(Vely, 0f);
             }
 
             finalMove.y = _playerVelocity.y;
-            if (_characterController.enabled)
-            {
-                _characterController.Move(finalMove * Time.deltaTime);
-            }
+            if (_characterController.enabled) _characterController.Move(finalMove * Time.deltaTime);
 
             transform.Rotate(0, _look.x * RotationSpeed * Time.deltaTime, 0f);
             _animator.SetBool(Falling, isFalling);
@@ -210,10 +201,7 @@ namespace Player
                 var finalMove = transform.TransformDirection(rootMotion) * playerSpeed;
 
                 finalMove.y = _playerVelocity.y;
-                if (_characterController.enabled)
-                {
-                    _characterController.Move(finalMove * Time.deltaTime);
-                }
+                if (_characterController.enabled) _characterController.Move(finalMove * Time.deltaTime);
             }
         }
 
@@ -242,28 +230,25 @@ namespace Player
             if (_grounded && !_dead &&
                 currentState != PlayerState.Interacting) // we can't move through the air like we can on ground
             {
-                if (_dancing)
-                {
-                    _animator.SetTrigger(ExitDance);
-                }
+                if (_dancing) _animator.SetTrigger(ExitDance);
 
                 _move = value.Get<Vector2>();
             }
             else
+            {
                 _move = Vector2.zero;
+            }
         }
 
         private void OnLook(InputValue value)
         {
             if (!_dancing && _grounded && !_dead && currentState != PlayerState.Interacting)
-            {
                 _look = value.Get<Vector2>();
-            }
         }
 
         public void OnJump(InputValue value)
         {
-            if (_dead || !_grounded && currentState != PlayerState.Interacting) return;
+            if (_dead || (!_grounded && currentState != PlayerState.Interacting)) return;
 
             _jumping = value.isPressed;
         }
@@ -326,19 +311,13 @@ namespace Player
             if (value.isPressed && _currentInteractable != null && !_dead && currentState != PlayerState.Fighting)
             {
                 if (_currentInteractable is Pickup)
-                {
                     if (Health < 100)
                     {
                         if (Health + 50 >= 100)
-                        {
                             Health = 100;
-                        }
                         else
-                        {
                             Health += 50;
-                        }
                     }
-                }
 
                 _currentInteractable.Interact();
             }
@@ -355,7 +334,7 @@ namespace Player
             _currentInteractable = null;
         }
 
-        void TakeOnDamange(int damage = 10)
+        private void TakeOnDamange(int damage = 10)
         {
             if (_dead) return;
 
@@ -363,10 +342,7 @@ namespace Player
 
             _animator.SetTrigger(Hit);
 
-            if (Health <= 0)
-            {
-                Kill();
-            }
+            if (Health <= 0) Kill();
         }
 
         public void OnTriggerEnter(Collider hit)
@@ -375,10 +351,7 @@ namespace Player
             {
                 //Debug.Log("I am hit");
                 var projectile = hit.gameObject.GetComponent<Projectile>();
-                if (projectile == null)
-                {
-                    projectile = hit.gameObject.GetComponentInParent<Projectile>();
-                }
+                if (projectile == null) projectile = hit.gameObject.GetComponentInParent<Projectile>();
                 if (_dancing && projectile != null)
                 {
                     projectile.Parry();
