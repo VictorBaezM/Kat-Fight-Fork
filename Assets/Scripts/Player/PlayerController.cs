@@ -195,14 +195,11 @@ namespace Player
 
         private void OnAnimatorMove()
         {
-            if (_dancing)
-            {
-                var rootMotion = _animator.deltaPosition;
-                var finalMove = transform.TransformDirection(rootMotion) * playerSpeed;
+            var rootMotion = _animator.deltaPosition;
+            var finalMove = transform.TransformDirection(rootMotion) * playerSpeed;
 
-                finalMove.y = _playerVelocity.y;
-                if (_characterController.enabled) _characterController.Move(finalMove * Time.deltaTime);
-            }
+            finalMove.y = _playerVelocity.y;
+            if (_characterController.enabled) _characterController.Move(finalMove * Time.deltaTime);
         }
 
         public void Kill()
@@ -210,7 +207,6 @@ namespace Player
             Health = 0;
             PlayDeathSound();
             _animator.SetTrigger(Death);
-
             ExitCombatState();
 
             // Notify GameManager to show Game Over screen
@@ -337,6 +333,7 @@ namespace Player
         private void TakeOnDamange(int damage = 10)
         {
             if (_dead) return;
+            _move = Vector2.zero;
 
             Health -= damage;
 
