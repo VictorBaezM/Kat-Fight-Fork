@@ -1719,6 +1719,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Catnip
       objectReference: {fileID: 0}
+    - target: {fileID: 1963917203585947106, guid: 1361867bd0154b24984a7874b3ee5230, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1963917203585947106, guid: 1361867bd0154b24984a7874b3ee5230, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1963917203585947106, guid: 1361867bd0154b24984a7874b3ee5230, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2127590228189502192, guid: 1361867bd0154b24984a7874b3ee5230, type: 3}
       propertyPath: m_LocalPosition.x
       value: -19.009
@@ -1758,6 +1770,10 @@ PrefabInstance:
     - target: {fileID: 2127590228189502192, guid: 1361867bd0154b24984a7874b3ee5230, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9070860189935443959, guid: 1361867bd0154b24984a7874b3ee5230, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
