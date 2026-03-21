@@ -56,7 +56,7 @@ namespace Player
         }
 
         private bool _dead => Health <= 0;
-
+        private GameObject _activeEnemy = null;
         private bool _grounded;
         private bool _jumping;
         private Vector2 _look;
@@ -271,7 +271,7 @@ namespace Player
                 currentState = PlayerState.Fighting;
                 CombatCenter = transform.position; // current player pos
                 _combatZone.drawZone(CombatCenter);
-
+                _activeEnemy = enemy;
                 OnCombatStateChanged?.Invoke(true, enemy);
             }
         }
@@ -281,7 +281,7 @@ namespace Player
             currentState = PlayerState.Exploring;
             _combatZone.hideZone();
 
-            OnCombatStateChanged?.Invoke(false, null);
+            OnCombatStateChanged?.Invoke(false, _activeEnemy);
         }
 
         private void OnAttack(InputValue value)
@@ -354,7 +354,8 @@ namespace Player
                 if (projectile == null) projectile = hit.gameObject.GetComponentInParent<Projectile>();
                 if (_dancing && projectile != null)
                 {
-                    projectile.Parry();
+                    
+                    projectile.Parry(gameObject.transform.forward);
                 }
                 else
                 {

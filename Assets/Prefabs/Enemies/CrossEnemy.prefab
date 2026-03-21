@@ -738,6 +738,7 @@ GameObject:
   - component: {fileID: 5110615101615563717}
   - component: {fileID: 1918365560669453938}
   - component: {fileID: 7147042584429274678}
+  - component: {fileID: 4183636684490612944}
   - component: {fileID: 219483094917194861}
   - component: {fileID: 1335952722375021901}
   - component: {fileID: 2865171442348667871}
@@ -890,6 +891,19 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &4183636684490612944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9115568746681641155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aba038908ec486041be67aed209952c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  current_waypoint: 4
 --- !u!114 &219483094917194861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -902,18 +916,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c058e6617d2d29345a4ad418d38959b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waypoints: {fileID: 4774446168972389782}
-  encounter_clip: {fileID: 8300000, guid: 6334959ffb1601441a60fd32c49fa5e9, type: 3}
-  debug: 0
-  slider: {fileID: 5475496893187224536}
-  life: 100
-  speed: 8
-  attack_pattern: 2
-  transition_delay: 3
-  current_state: 0
-  current_waypoint: 0
-  next_waypoint: 0
   aggro_range: 13
+  attack_pattern: 2
+  audio_player: {fileID: 3752128029644557440}
+  bleed_amount: 1
+  encounter_clip: {fileID: 8300000, guid: 6334959ffb1601441a60fd32c49fa5e9, type: 3}
+  life: 100
+  show_raycast: 1
+  slider: {fileID: 5475496893187224536}
+  speed: 8
+  ray_vertical_adjust: 0
+  waypoints: {fileID: 4774446168972389782}
 --- !u!114 &1335952722375021901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -942,6 +955,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee3c9c65edacd44fd80a42e715f11a69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  combatZone: {fileID: 0}
 --- !u!82 &3752128029644557440
 AudioSource:
   m_ObjectHideFlags: 0

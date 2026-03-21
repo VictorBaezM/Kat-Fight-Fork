@@ -1,0 +1,161 @@
+using Player;
+using System.Collections.Generic;
+using System.Diagnostics;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.UI;
+using Debug = UnityEngine.Debug;
+[RequireComponent(typeof(ProjectileHandler))]
+public class EnemyStateMachine : MonoBehaviour
+{
+    public enum State
+    {
+        Patroling,
+        Pursuing,
+        Attacking
+    }
+    public enum Timer
+    {
+        Pursue_Max,
+        Pursue_Remaining,
+        Pursue_Cooldown_Max,
+        Pursue_Cooldown_Remaining,
+        Waypoint_Delay_Max,
+        Waypoint_Delay_Remaining,
+        Life_Bleed_Max,
+        Life_Bleed_Remaining
+    }
+
+    public int current_waypoint;
+    private Enemy enemy;
+    private EnemyEncounter enemy_encounter;
+    private State current_state;
+    private NavMeshAgent nav_mesh_agent;
+    private ProjectileHandler projectile_handler;
+    private Rigidbody rigid_body;
+    private Dictionary<Timer, float> state_timers = new Dictionary<Timer, float>
+    {
+        {Timer.Pursue_Max,5f},
+        {Timer.Pursue_Remaining,5f},
+        {Timer.Pursue_Cooldown_Max, 2f},
+        {Timer.Pursue_Cooldown_Remaining,0f},
+        {Timer.Waypoint_Delay_Max,3f},
+        {Timer.Waypoint_Delay_Remaining,3f},
+        {Timer.Life_Bleed_Max,1f},
+        {Timer.Life_Bleed_Remaining,1f}
+    };
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        current_state = State.Patroling;
+        enemy = GetComponent<Enemy>();
+        rigid_body = GetComponent<Rigidbody>();
+        nav_mesh_agent = GetComponent<NavMeshAgent>();
+        projectile_handler = GetComponent<ProjectileHandler>();
+        enemy_encounter = GetComponent<EnemyEncounter>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+        switch (current_state)
+        {
+            case State.Patroling:
+                var direction_1 = Quaternion.Euler(0, 0, 0);
+                var direction_2 = Quaternion.Euler(0, 20, 0);
+                var direction_3 = Quaternion.Euler(0, -20, 0);
+                var detect_1 = detectPlayer(direction_1);
+                var detect_2 = detectPlayer(direction_2);
+                var detect_3 = detectPlayer(direction_3);
+
+                var seesPlayer = detect_1 || detect_2 || detect_3;
+
+                if (seesPlayer && state_timers[Timer.Pursue_Cooldown_Remaining] <= 0)
+                {
+                    setState(State.Pursuing);
+                    enemy.audio_player.PlayOneShot(enemy.encounter_clip);
+                }
+                else
+                {
+                    if (nav_mesh_agent.remainingDistance == 0 && !nav_mesh_agent.pathPending)
+                    {
+                        nextWaypoint();
+                    }
+                }
+                state_timers[Timer.Pursue_Cooldown_Remaining] -= Time.deltaTime;
+                break;
+            case State.Pursuing:
+                if (state_timers[Timer.Pursue_Remaining]< 0)
+                {
+                    setState(State.Patroling);
+                    state_timers[Timer.Pursue_Cooldown_Remaining]= state_timers[Timer.Pursue_Cooldown_Max];
+                }
+                else if (!nav_mesh_agent.pathPending && nav_mesh_agent.remainingDistance<3f)
+                {
+                    setState(State.Attacking);
+                }
+                else
+                {
+                    nav_mesh_agent.SetDestination(enemy.player.transform.position);
+                }
+                state_timers[Timer.Pursue_Remaining]-=Time.deltaTime;
+                break;
+            case State.Attacking:
+                Debug.Log("Saw Player");
+                nav_mesh_agent.isStopped=true;
+                nav_mesh_agent.velocity=Vector3.zero;
+                if (!projectile_handler.isActive())
+                {
+                    enemy_encounter.triggerCombat(enemy.player);
+                    projectile_handler.initiate(enemy.player);
+                    state_timers[Timer.Pursue_Cooldown_Remaining] = state_timers[Timer.Pursue_Cooldown_Max];
+                }
+                if (state_timers[Timer.Life_Bleed_Remaining]<=0)
+                {
+                    enemy.life -= enemy.bleed_amount;
+                    state_timers[Timer.Life_Bleed_Remaining] = state_timers[Timer.Life_Bleed_Max];
+                }
+                break;
+        }
+ }
+
+    private void nextWaypoint()
+    {
+        current_waypoint = (current_waypoint + enemy.attack_pattern) % enemy.waypoints.transform.childCount;
+        state_timers[Timer.Waypoint_Delay_Remaining] = state_timers[Timer.Waypoint_Delay_Max];
+     
+        //current_waypoint += 1;
+        //if (current_waypoint >= enemy.waypoints.transform.childCount) current_waypoint = 0;
+        
+        var destination_waypoint = enemy.waypoints.transform.GetChild(current_waypoint);
+        //Debug.Log("Going to waypoint: " + current_waypoint);
+        nav_mesh_agent.SetDestination(destination_waypoint.position);
+        nav_mesh_agent.speed = enemy.speed;
+        nav_mesh_agent.acceleration = enemy.speed * 1000;
+    }
+
+
+
+    private bool detectPlayer(Quaternion direction)
+    {
+        var enemy_posititon = rigid_body.transform.position;
+        enemy_posititon.y += enemy.ray_vertical_adjust;
+        Debug.DrawRay(enemy_posititon, direction * (rigid_body.transform.forward * enemy.aggro_range), Color.green);
+        var result = Physics.Raycast(enemy_posititon, direction * rigid_body.transform.forward,out var hit, enemy.aggro_range) && hit.collider.CompareTag("Player");
+        if (result) { 
+            enemy.player = hit.collider.gameObject; 
+        }
+        return result;
+    }
+
+    public void setState(State state)
+    {
+        current_state = state;
+    }
+
+    public void getState(State state)
+    {
+        current_state = state;
+    }
+}

@@ -1,7 +1,9 @@
+using System;
 using UnityEngine;
 using Quaternion = UnityEngine.Quaternion;
 
-[RequireComponent(typeof(EnemyMovement))]
+[RequireComponent(typeof(Enemy))]
+[RequireComponent(typeof(EnemyStateMachine))]
 public class ProjectileHandler : MonoBehaviour
 {
     public GameObject projectile;
@@ -11,14 +13,14 @@ public class ProjectileHandler : MonoBehaviour
     public int tempo = 2;
     private float barrage_interval;
     private Rigidbody body;
-    private EnemyMovement enemy_movement;
+    private Enemy enemy;
 
     private GameObject player_reference;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        enemy_movement = GetComponent<EnemyMovement>();
+        enemy = GetComponent<Enemy>();
         body = GetComponent<Rigidbody>();
         barrage_interval = baragge_timer;
     }
@@ -34,10 +36,7 @@ public class ProjectileHandler : MonoBehaviour
             {
                 var projectile_reference = Instantiate(projectile, body.transform.position, Quaternion.identity);
                 var script_reference = projectile_reference.GetComponent<Projectile>();
-                script_reference.setParent(enemy_movement);
-
-                // Debug.Log("Player vector: " + (body.transform.position - player_reference.transform.position));
-
+                script_reference.setParent(enemy);
 
                 var projectile_body = projectile_reference.GetComponent<Rigidbody>();
                 projectile_body.AddForce(
@@ -55,14 +54,14 @@ public class ProjectileHandler : MonoBehaviour
         start = true;
     }
 
-    public EnemyMovement getEnemyMovement()
-    {
-        return enemy_movement;
-    }
-
     public void terminate()
     {
         start = false;
+    }
+
+    public Boolean isActive()
+    {
+        return start;
     }
 
     public void ClearActiveProjectiles()

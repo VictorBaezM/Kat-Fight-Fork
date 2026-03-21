@@ -1105,6 +1105,7 @@ GameObject:
   - component: {fileID: 1335952722375021901}
   - component: {fileID: 8692544510728739579}
   - component: {fileID: 3362617932352558093}
+  - component: {fileID: 4637605549373758968}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -1265,18 +1266,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c058e6617d2d29345a4ad418d38959b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waypoints: {fileID: 4774446168972389782}
-  encounter_clip: {fileID: 8300000, guid: 6334959ffb1601441a60fd32c49fa5e9, type: 3}
-  debug: 0
-  slider: {fileID: 2195046529440175207}
-  life: 100
-  speed: 10
-  attack_pattern: 7
-  transition_delay: 6
-  current_state: 0
-  current_waypoint: 0
-  next_waypoint: 0
   aggro_range: 20
+  attack_pattern: 7
+  audio_player: {fileID: 3362617932352558093}
+  bleed_amount: 1
+  encounter_clip: {fileID: 8300000, guid: 6334959ffb1601441a60fd32c49fa5e9, type: 3}
+  life: 100
+  show_raycast: 1
+  slider: {fileID: 2195046529440175207}
+  speed: 10
+  ray_vertical_adjust: 0
+  waypoints: {fileID: 4774446168972389782}
 --- !u!114 &1335952722375021901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1305,6 +1305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee3c9c65edacd44fd80a42e715f11a69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  combatZone: {fileID: 0}
 --- !u!82 &3362617932352558093
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1402,6 +1403,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4637605549373758968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9115568746681641155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aba038908ec486041be67aed209952c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  current_waypoint: 0
 --- !u!1 &9206310762918812592
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,7 +9,7 @@ public class EnemyEncounter : MonoBehaviour
 
     // things from enemy
     private UnityEngine.AI.NavMeshAgent _navAgent;
-    private EnemyMovement _enemyMovement;
+    private Enemy _enemy;
     private Animator _animator;
     private ProjectileHandler _projectileHandler;
 
@@ -21,7 +21,7 @@ public class EnemyEncounter : MonoBehaviour
     private void Awake()
     {
         _navAgent = GetComponent<UnityEngine.AI.NavMeshAgent>();
-        _enemyMovement = GetComponent<EnemyMovement>();
+        _enemy = GetComponent<Enemy>();
         _animator = GetComponent<Animator>();
         _projectileHandler = GetComponent<ProjectileHandler>();
         _agentRadius = _navAgent != null ? _navAgent.radius : 0.5f;
@@ -44,12 +44,19 @@ public class EnemyEncounter : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            _player = other.GetComponent<PlayerController>();
-            if (_player != null && _player.currentState == PlayerController.PlayerState.Exploring)
-                _player.EnterCombatState(gameObject);
-        }
+        //if (other.CompareTag("Player"))
+        //{
+        //    _player = other.GetComponent<PlayerController>();
+        //    if (_player != null && _player.currentState == PlayerController.PlayerState.Exploring)
+        //        _player.EnterCombatState(gameObject);
+        //}
+    }
+
+    public void triggerCombat(GameObject player)
+    {
+        _player = player.GetComponent<PlayerController>();
+        if (_player != null && _player.currentState == PlayerController.PlayerState.Exploring)
+            _player.EnterCombatState(gameObject);
     }
 
     private void TrapActiveFighter()
@@ -101,7 +108,7 @@ public class EnemyEncounter : MonoBehaviour
                 _isActiveFighter = false;
                 // need a bunch of if != null or null reference errors in console
                 if (_animator != null) _animator.speed = 0f;
-                if (_enemyMovement != null) _enemyMovement.enabled = false;
+                if (_enemy != null) _enemy.pause();
                 if (_navAgent != null) _navAgent.isStopped = true;
 
                 if (_projectileHandler != null)
@@ -133,8 +140,10 @@ public class EnemyEncounter : MonoBehaviour
         else // we arent fighting anymore
         {
             _isActiveFighter = false;
+            var enemyState = activeEnemy.GetComponent<EnemyStateMachine>();
+            enemyState.setState(EnemyStateMachine.State.Patroling);
             if (_animator != null) _animator.speed = 1f;
-            if (_enemyMovement != null) _enemyMovement.enabled = true;
+            if (_enemy != null) _enemy.unpause();
             if (_navAgent != null) _navAgent.isStopped = false;
 
             if (_projectileHandler != null)

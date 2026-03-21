@@ -4331,7 +4331,7 @@ PrefabInstance:
     - target: {fileID: 1884041113594506674, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: combatZone
       value: 
-      objectReference: {fileID: 1311871100}
+      objectReference: {fileID: 0}
     - target: {fileID: 1884041113594506674, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: escapeText
       value: 
@@ -7411,8 +7411,12 @@ PrefabInstance:
       value: -50.9
       objectReference: {fileID: 0}
     - target: {fileID: 4490486309382079155, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -36.4
+      value: -36.400005
       objectReference: {fileID: 0}
     - target: {fileID: 4490486309382079155, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7428,15 +7432,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4490486309382079155, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4490486309382079155, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4490486309382079155, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4490486309382079155, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -11277,9 +11281,9 @@ SceneRoots:
   - {fileID: 3731565595849295555}
   - {fileID: 348731844}
   - {fileID: 844113669}
-  - {fileID: 1383967038}
   - {fileID: 1959359936}
   - {fileID: 1107039854}
+  - {fileID: 1383967038}
   - {fileID: 1533240727}
   - {fileID: 1223146596}
   - {fileID: 280398228}

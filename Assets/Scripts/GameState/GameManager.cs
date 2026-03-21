@@ -26,7 +26,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameObject gameOverUI;
 
-    private readonly List<EnemyMovement> _activeEnemies = new();
+    private readonly List<Enemy> _activeEnemies = new();
 
     public event Action<int, int> OnEnemyCountChanged;
     public event Action OnAllEnemiesDefeated;
@@ -53,13 +53,13 @@ public class GameManager : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    public void RegisterEnemy(EnemyMovement enemy)
+    public void RegisterEnemy(Enemy enemy)
     {
         if (!_activeEnemies.Contains(enemy))
             _activeEnemies.Add(enemy);
     }
 
-    public void UnregisterEnemy(EnemyMovement enemy)
+    public void UnregisterEnemy(Enemy enemy)
     {
         _activeEnemies.Remove(enemy);
 
