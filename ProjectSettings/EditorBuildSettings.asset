@@ -14,22 +14,22 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level1.unity
     guid: ca93ac0d9173f4292aeb5c7a41dc1244
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/BasicCity.unity
     guid: 5d65f9c8d97ac4efbac9946a87aafe23
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Blank.unity
     guid: b1480a339e1708f87897b30f81327d49
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/CityBattle.unity
     guid: c94982d3d4ab7419fa897f3315342cea
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/BattleTest.unity
     guid: 17806e8ab87f4434a8cdf06c60f14c75
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/InteractionAlpha.unity
     guid: 20c2330c2159d47fcb22689e04232803
   m_configObjects:

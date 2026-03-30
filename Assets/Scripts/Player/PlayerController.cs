@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Threading;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -30,10 +31,14 @@ namespace Player
         [SerializeField] private GameObject musicController;
         [SerializeField] private AudioClip footstep;
         [SerializeField] private AudioClip deathSound;
-        [SerializeField] private GameObject danceCamera;
         [SerializeField] private GameObject playerCamera;
+        [SerializeField] private GameObject fightCamera;
+        [SerializeField] private bool danceForever;
+        [SerializeField] private float attackDebounceTime = 2f;
+
 
         private Vector3 _airVelocity;
+        private float _attackTimeout = 0f;
 
         [Header("Components")] private Animator _animator;
         private AudioSource _audioSource;
@@ -42,9 +47,20 @@ namespace Player
 
         // Whatever the player is standing next to
         private InterfaceInteractable _currentInteractable;
-        private CinemachineCamera _danceCamera;
+        private CinemachineFollow _cinemachineFollow;
+        
+        private bool _dead => Health <= 0;
+        private GameObject _activeEnemy = null;
+        private bool _grounded;
+        private bool _jumping;
+        private Vector2 _look;
+        private Vector2 _move;
+        private CinemachineCamera _playerCamera;
+        private CinemachineCamera _fightCamera;
+        private Vector3 _playerVelocity = Vector3.zero;
 
-        [SerializeField] private bool danceForever;
+        private Vector2 _smoothedMotion;
+
 
         private bool _dancing
         {
@@ -55,17 +71,8 @@ namespace Player
             }
         }
 
-        private bool _dead => Health <= 0;
-        private GameObject _activeEnemy = null;
-        private bool _grounded;
-        private bool _jumping;
-        private Vector2 _look;
-        private Vector2 _move;
-        private CinemachineCamera _playerCamera;
-        private Vector3 _playerVelocity = Vector3.zero;
 
-        private Vector2 _smoothedMotion;
-
+        
         // COMBAT ZONE
         [SerializeField] private DrawCombatZone _combatZone;
         public Vector3 CombatCenter { get; private set; }
@@ -104,8 +111,8 @@ namespace Player
             _characterController = GetComponent<CharacterController>();
             _backgroundMusicController = musicController.GetComponent<BackgroundMusicController>();
             _audioSource = GetComponent<AudioSource>();
-            _danceCamera = danceCamera.GetComponent<CinemachineCamera>();
             _playerCamera = playerCamera.GetComponent<CinemachineCamera>();
+            _fightCamera = fightCamera.GetComponent<CinemachineCamera>();
         }
 
 
@@ -118,6 +125,10 @@ namespace Player
                 _look = Vector2.zero;
                 _jumping = false;
             }
+
+
+
+            
 
             if (!_dancing && danceForever)
             {
@@ -264,6 +275,8 @@ namespace Player
         {
             if (currentState != PlayerState.Fighting)
             {
+                _fightCamera.Priority = 10;
+                _playerCamera.Priority = 5;
                 currentState = PlayerState.Fighting;
                 CombatCenter = transform.position; // current player pos
                 _combatZone.drawZone(CombatCenter);
@@ -274,6 +287,8 @@ namespace Player
 
         public void ExitCombatState()
         {
+            _fightCamera.Priority = 5;
+            _playerCamera.Priority = 10;
             currentState = PlayerState.Exploring;
             _combatZone.hideZone();
 
@@ -282,15 +297,17 @@ namespace Player
 
         private void OnAttack(InputValue value)
         {
-            _backgroundMusicController.RegisterHit();
-
+            // Debounce
+            if (Time.time < _attackTimeout) return;
+            
             if (!value.isPressed ||
                 _backgroundMusicController.onBeat ==
                 BackgroundMusicController.BeatAccuracyMultiplier.Bad ||
                 currentState == PlayerState.Interacting)
                 return;
 
-            var level = _backgroundMusicController.onBeat switch
+            var onBeat = _backgroundMusicController.onBeat;
+            var level = onBeat switch
             {
                 BackgroundMusicController.BeatAccuracyMultiplier.Bad => 0,
                 BackgroundMusicController.BeatAccuracyMultiplier.Good => 1,
@@ -298,8 +315,14 @@ namespace Player
                 BackgroundMusicController.BeatAccuracyMultiplier.Perfect => 3,
                 _ => throw new ArgumentOutOfRangeException()
             };
-
-            Dance(level);
+            if (onBeat != BackgroundMusicController.BeatAccuracyMultiplier.Bad)
+            {
+                _backgroundMusicController.RegisterHit();
+                Dance(level);
+            }
+            
+            // Debounce
+            _attackTimeout = Time.time + attackDebounceTime;
         }
 
         public void OnInteract(InputValue value)
