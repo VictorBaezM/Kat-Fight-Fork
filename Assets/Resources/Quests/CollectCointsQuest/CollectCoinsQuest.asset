@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70f1e70875b1f4030926548c7059bedc, type: 3}
   m_Name: CollectCoinsQuest
   m_EditorClassIdentifier: 
+  <id>k__BackingField: CollectCoinsQuest
   displayName: 
-  levelRequirement: 0
+  levelRequirement: 1
   questPrerequisites: []
   questStepPrefabs: []
-  goldReward: 0
-  experienceReward: 0
+  goldReward: 50
+  experienceReward: 250

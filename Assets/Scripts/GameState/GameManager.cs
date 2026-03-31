@@ -36,6 +36,10 @@ public class GameManager : MonoBehaviour
 
     public int TotalEnemies => _totalEnemies;
 
+    // EVENTS FOR QUEST AND LEVELUP
+    public PlayerEvents playerEvents;
+    
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -46,6 +50,8 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         StartCoroutine(LockEnemyCountNextFrame());
+
+        playerEvents = new PlayerEvents();
     }
 
     private void OnDestroy()
