@@ -17,8 +17,12 @@ public class PlayerLevelUI : MonoBehaviour
 
     private void OnDisable() 
     {
-        GameManager.Instance.playerEvents.onPlayerExperienceChange -= PlayerExperienceChange;
-        GameManager.Instance.playerEvents.onPlayerLevelChange -= PlayerLevelChange;
+        // Skip if GameManager already gone
+        if (GameManager.Instance != null && GameManager.Instance.playerEvents != null)
+        {
+            GameManager.Instance.playerEvents.onPlayerExperienceChange -= PlayerExperienceChange;
+            GameManager.Instance.playerEvents.onPlayerLevelChange -= PlayerLevelChange;
+        }
     }
 
     private void PlayerExperienceChange(int experience) 

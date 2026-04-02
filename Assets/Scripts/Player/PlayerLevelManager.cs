@@ -23,7 +23,11 @@ public class PlayerLevelManager : MonoBehaviour
 
     private void OnDisable() 
     {
-        GameManager.Instance.playerEvents.onExperienceGained -= ExperienceGained;
+        // Skip if GameManager already gone
+        if (GameManager.Instance != null && GameManager.Instance.playerEvents != null)
+        {
+            GameManager.Instance.playerEvents.onExperienceGained -= ExperienceGained;
+        }
     }
 
     private void Start()

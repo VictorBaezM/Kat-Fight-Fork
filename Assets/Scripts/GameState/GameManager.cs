@@ -45,6 +45,7 @@ public class GameManager : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            Debug.LogError("You can only have one Game Manager!");
             return;
         }
 
