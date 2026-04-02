@@ -16,7 +16,20 @@ public class HUDController : MonoBehaviour
     private PlayerController _player;
     private float _elapsedTime;
     private bool _timerRunning;
+
+    public float ElapsedTime => _elapsedTime;
+    public bool TimerRunning => _timerRunning;
+
     private int _maxHealth = 100;
+
+    private void Awake()
+    {
+        if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore)
+        {
+            _elapsedTime = GameManager.Instance.SavedElapsedTime;
+            _timerRunning = GameManager.Instance.SavedTimerWasRunning;
+        }
+    }
 
     private void Start()
     {

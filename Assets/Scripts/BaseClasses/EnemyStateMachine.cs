@@ -102,7 +102,7 @@ public class EnemyStateMachine : MonoBehaviour
                 state_timers[Timer.Pursue_Remaining]-=Time.deltaTime;
                 break;
             case State.Attacking:
-                Debug.Log("Saw Player");
+                // Debug.Log("Saw Player");
                 nav_mesh_agent.isStopped=true;
                 nav_mesh_agent.velocity=Vector3.zero;
                 if (!projectile_handler.isActive())
@@ -124,10 +124,10 @@ public class EnemyStateMachine : MonoBehaviour
     {
         current_waypoint = (current_waypoint + enemy.attack_pattern) % enemy.waypoints.transform.childCount;
         state_timers[Timer.Waypoint_Delay_Remaining] = state_timers[Timer.Waypoint_Delay_Max];
-     
+
         //current_waypoint += 1;
         //if (current_waypoint >= enemy.waypoints.transform.childCount) current_waypoint = 0;
-        
+
         var destination_waypoint = enemy.waypoints.transform.GetChild(current_waypoint);
         //Debug.Log("Going to waypoint: " + current_waypoint);
         nav_mesh_agent.SetDestination(destination_waypoint.position);
@@ -143,8 +143,8 @@ public class EnemyStateMachine : MonoBehaviour
         enemy_posititon.y += enemy.ray_vertical_adjust;
         Debug.DrawRay(enemy_posititon, direction * (rigid_body.transform.forward * enemy.aggro_range), Color.green);
         var result = Physics.Raycast(enemy_posititon, direction * rigid_body.transform.forward,out var hit, enemy.aggro_range) && hit.collider.CompareTag("Player");
-        if (result) { 
-            enemy.player = hit.collider.gameObject; 
+        if (result) {
+            enemy.player = hit.collider.gameObject;
         }
         return result;
     }
