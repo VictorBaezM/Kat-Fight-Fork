@@ -43,6 +43,7 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
         // Debug.Log($"You got {itemName}! That good stuff!");
 
         Destroy(gameObject);
+        GameManager.Instance.playerEvents.ExperienceGained(10);
 
         if (_player != null)
         {

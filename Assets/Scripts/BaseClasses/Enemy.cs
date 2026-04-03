@@ -20,6 +20,7 @@ public class Enemy : MonoBehaviour
     public float ray_vertical_adjust = 0.55f;
     public GameObject waypoints;
     [NonSerialized] public GameObject player;
+    public int experienceReward = 10;
 
     private Rigidbody rigid_body;
     private EnemyStateMachine state_machine;
@@ -45,6 +46,8 @@ public class Enemy : MonoBehaviour
             if (GameManager.Instance != null)
                 GameManager.Instance.UnregisterEnemy(this);
             Destroy(gameObject);
+
+            GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
             return;
         }
         if (show_raycast == true)
