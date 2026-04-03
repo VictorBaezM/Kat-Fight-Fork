@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
 
     // EVENTS FOR QUEST AND LEVELUP
     public PlayerEvents playerEvents;
+    public MiscEvents miscEvents;
+    public QuestEvents questEvents;
     
 
     private void Awake()
@@ -53,6 +55,8 @@ public class GameManager : MonoBehaviour
         StartCoroutine(LockEnemyCountNextFrame());
 
         playerEvents = new PlayerEvents();
+        miscEvents = new MiscEvents();
+        questEvents = new QuestEvents();
     }
 
     private void OnDestroy()

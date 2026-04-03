@@ -5,7 +5,7 @@ using UnityEngine;
 // abstract means this class will be inherited by another class and not used directly
 public abstract class QuestStep : MonoBehaviour
 {
-    private bool isFinished = false;
+    [SerializeField] private bool isFinished = false;
 
     protected void FinishQuestStep()
     {

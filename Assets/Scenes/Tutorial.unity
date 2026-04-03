@@ -9001,6 +9001,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PickupObject
       objectReference: {fileID: 0}
+    - target: {fileID: 854003136011065474, guid: 1361867bd0154b24984a7874b3ee5230, type: 3}
+      propertyPath: experienceReward
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2127590228189502192, guid: 1361867bd0154b24984a7874b3ee5230, type: 3}
       propertyPath: m_LocalPosition.x
       value: -77

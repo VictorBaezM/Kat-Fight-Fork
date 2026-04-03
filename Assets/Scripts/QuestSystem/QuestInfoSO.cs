@@ -24,7 +24,7 @@ public class QuestInfoSO : ScriptableObject
     public GameObject[] questStepPrefabs;
 
     [Header("Rewards")]
-    public int goldReward; // Temporary until I figure out how to do dance or something else unlockables.
+    // public int goldReward; // Temporary until I figure out how to do dance or something else unlockables.
     public int experienceReward;
 
 
