@@ -5,6 +5,8 @@ using UnityEngine.AI;
 using UnityEngine.UI;
 using static UnityEngine.EventSystems.EventTrigger;
 
+[RequireComponent(typeof(CapsuleCollider))]
+[RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(EnemyStateMachine))]
 [RequireComponent(typeof(EnemyEncounter))]
 [RequireComponent(typeof(ProjectileHandler))]

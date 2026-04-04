@@ -28,6 +28,7 @@ public class EnemyStateMachine : MonoBehaviour
 
     public int current_waypoint;
     private Enemy enemy;
+    private Animator enemy_animation;
     private EnemyEncounter enemy_encounter;
     private State current_state;
     private NavMeshAgent nav_mesh_agent;
@@ -53,6 +54,7 @@ public class EnemyStateMachine : MonoBehaviour
         nav_mesh_agent = GetComponent<NavMeshAgent>();
         projectile_handler = GetComponent<ProjectileHandler>();
         enemy_encounter = GetComponent<EnemyEncounter>();
+        enemy_animation = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -62,6 +64,10 @@ public class EnemyStateMachine : MonoBehaviour
         switch (current_state)
         {
             case State.Patroling:
+                if (!enemy_animation.GetCurrentAnimatorStateInfo(0).IsName("walk"))
+                {
+                    enemy_animation.SetTrigger("StartWalking");
+                }
                 var direction_1 = Quaternion.Euler(0, 0, 0);
                 var direction_2 = Quaternion.Euler(0, 20, 0);
                 var direction_3 = Quaternion.Euler(0, -20, 0);
@@ -107,6 +113,7 @@ public class EnemyStateMachine : MonoBehaviour
                 nav_mesh_agent.velocity=Vector3.zero;
                 if (!projectile_handler.isActive())
                 {
+                    enemy_animation.SetTrigger("StopWalking");
                     enemy_encounter.triggerCombat(enemy.player);
                     projectile_handler.initiate(enemy.player);
                     state_timers[Timer.Pursue_Cooldown_Remaining] = state_timers[Timer.Pursue_Cooldown_Max];
