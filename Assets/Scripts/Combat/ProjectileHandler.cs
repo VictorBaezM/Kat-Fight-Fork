@@ -14,6 +14,7 @@ public class ProjectileHandler : MonoBehaviour
     private float barrage_interval;
     private Rigidbody body;
     private Enemy enemy;
+    private Animator enemy_animation;
 
     private GameObject player_reference;
 
@@ -22,20 +23,21 @@ public class ProjectileHandler : MonoBehaviour
     {
         enemy = GetComponent<Enemy>();
         body = GetComponent<Rigidbody>();
+        enemy_animation = GetComponent<Animator>();
         barrage_interval = baragge_timer;
     }
 
     // Update is called once per frame
     private void Update()
     {
-        //calculateWaypointTime();
         if (start)
         {
+            transform.LookAt(player_reference.transform);
             baragge_timer -= Time.deltaTime;
             if (baragge_timer <= 0)
             {
-
-                
+                enemy_animation.SetTrigger("ThrowProjectile");
+                enemy.audio_player.PlayOneShot(enemy.attack_clip);
                 var original_position = gameObject.transform.position;
                 var scale = gameObject.GetComponentInParent<Transform>();
 

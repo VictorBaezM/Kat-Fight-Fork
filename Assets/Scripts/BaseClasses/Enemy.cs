@@ -6,6 +6,9 @@ using UnityEngine.UI;
 using static UnityEngine.EventSystems.EventTrigger;
 
 [RequireComponent(typeof(EnemyStateMachine))]
+[RequireComponent(typeof(EnemyEncounter))]
+[RequireComponent(typeof(ProjectileHandler))]
+[RequireComponent(typeof(AudioSource))]
 public class Enemy : MonoBehaviour
 {
     public float aggro_range = 0f;
@@ -13,6 +16,7 @@ public class Enemy : MonoBehaviour
     public AudioSource audio_player;
     public float bleed_amount = 1;
     public AudioClip encounter_clip;
+    public AudioClip attack_clip;
     public float life = 100;
     public bool show_raycast = true;
     public Slider slider;
