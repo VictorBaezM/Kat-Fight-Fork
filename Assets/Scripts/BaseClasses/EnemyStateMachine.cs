@@ -102,7 +102,7 @@ public class EnemyStateMachine : MonoBehaviour
                 state_timers[Timer.Pursue_Remaining]-=Time.deltaTime;
                 break;
             case State.Attacking:
-                Debug.Log("Saw Player");
+                //Debug.Log("Saw Player");
                 nav_mesh_agent.isStopped=true;
                 nav_mesh_agent.velocity=Vector3.zero;
                 if (!projectile_handler.isActive())

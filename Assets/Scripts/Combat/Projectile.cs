@@ -8,6 +8,8 @@ public class Projectile : MonoBehaviour
     private float expire_remaining;
     private Enemy parent;
 
+    public AudioSource audio_player;
+    public AudioClip parry_clip;
     private readonly int parry_speed = 8;
     private readonly float projectile_expire = 5f;
     private readonly int target_waypoint = 0;
@@ -38,8 +40,9 @@ public class Projectile : MonoBehaviour
         this.parent = parent;
     }
 
-    public void Parry(Vector3 direction)
+    public void Parry(Vector3 player_position)
     {
+        audio_player.PlayOneShot(parry_clip);
         if (parent == null)
         {
             Destroy(gameObject);
@@ -50,46 +53,16 @@ public class Projectile : MonoBehaviour
         expire_remaining = projectile_expire + 5f;
         changeColor();
         var body = GetComponent<Rigidbody>();
+        //parent.transform.position - player_position
+        //projectile_body.AddForce(
+        //            (Quaternion.Euler(0, 0, 0) * player_reference.transform.position - body.transform.position) / tempo,
+        //            ForceMode.Impulse);
         body.linearVelocity = Vector3.zero;
-        body.AddForce(direction*100, ForceMode.Impulse);
-        //gameObject.AddComponent<NavMeshAgent>();
-        //var guide = gameObject.GetComponent<NavMeshAgent>();
-        //guide.SetDestination(parent.gameObject.transform.position);
-
-
-
-
-        //var enemy_current_waypoint = parent.current_waypoint;
-        //var current_waypoint_location = parent.waypoints.transform.GetChild(enemy_current_waypoint).position;
-
-        //var waypoint_distance = current_waypoint_location - transform.position;
-        //var normalize_vector = Vector3.Normalize(waypoint_distance);
-        //var velocity_vector = normalize_vector * parry_speed;
-        //var body = GetComponent<Rigidbody>();
-        //body.linearVelocity = Vector3.zero;
-
-        //var time_expected = calculateTime(parent.waypoints.transform.GetChild(target_waypoint).position);
-
-        //if (parent.getArrivalTime() >= time_expected)
-        //{
-        //    var enemy_velocity = parent.getNavMeshAgent().velocity;
-        //    var future_position = parent.waypoints.transform.position + time_expected * enemy_velocity;
-        //    var projectile_direction = future_position - transform.position;
-        //    var normal_vector = Vector3.Normalize(projectile_direction);
-        //    var velocity = normal_vector * parry_speed;
-        //    gameObject.SetActive(false);
-        //    gameObject.SetActive(true);
-        //    body.AddForce(velocity, ForceMode.Impulse);
-        //}
-        //else if (parent.getArrivalTime() + parent.transition_delay >= time_expected)
-        //{
-        //    body.AddForce(velocity_vector, ForceMode.Impulse);
-        //}
-        //else
-        //{
-        //    body.AddForce(velocity_vector, ForceMode.Impulse);
-        //}
-    }
+        var parent_vector = parent.transform.position;
+        var adjusted_projectile = new Vector3(player_position.x,0,player_position.z);
+        var adjusted_parent = new Vector3(parent_vector.x, 0, parent_vector.z);
+        body.AddForce(adjusted_parent - adjusted_projectile, ForceMode.Impulse);
+        }
 
     private void changeColor()
     {
@@ -107,14 +80,4 @@ public class Projectile : MonoBehaviour
         }
     }
 
-
-    //public float calculateTime(Vector3 target)
-    //{
-    //    var waypoint_distance = target - transform.position;
-    //    var normalize_vector = Vector3.Normalize(waypoint_distance);
-    //    var velocity_vector = normalize_vector * parry_speed;
-    //    var time_expected = waypoint_distance.magnitude / velocity_vector.magnitude;
-    //    // Debug.Log(time_expected);
-    //    return time_expected;
-    //}
 }
