@@ -2803,6 +2803,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7331369066283203907}
     m_Modifications:
+    - target: {fileID: 3945491889024363251, guid: 5bb9a0432135b4c6a86b13a052852a0b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.0619001
+      objectReference: {fileID: 0}
+    - target: {fileID: 4355843180259459442, guid: 5bb9a0432135b4c6a86b13a052852a0b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.058
+      objectReference: {fileID: 0}
+    - target: {fileID: 4744649868105937659, guid: 5bb9a0432135b4c6a86b13a052852a0b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.38
+      objectReference: {fileID: 0}
     - target: {fileID: 6141376472340985325, guid: 5bb9a0432135b4c6a86b13a052852a0b, type: 3}
       propertyPath: m_Name
       value: ColonStatue
@@ -2860,7 +2872,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5512234170102828271, guid: 5bb9a0432135b4c6a86b13a052852a0b, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5bb9a0432135b4c6a86b13a052852a0b, type: 3}
