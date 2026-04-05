@@ -4519,6 +4519,18 @@ PrefabInstance:
       propertyPath: m_Center.y
       value: 0.55
       objectReference: {fileID: 0}
+    - target: {fileID: 1251186189705344286, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9554465
+      objectReference: {fileID: 0}
+    - target: {fileID: 1251186189705344286, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.2553636
+      objectReference: {fileID: 0}
+    - target: {fileID: 1251186189705344286, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.038221356
+      objectReference: {fileID: 0}
     - target: {fileID: 1415347442602459095, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.76631486
@@ -7084,6 +7096,10 @@ PrefabInstance:
       propertyPath: life
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 372510056829756135, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
+      propertyPath: combatZone
+      value: 
+      objectReference: {fileID: 1311871100}
     - target: {fileID: 2865171442348667871, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: combatZone
       value: 

@@ -206,8 +206,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.08854428, y: 0.16954789, z: -0.015296754, w: 0.98141706}
-  m_LocalPosition: {x: -9.256314, y: 1.5, z: -0.54736626}
+  m_LocalRotation: {x: 0.08877756, y: 0.15369871, z: -0.013866531, w: 0.98402387}
+  m_LocalPosition: {x: -9.0044365, y: 1.5, z: -0.63270664}
   m_LocalScale: {x: 1, y: 2.156566, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -560,6 +560,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1251186189705344286, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9554465
+      objectReference: {fileID: 0}
+    - target: {fileID: 1251186189705344286, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.2553636
+      objectReference: {fileID: 0}
+    - target: {fileID: 1251186189705344286, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.14300576
+      objectReference: {fileID: 0}
+    - target: {fileID: 1251186189705344286, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.038221356
+      objectReference: {fileID: 0}
     - target: {fileID: 1794261316835802876, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: _combatZone
       value: 
@@ -795,6 +811,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3112205360409859241, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
   m_PrefabInstance: {fileID: 1557866117}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1088961382 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3540326320276215368, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+  m_PrefabInstance: {fileID: 1218097894}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa9b95d4f57b4c239e704a2177e7224, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1089940703
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -903,14 +930,14 @@ PrefabInstance:
     - target: {fileID: 2563189985147954025, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
       propertyPath: combatZone
       value: 
-      objectReference: {fileID: 1460549395}
+      objectReference: {fileID: 1088961382}
     - target: {fileID: 4490486309382079155, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4490486309382079155, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.22
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4490486309382079155, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
       propertyPath: m_LocalPosition.z

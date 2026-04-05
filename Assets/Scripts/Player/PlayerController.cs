@@ -400,8 +400,8 @@ namespace Player
                 if (projectile == null) projectile = hit.gameObject.GetComponentInParent<Projectile>();
                 if (_dancing && projectile != null)
                 {
-
-                    projectile.Parry(gameObject.transform.forward);
+                    Debug.Log(hit.gameObject.transform.position);
+                    projectile.Parry(hit.gameObject.transform.position);
                 }
                 else
                 {
