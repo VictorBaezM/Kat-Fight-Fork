@@ -40,7 +40,8 @@ namespace Player
         private Vector3 _airVelocity;
         private float _attackTimeout = 0f;
 
-        [Header("Components")] private Animator _animator;
+        [Header("Components")] 
+        private Animator _animator;
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
         private CharacterController _characterController;
@@ -70,7 +71,6 @@ namespace Player
                 return state.IsTag("Dance");
             }
         }
-
 
 
         // COMBAT ZONE
