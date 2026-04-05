@@ -36,6 +36,24 @@ public class GameManager : MonoBehaviour
 
     public int TotalEnemies => _totalEnemies;
 
+    // ---- Building transition state ----
+    private int _savedPlayerHealth;
+    private float _savedElapsedTime;
+    private bool _savedTimerWasRunning;
+    private string _returnScenePath;
+    private Vector3 _savedDoorPosition;
+    private Vector3 _savedExitFacingDirection;
+    private bool _isInsideBuilding;
+
+    public int SavedPlayerHealth => _savedPlayerHealth;
+    public float SavedElapsedTime => _savedElapsedTime;
+    public bool SavedTimerWasRunning => _savedTimerWasRunning;
+    public string ReturnScenePath => _returnScenePath;
+    public Vector3 SavedDoorPosition => _savedDoorPosition;
+    public Vector3 SavedExitFacingDirection => _savedExitFacingDirection;
+    public bool IsInsideBuilding => _isInsideBuilding;
+    public bool HasStateToRestore { get; private set; }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -45,7 +63,12 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
-        StartCoroutine(LockEnemyCountNextFrame());
+        DontDestroyOnLoad(gameObject);
+
+        // Only lock enemy count if we're NOT restoring from a building transition
+        // (interior scenes have no enemies, so locking would overwrite the real count)
+        if (!_isInsideBuilding)
+            StartCoroutine(LockEnemyCountNextFrame());
     }
 
     private void OnDestroy()
@@ -143,5 +166,36 @@ public class GameManager : MonoBehaviour
         yield return null; // wait one frame so all enemies have called RegisterEnemy()
         _totalEnemies = _activeEnemies.Count;
         _totalEnemiesLocked = true;
+    }
+
+    public void SaveStateForTransition(bool enteringBuilding)
+    {
+        var player = FindFirstObjectByType<Player.PlayerController>();
+        if (player != null)
+        {
+            _savedPlayerHealth = player.Health;
+        }
+
+        var hud = FindFirstObjectByType<HUDController>();
+        if (hud != null)
+        {
+            _savedElapsedTime = hud.ElapsedTime;
+            _savedTimerWasRunning = hud.TimerRunning;
+        }
+
+        _isInsideBuilding = enteringBuilding;
+        HasStateToRestore = true;
+    }
+
+    public void SaveExitInfo(string returnScene, Vector3 doorPosition, Vector3 exitFacingDirection)
+    {
+        _returnScenePath = returnScene;
+        _savedDoorPosition = doorPosition;
+        _savedExitFacingDirection = exitFacingDirection;
+    }
+
+    public void ClearTransitionState()
+    {
+        HasStateToRestore = false;
     }
 }

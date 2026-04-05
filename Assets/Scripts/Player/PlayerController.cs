@@ -48,7 +48,7 @@ namespace Player
         // Whatever the player is standing next to
         private InterfaceInteractable _currentInteractable;
         private CinemachineFollow _cinemachineFollow;
-        
+
         private bool _dead => Health <= 0;
         private GameObject _activeEnemy = null;
         private bool _grounded;
@@ -72,7 +72,7 @@ namespace Player
         }
 
 
-        
+
         // COMBAT ZONE
         [SerializeField] private DrawCombatZone _combatZone;
         public Vector3 CombatCenter { get; private set; }
@@ -113,8 +113,34 @@ namespace Player
             _audioSource = GetComponent<AudioSource>();
             _playerCamera = playerCamera.GetComponent<CinemachineCamera>();
             _fightCamera = fightCamera.GetComponent<CinemachineCamera>();
+
+            if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore)
+            {
+                Health = GameManager.Instance.SavedPlayerHealth;
+
+                if (!GameManager.Instance.IsInsideBuilding && GameManager.Instance.SavedDoorPosition != Vector3.zero)
+                {
+                    _characterController.enabled = false;
+                    var facing = GameManager.Instance.SavedExitFacingDirection;
+                    if (facing != Vector3.zero)
+                    {
+                        transform.position = GameManager.Instance.SavedDoorPosition + facing * 2f;
+                        transform.rotation = Quaternion.LookRotation(facing);
+                    }
+                    _characterController.enabled = true;
+                }
+
+                StartCoroutine(ClearTransitionStateNextFrame());
+            }
         }
 
+
+        private IEnumerator ClearTransitionStateNextFrame()
+        {
+            yield return null;
+            if (GameManager.Instance != null)
+                GameManager.Instance.ClearTransitionState();
+        }
 
         private void Update()
         {
@@ -128,7 +154,7 @@ namespace Player
 
 
 
-            
+
 
             if (!_dancing && danceForever)
             {
@@ -299,7 +325,7 @@ namespace Player
         {
             // Debounce
             if (Time.time < _attackTimeout) return;
-            
+
             if (!value.isPressed ||
                 _backgroundMusicController.onBeat ==
                 BackgroundMusicController.BeatAccuracyMultiplier.Bad ||
@@ -320,7 +346,7 @@ namespace Player
                 _backgroundMusicController.RegisterHit();
                 Dance(level);
             }
-            
+
             // Debounce
             _attackTimeout = Time.time + attackDebounceTime;
         }
