@@ -924,6 +924,7 @@ Transform:
   m_Children:
   - {fileID: 1421571200988030233}
   - {fileID: 141817701192984767}
+  - {fileID: 5835624105686012693}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8467357479472719288
@@ -1377,7 +1378,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee3c9c65edacd44fd80a42e715f11a69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  combatZone: {fileID: 0}
+  combatZone: {fileID: 1422664035807714763}
 --- !u!114 &8694564347278262779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1396,6 +1397,7 @@ MonoBehaviour:
   bleed_amount: 1
   encounter_clip: {fileID: 8300000, guid: 6334959ffb1601441a60fd32c49fa5e9, type: 3}
   attack_clip: {fileID: 8300000, guid: fa6431f36f7eac64f8fc3b1e4118c450, type: 3}
+  death_clip: {fileID: 8300000, guid: ced8c8ea89689b248baa43bee23e02a1, type: 3}
   life: 100
   show_raycast: 1
   slider: {fileID: 2195046529440175207}
@@ -1543,3 +1545,76 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!1001 &6486184544734529297
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4490486309382079155}
+    m_Modifications:
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9188188121639510470, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+      propertyPath: m_Name
+      value: CombatZone
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+--- !u!114 &1422664035807714763 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5313648452113865434, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+  m_PrefabInstance: {fileID: 6486184544734529297}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa9b95d4f57b4c239e704a2177e7224, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &5835624105686012693 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 792566802681484292, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+  m_PrefabInstance: {fileID: 6486184544734529297}
+  m_PrefabAsset: {fileID: 0}

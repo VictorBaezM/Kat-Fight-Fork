@@ -6,7 +6,9 @@ using UnityEngine.UI;
 using static UnityEngine.EventSystems.EventTrigger;
 
 [RequireComponent(typeof(CapsuleCollider))]
+[RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(EnemyStateMachine))]
 [RequireComponent(typeof(EnemyEncounter))]
 [RequireComponent(typeof(ProjectileHandler))]
@@ -19,6 +21,7 @@ public class Enemy : MonoBehaviour
     public float bleed_amount = 1;
     public AudioClip encounter_clip;
     public AudioClip attack_clip;
+    public AudioClip death_clip;
     public float life = 100;
     public bool show_raycast = true;
     public Slider slider;
@@ -41,16 +44,24 @@ public class Enemy : MonoBehaviour
             slider.value = life;
     }
 
+
    
 
     private void Update()
     {
-        if (life <= 0)
+        var current_state = state_machine.enemy_animation.GetCurrentAnimatorStateInfo(0);
+        //if (state_machine.enemy_animation.GetCurrentAnimatorStateInfo(0).IsName("die"))
+        //{
+        //    Destroy(gameObject);
+        //}
+        if (life <= 0 && !state_machine.is_dying)
         {
             if (player != null) player.GetComponent<PlayerController>().ExitCombatState();
             if (GameManager.Instance != null)
                 GameManager.Instance.UnregisterEnemy(this);
-            Destroy(gameObject);
+            state_machine.projectile_handler.terminate();
+            state_machine.Kill();
+                //Destroy(gameObject);
             return;
         }
         if (show_raycast == true)

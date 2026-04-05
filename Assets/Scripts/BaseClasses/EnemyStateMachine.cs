@@ -1,4 +1,5 @@
 using Player;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
@@ -12,7 +13,8 @@ public class EnemyStateMachine : MonoBehaviour
     {
         Patroling,
         Pursuing,
-        Attacking
+        Attacking,
+        Dying
     }
     public enum Timer
     {
@@ -27,12 +29,13 @@ public class EnemyStateMachine : MonoBehaviour
     }
 
     public int current_waypoint;
+    [NonSerialized] public Animator enemy_animation;
+    [NonSerialized] public Boolean is_dying = false;
+    [NonSerialized] public ProjectileHandler projectile_handler;
     private Enemy enemy;
-    private Animator enemy_animation;
     private EnemyEncounter enemy_encounter;
     private State current_state;
     private NavMeshAgent nav_mesh_agent;
-    private ProjectileHandler projectile_handler;
     private Rigidbody rigid_body;
     private Dictionary<Timer, float> state_timers = new Dictionary<Timer, float>
     {
@@ -96,6 +99,7 @@ public class EnemyStateMachine : MonoBehaviour
                 {
                     setState(State.Patroling);
                     state_timers[Timer.Pursue_Cooldown_Remaining]= state_timers[Timer.Pursue_Cooldown_Max];
+                    state_timers[Timer.Pursue_Remaining] = state_timers[Timer.Pursue_Max];
                 }
                 else if (!nav_mesh_agent.pathPending && nav_mesh_agent.remainingDistance<3f)
                 {
@@ -124,8 +128,26 @@ public class EnemyStateMachine : MonoBehaviour
                     state_timers[Timer.Life_Bleed_Remaining] = state_timers[Timer.Life_Bleed_Max];
                 }
                 break;
+            case State.Dying:
+                nav_mesh_agent.velocity = Vector3.zero;
+                var status = enemy_animation.GetCurrentAnimatorStateInfo(0);
+                var time = status.normalizedTime;
+                if(status.IsName("die")&& time > 1.0f)
+                {
+                    Destroy(gameObject);
+                }
+                break;
         }
  }
+
+    public void Kill()
+    {
+        is_dying = true;
+        enemy_animation.SetTrigger("Die");
+        setState(State.Dying);
+        enemy.audio_player.PlayOneShot(enemy.death_clip);
+
+    }
 
     private void nextWaypoint()
     {
