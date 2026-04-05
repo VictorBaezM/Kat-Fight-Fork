@@ -14,6 +14,7 @@ public class ProjectileHandler : MonoBehaviour
     private float barrage_interval;
     private Rigidbody body;
     private Enemy enemy;
+    private Animator enemy_animation;
 
     private GameObject player_reference;
 
@@ -22,25 +23,39 @@ public class ProjectileHandler : MonoBehaviour
     {
         enemy = GetComponent<Enemy>();
         body = GetComponent<Rigidbody>();
+        enemy_animation = GetComponent<Animator>();
         barrage_interval = baragge_timer;
     }
 
     // Update is called once per frame
     private void Update()
     {
-        //calculateWaypointTime();
         if (start)
         {
+            transform.LookAt(player_reference.transform);
             baragge_timer -= Time.deltaTime;
             if (baragge_timer <= 0)
             {
-                var projectile_reference = Instantiate(projectile, body.transform.position, Quaternion.identity);
+                enemy_animation.SetTrigger("ThrowProjectile");
+                enemy.audio_player.PlayOneShot(enemy.attack_clip);
+                var original_position = gameObject.transform.position;
+                var scale = gameObject.GetComponentInParent<Transform>();
+
+                var adjust_spawn = new Vector3(original_position.x, original_position.y+ gameObject.transform.parent.lossyScale.y, original_position.z);
+                var projectile_reference = Instantiate(projectile, adjust_spawn, Quaternion.identity);
                 var script_reference = projectile_reference.GetComponent<Projectile>();
                 script_reference.setParent(enemy);
 
                 var projectile_body = projectile_reference.GetComponent<Rigidbody>();
+
+                var player_vector = player_reference.transform.position;
+                var enemy_vector = body.transform.position;
+                var adjusted_player = new Vector3(player_vector.x, player_vector.y, player_vector.z);
+                var adjusted_enemy = new Vector3(enemy_vector.x, enemy_vector.y, enemy_vector.z);
+
+
                 projectile_body.AddForce(
-                    (Quaternion.Euler(0, 0, 0) * player_reference.transform.position - body.transform.position) / tempo,
+                    (Quaternion.Euler(0, 0, 0) * adjusted_player - adjusted_enemy) / tempo,
                     ForceMode.Impulse);
 
                 baragge_timer = barrage_interval;
