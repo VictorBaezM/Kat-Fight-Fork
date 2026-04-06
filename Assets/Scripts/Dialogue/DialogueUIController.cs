@@ -118,7 +118,10 @@ public class DialogueUIController : MonoBehaviour
             if (label != null) label.text = choice.choiceLabel;
 
             var targetNode = choice.nextNode;
-            buttonObj.GetComponent<Button>().onClick.AddListener(() => { OnChoiceSelected(targetNode); });
+            buttonObj.GetComponent<Button>().onClick.AddListener(() =>
+            {
+                OnChoiceSelected(targetNode);
+            });
         }
     }
 
