@@ -16,5 +16,6 @@ MonoBehaviour:
   displayName: Collect the Catnip!
   levelRequirement: 1
   questPrerequisites: []
-  questStepPrefabs: []
+  questStepPrefabs:
+  - {fileID: 8216057025849738672, guid: 50d89f2a4aacd4e56ba0c69feac43a3f, type: 3}
   experienceReward: 250

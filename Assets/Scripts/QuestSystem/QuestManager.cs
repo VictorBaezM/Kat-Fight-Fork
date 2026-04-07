@@ -20,7 +20,7 @@ public class QuestManager : MonoBehaviour
         // Debug.Log(quest.CurrentStepExists());
     }
 
-        private void OnEnable()
+    private void OnEnable()
     {
         GameManager.Instance.questEvents.onStartQuest += StartQuest;
         GameManager.Instance.questEvents.onAdvanceQuest += AdvanceQuest;
@@ -32,6 +32,14 @@ public class QuestManager : MonoBehaviour
         GameManager.Instance.questEvents.onStartQuest -= StartQuest;
         GameManager.Instance.questEvents.onAdvanceQuest -= AdvanceQuest;
         GameManager.Instance.questEvents.onFinishQuest -= FinishQuest;
+    }
+
+    private void Start()
+    {
+        foreach (Quest quest in questMap.Values)
+        {
+            GameManager.Instance.questEvents.QuestStateChange(quest);
+        }
     }
 
     private void StartQuest(string id)
