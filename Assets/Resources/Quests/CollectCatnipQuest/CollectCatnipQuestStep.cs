@@ -20,11 +20,26 @@ public class CollectCatnipQuestStep : QuestStep
         if (catnipCollected < catnipToComplete)
         {
             catnipCollected++;
+            UpdateState();
         }
 
         if (catnipCollected >= catnipToComplete)
         {
             FinishQuestStep();
         }
+    }
+
+    // function for convenience when saving state
+    private void UpdateState()
+    {
+        string state = catnipCollected.ToString();
+        ChangeState(state);
+    }
+
+    // TODO: PLace in Try Catch
+    protected override void SetQuestStepState(string state)
+    {
+        this.catnipCollected = System.Int32.Parse(state);
+        UpdateState();
     }
 }

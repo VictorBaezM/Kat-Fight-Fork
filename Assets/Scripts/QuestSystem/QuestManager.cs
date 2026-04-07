@@ -5,7 +5,9 @@ using System.Data.Common;
 using UnityEngine;
 
 public class QuestManager : MonoBehaviour
-{
+{   
+    [Header("Config")]
+    [SerializeField] private bool loadQuestState = true; // TOGGLE IF WE DONT WANT PERSISTENT QUESTS WHEN DEVELOPING
     private Dictionary<string, Quest> questMap;
     
     // Quest State requirements section //
@@ -30,6 +32,8 @@ public class QuestManager : MonoBehaviour
         GameManager.Instance.questEvents.onAdvanceQuest += AdvanceQuest;
         GameManager.Instance.questEvents.onFinishQuest += FinishQuest;
 
+        GameManager.Instance.questEvents.onQuestStepStateChange += QuestStepStateChange;
+
         GameManager.Instance.playerEvents.onPlayerLevelChange += PlayerLevelChange;
     }
 
@@ -39,13 +43,21 @@ public class QuestManager : MonoBehaviour
         GameManager.Instance.questEvents.onAdvanceQuest -= AdvanceQuest;
         GameManager.Instance.questEvents.onFinishQuest -= FinishQuest;
 
+        GameManager.Instance.questEvents.onQuestStepStateChange -= QuestStepStateChange;
+
         GameManager.Instance.playerEvents.onPlayerLevelChange -= PlayerLevelChange;
     }
 
     private void Start()
     {
         foreach (Quest quest in questMap.Values)
-        {
+        {   
+            // Best place to do it to not mess up
+            if (quest.state == QuestState.IN_PROGRESS)
+            {
+                quest.InstantiateCurrentQuestStep(this.transform);
+            }
+
             GameManager.Instance.questEvents.QuestStateChange(quest);
         }
     }
@@ -135,6 +147,13 @@ public class QuestManager : MonoBehaviour
         GameManager.Instance.playerEvents.ExperienceGained(quest.info.experienceReward);
     }
 
+    private void QuestStepStateChange(string id, int stepIndex, QuestStepState questStepState)
+    {
+        Quest quest = GetQuestById(id);
+        quest.StoreQuestStepState(questStepState, stepIndex);
+        ChangeQuestState(id, quest.state); // keep state of quest as whatever it was
+    }
+
     // Creates quest map or "chain"
     private Dictionary<string, Quest> CreateQuestMap()
     {
@@ -147,7 +166,7 @@ public class QuestManager : MonoBehaviour
             {
                 Debug.LogWarning("Duplicate ID found when creating quest map: " + questInfo.id);
             }
-            idToQuestMap.Add(questInfo.id, new Quest(questInfo));
+            idToQuestMap.Add(questInfo.id, LoadQuest(questInfo));
         }
         return idToQuestMap;
     }
@@ -160,6 +179,58 @@ public class QuestManager : MonoBehaviour
         if (quest == null)
         {
             Debug.LogError("Id not found in Quest Map: " + id);
+        }
+        return quest;
+    }
+
+    // Using unity built-in method to save quest data when quit. 
+    // TODO: PRobably not useful since we dont have a save game yet
+    private void OnApplicationQuit()
+    {
+        foreach (Quest quest in questMap.Values)
+        {
+            SaveQuest(quest);
+        }
+    }
+
+    private void SaveQuest(Quest quest)
+    {
+        try 
+        {
+            QuestData questData = quest.GetQuestData();
+            string serializedData = JsonUtility.ToJson(questData); // We can use JSON.NET if we want if this doesnt work anymore
+            // PlayerPrefs is USED AS AN EXAMPLE
+            // WE SHOULD HAVE AN actual Save & Load system and write to a file
+            PlayerPrefs.SetString(quest.info.id, serializedData);
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError("Failed to save quest with id " + quest.info.id + ": " + e);
+        }
+    }
+
+    private Quest LoadQuest(QuestInfoSO questInfo)
+    {
+        Quest quest = null;
+        try 
+        {
+            // load quest from saved data
+            if (PlayerPrefs.HasKey(questInfo.id) && loadQuestState)
+            {
+                string serializedData = PlayerPrefs.GetString(questInfo.id);
+                QuestData questData = JsonUtility.FromJson<QuestData>(serializedData);
+                quest = new Quest(questInfo, questData.state, questData.questStepIndex, questData.questStepStates);
+            }
+            // otherwise, create a new quest
+            // also always create new if no persist quest
+            else 
+            {
+                quest = new Quest(questInfo);
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError("Failed to load quest with id " + quest.info.id + ": " + e);
         }
         return quest;
     }
