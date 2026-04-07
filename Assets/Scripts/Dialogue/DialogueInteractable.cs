@@ -14,7 +14,9 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
 
     [Header("Behavior")] [SerializeField] private bool autoStartOnProximity = false;
 
-    [Header("Events")] [SerializeField] private UnityEvent onDialogueFinished;
+    [Header("Events")] 
+    [SerializeField] private UnityEvent onDialogueFinished;
+    [SerializeField] private UnityEvent onInteractTriggered;
 
     private PlayerController _playerInput;
     private bool _dialogueActive = false;
@@ -77,6 +79,8 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
         // Hide the prompt while talking
         if (promptCanvas != null)
             promptCanvas.SetActive(false);
+
+        onInteractTriggered?.Invoke();
 
         // Start the conversation
         dialogueUI.StartDialogue(dialogueTree, _playerInput, this);
