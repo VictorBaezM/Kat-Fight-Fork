@@ -8,6 +8,8 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
 
     private PlayerController _player;
 
+    public int experienceReward = 0;
+
     private void Start()
     {
         if (promptCanvas != null)
@@ -43,6 +45,12 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
         // Debug.Log($"You got {itemName}! That good stuff!");
 
         Destroy(gameObject);
+        
+        if (itemName == "Catnip")
+        {
+            GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
+            GameManager.Instance.miscEvents.CatnipCollected();
+        }
 
         if (_player != null)
         {
