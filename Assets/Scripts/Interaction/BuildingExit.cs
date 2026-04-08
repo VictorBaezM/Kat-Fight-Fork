@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class BuildingExit : MonoBehaviour, InterfaceInteractable
 {
-    [SerializeField] private string exteriorScenePath = "Scenes/CityBattle";
+    [SerializeField] private string exteriorScenePath;
 
     [SerializeField] private GameObject promptCanvas;
 
