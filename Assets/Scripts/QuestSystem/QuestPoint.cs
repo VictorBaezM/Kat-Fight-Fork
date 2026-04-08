@@ -34,7 +34,11 @@ public class QuestPoint : MonoBehaviour
 
     private void OnDisable()
     {
-        GameManager.Instance.questEvents.onQuestStateChange -= QuestStateChange;
+        // We do things slightly different and destroy the game manager on game close so we need this check
+        if (GameManager.Instance != null && GameManager.Instance.questEvents != null)
+        {
+            GameManager.Instance.questEvents.onQuestStateChange -= QuestStateChange;
+        }
     }
 
     private void QuestStateChange(Quest quest)
