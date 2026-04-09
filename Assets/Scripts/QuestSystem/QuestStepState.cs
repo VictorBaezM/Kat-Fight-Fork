@@ -3,7 +3,7 @@
 using UnityEngine;
 
 [System.Serializable] // because we want to serialize this along with quest data when saving
-public class QuestStepState : MonoBehaviour
+public class QuestStepState
 {
     public string state;
 
