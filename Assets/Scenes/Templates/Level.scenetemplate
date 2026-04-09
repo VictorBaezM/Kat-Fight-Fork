@@ -17,6 +17,8 @@ MonoBehaviour:
   description: 
   preview: {fileID: 8878341871517455986}
   dependencies:
+  - dependency: {fileID: 23800000, guid: d39dd750ba5d8406e9146a5fc6b9ae7b, type: 2}
+    instantiationMode: 1
   - dependency: {fileID: 919132149155446097, guid: e84de52d749b74baaa9cf64a3fd6aa55, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 671226259127570091, guid: 5010a68951d96421b8da5e2bc18e3c8a, type: 3}
