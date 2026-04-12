@@ -40,7 +40,8 @@ namespace Player
         private Vector3 _airVelocity;
         private float _attackTimeout = 0f;
 
-        [Header("Components")] private Animator _animator;
+        [Header("Components")] 
+        private Animator _animator;
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
         private CharacterController _characterController;
@@ -71,7 +72,7 @@ namespace Player
             }
         }
 
-
+        public bool IsDancing => _dancing;
 
         // COMBAT ZONE
         [SerializeField] private DrawCombatZone _combatZone;
@@ -355,17 +356,14 @@ namespace Player
         {
             if (value.isPressed && _currentInteractable != null && !_dead && currentState != PlayerState.Fighting)
             {
-                if (_currentInteractable is Pickup)
-                    if (Health < 100)
-                    {
-                        if (Health + 50 >= 100)
-                            Health = 100;
-                        else
-                            Health += 50;
-                    }
-
                 _currentInteractable.Interact();
             }
+        }
+
+        public void Heal(int amount)
+        {
+            if (_dead || amount <= 0) return;
+            Health += amount;
         }
 
         // Methods for OBJECTS to register themselves

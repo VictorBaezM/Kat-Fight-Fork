@@ -3840,6 +3840,7 @@ MonoBehaviour:
   playerCamera: {fileID: 6603010759384409493}
   fightCamera: {fileID: 3632711498031047731}
   danceForever: 0
+  attackDebounceTime: 2
   _combatZone: {fileID: 0}
   currentState: 0
 --- !u!143 &677302822301184415
@@ -3863,7 +3864,7 @@ CharacterController:
   m_Height: 1
   m_Radius: 0.25
   m_SlopeLimit: 45
-  m_StepOffset: 0.3
+  m_StepOffset: 0.5
   m_SkinWidth: 0.05
   m_MinMoveDistance: 0
   m_Center: {x: 0, y: 0.595, z: 0}

@@ -1,0 +1,45 @@
+using UnityEngine;
+
+public class CollectCatnipQuestStep : QuestStep
+{
+    [SerializeField] private int catnipCollected = 0;
+    [SerializeField] private int catnipToComplete = 1;
+
+    private void OnEnable()
+    {
+        GameManager.Instance.miscEvents.onCatnipCollected += CatnipCollected;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.Instance.miscEvents.onCatnipCollected -= CatnipCollected;
+    }
+
+    private void CatnipCollected()
+    {
+        if (catnipCollected < catnipToComplete)
+        {
+            catnipCollected++;
+            UpdateState();
+        }
+
+        if (catnipCollected >= catnipToComplete)
+        {
+            FinishQuestStep();
+        }
+    }
+
+    // function for convenience when saving state
+    private void UpdateState()
+    {
+        string state = catnipCollected.ToString();
+        ChangeState(state);
+    }
+
+    // TODO: PLace in Try Catch
+    protected override void SetQuestStepState(string state)
+    {
+        this.catnipCollected = System.Int32.Parse(state);
+        UpdateState();
+    }
+}

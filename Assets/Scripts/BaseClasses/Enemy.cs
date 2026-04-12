@@ -31,6 +31,7 @@ public class Enemy : MonoBehaviour
     public float ray_vertical_adjust = 0.55f;
     public GameObject waypoints;
     [NonSerialized] public GameObject player;
+    public int experienceReward = 10;
 
     private Rigidbody rigid_body;
     private EnemyStateMachine state_machine;
@@ -57,6 +58,9 @@ public class Enemy : MonoBehaviour
             if (player != null) player.GetComponent<PlayerController>().ExitCombatState();
             if (GameManager.Instance != null)
                 GameManager.Instance.UnregisterEnemy(this);
+                
+            Destroy(gameObject);
+            GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
             state_machine.projectile_handler.terminate();
             state_machine.Kill();
             return;

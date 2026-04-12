@@ -36,6 +36,11 @@ public class GameManager : MonoBehaviour
 
     public int TotalEnemies => _totalEnemies;
 
+    // EVENTS FOR QUEST AND LEVELUP
+    public PlayerEvents playerEvents;
+    public MiscEvents miscEvents;
+    public QuestEvents questEvents;
+    
     // ---- Building transition state ----
     private int _savedPlayerHealth;
     private float _savedElapsedTime;
@@ -59,10 +64,16 @@ public class GameManager : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            Debug.LogError("You can only have one Game Manager!");
             return;
         }
 
         Instance = this;
+
+        playerEvents = new PlayerEvents();
+        miscEvents = new MiscEvents();
+        questEvents = new QuestEvents();
+
         DontDestroyOnLoad(gameObject);
 
         // Only lock enemy count if we're NOT restoring from a building transition
