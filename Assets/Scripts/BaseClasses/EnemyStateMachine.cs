@@ -5,7 +5,9 @@ using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
+using static UnityEngine.EventSystems.EventTrigger;
 using Debug = UnityEngine.Debug;
+using Random = UnityEngine.Random;
 [RequireComponent(typeof(ProjectileHandler))]
 public class EnemyStateMachine : MonoBehaviour
 {
@@ -25,7 +27,9 @@ public class EnemyStateMachine : MonoBehaviour
         Waypoint_Delay_Max,
         Waypoint_Delay_Remaining,
         Life_Bleed_Max,
-        Life_Bleed_Remaining
+        Life_Bleed_Remaining,
+        Attack_Move,
+        Attack_Move_Max
     }
 
     public int current_waypoint;
@@ -58,18 +62,31 @@ public class EnemyStateMachine : MonoBehaviour
         projectile_handler = GetComponent<ProjectileHandler>();
         enemy_encounter = GetComponent<EnemyEncounter>();
         enemy_animation = GetComponent<Animator>();
+        enemy.audio_player.clip = enemy.walk_clip;
+        //enemy.audio_player.volume = 2f;
+        enemy.audio_player.loop = true;
+        enemy.audio_player.Play();
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        //if (current_state == State.Patroling || current_state == State.Pursuing)
+        //{
+        //    if (!enemy.audio_player.isPlaying)
+        //    {
+        //        enemy.audio_player.PlayOneShot(enemy.walk_clip,0.4f);
+        //        enemy.audio_player.loop = true;
+        //    }
+        //}
         switch (current_state)
         {
             case State.Patroling:
                 if (!enemy_animation.GetCurrentAnimatorStateInfo(0).IsName("walk"))
                 {
                     enemy_animation.SetTrigger("StartWalking");
+                    enemy.audio_player.loop = true;
+                    enemy.audio_player.Play();
                 }
                 var direction_1 = Quaternion.Euler(0, 0, 0);
                 var direction_2 = Quaternion.Euler(0, 20, 0);
@@ -83,7 +100,7 @@ public class EnemyStateMachine : MonoBehaviour
                 if (seesPlayer && state_timers[Timer.Pursue_Cooldown_Remaining] <= 0)
                 {
                     setState(State.Pursuing);
-                    enemy.audio_player.PlayOneShot(enemy.encounter_clip);
+                    enemy.audio_player.PlayOneShot(enemy.encounter_clip,2f);
                 }
                 else
                 {
@@ -113,8 +130,9 @@ public class EnemyStateMachine : MonoBehaviour
                 break;
             case State.Attacking:
                 //Debug.Log("Saw Player");
-                nav_mesh_agent.isStopped=true;
-                nav_mesh_agent.velocity=Vector3.zero;
+                enemy.audio_player.loop = false;
+                nav_mesh_agent.isStopped = true;
+                nav_mesh_agent.velocity = Vector3.zero;
                 if (!projectile_handler.isActive())
                 {
                     enemy_animation.SetTrigger("StopWalking");
@@ -124,9 +142,10 @@ public class EnemyStateMachine : MonoBehaviour
                 }
                 if (state_timers[Timer.Life_Bleed_Remaining]<=0)
                 {
-                    enemy.life -= enemy.bleed_amount;
+                    enemy.setLife(enemy.life - enemy.bleed_amount);
                     state_timers[Timer.Life_Bleed_Remaining] = state_timers[Timer.Life_Bleed_Max];
                 }
+                state_timers[Timer.Life_Bleed_Remaining] -= Time.deltaTime;
                 break;
             case State.Dying:
                 nav_mesh_agent.velocity = Vector3.zero;

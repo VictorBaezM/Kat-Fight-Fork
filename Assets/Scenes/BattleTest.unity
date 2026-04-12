@@ -979,6 +979,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7056465740924954475, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+      propertyPath: walk_clip
+      value: 
+      objectReference: {fileID: 8300000, guid: bc19bc295964f8440a0bab5fc2f0c598, type: 3}
     - target: {fileID: 7131790119723607779, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
       propertyPath: m_Name
       value: YakusaMan

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using Quaternion = UnityEngine.Quaternion;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Enemy))]
 [RequireComponent(typeof(EnemyStateMachine))]
@@ -8,7 +9,9 @@ public class ProjectileHandler : MonoBehaviour
 {
     public GameObject projectile;
 
+    public float projectile_speed = 5;
     public float baragge_timer;
+    public float baragge_multiplier;
     public bool start;
     public int tempo = 2;
     private float barrage_interval;
@@ -42,25 +45,39 @@ public class ProjectileHandler : MonoBehaviour
                 var scale = gameObject.GetComponentInParent<Transform>();
 
                 var adjust_spawn = new Vector3(original_position.x, original_position.y+ gameObject.transform.parent.lossyScale.y, original_position.z);
-                var projectile_reference = Instantiate(projectile, adjust_spawn, Quaternion.identity);
-                var script_reference = projectile_reference.GetComponent<Projectile>();
-                script_reference.setParent(enemy);
 
-                var projectile_body = projectile_reference.GetComponent<Rigidbody>();
+                for (int i = 1; i < baragge_multiplier; i++)
+                {
+                    var variation = Random.Range(15f, 25f);
+                    var angle_1 = Quaternion.Euler(0, i * variation, 0);
+                    var angle_2 = Quaternion.Euler(0, i * -variation, 0);
+                    spawnProjectile(adjust_spawn, angle_1);
+                    spawnProjectile(adjust_spawn, angle_2);
+                }
+                spawnProjectile(adjust_spawn, Quaternion.Euler(0, 0, 0));
 
-                var player_vector = player_reference.transform.position;
-                var enemy_vector = body.transform.position;
-                var adjusted_player = new Vector3(player_vector.x, player_vector.y, player_vector.z);
-                var adjusted_enemy = new Vector3(enemy_vector.x, enemy_vector.y, enemy_vector.z);
 
-
-                projectile_body.AddForce(
-                    (Quaternion.Euler(0, 0, 0) * adjusted_player - adjusted_enemy) / tempo,
-                    ForceMode.Impulse);
 
                 baragge_timer = barrage_interval;
             }
         }
+    }
+
+    public void spawnProjectile(Vector3 spawn_location,Quaternion Send_Angle)
+    {
+        var projectile_reference = Instantiate(projectile, spawn_location, Quaternion.identity);
+        var script_reference = projectile_reference.GetComponent<Projectile>();
+        script_reference.setParent(enemy);
+
+        var projectile_body = projectile_reference.GetComponent<Rigidbody>();
+
+        var player_vector = player_reference.transform.position;
+        var enemy_vector = body.transform.position;
+        var adjusted_player = new Vector3(player_vector.x, player_vector.y, player_vector.z);
+        var adjusted_enemy = new Vector3(enemy_vector.x, enemy_vector.y, enemy_vector.z);
+
+        var normalized_vector = Vector3.Normalize(adjusted_player - adjusted_enemy)* projectile_speed;
+        projectile_body.AddForce(Send_Angle * normalized_vector,ForceMode.Impulse);
     }
 
     public void initiate(GameObject player_reference)
