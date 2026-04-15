@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8209136458562519874}
   - component: {fileID: 8199032588212120698}
+  - component: {fileID: 2543069946657107606}
   m_Layer: 0
   m_Name: QuestManager
   m_TagString: Untagged
@@ -44,4 +45,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1490cb582094c42f09d0ccd947c2bdb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadQuestState: 1
+  loadQuestState: 0
+--- !u!114 &2543069946657107606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4938482662591778140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d840adf0f915cfb4681a3730a8521f5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  questLogPanel: {fileID: 0}
+  contentParent: {fileID: 0}
+  questCardPrefab: {fileID: 5656290710574616068, guid: 30d85c098b642704f9d1d1d36bc5c512, type: 3}
