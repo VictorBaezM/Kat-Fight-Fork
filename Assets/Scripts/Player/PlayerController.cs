@@ -106,6 +106,9 @@ namespace Player
 
         public event Action<int> OnHealthChanged;
 
+        // FOR QUEST LOG
+        public static event Action OnQuestLogToggled;
+
         private void Awake()
         {
             _animator = GetComponent<Animator>();
@@ -357,6 +360,14 @@ namespace Player
             if (value.isPressed && _currentInteractable != null && !_dead && currentState != PlayerState.Fighting)
             {
                 _currentInteractable.Interact();
+            }
+        }
+
+        public void OnToggleQuestLog(InputValue value)
+        {
+            if (value.isPressed && !_dead && currentState != PlayerState.Fighting)
+            {
+                OnQuestLogToggled?.Invoke();
             }
         }
 

@@ -5,6 +5,12 @@ public class CollectCatnipQuestStep : QuestStep
     [SerializeField] private int catnipCollected = 0;
     [SerializeField] private int catnipToComplete = 1;
 
+    private void Start()
+    {
+        // force the status to update when quest starts
+        UpdateState(); 
+    }
+
     private void OnEnable()
     {
         GameManager.Instance.miscEvents.onCatnipCollected += CatnipCollected;
@@ -33,7 +39,8 @@ public class CollectCatnipQuestStep : QuestStep
     private void UpdateState()
     {
         string state = catnipCollected.ToString();
-        ChangeState(state);
+        string status = "Collected " + catnipCollected + " / " + catnipToComplete + " catnip.";
+        ChangeState(state, status);
     }
 
     // TODO: PLace in Try Catch
