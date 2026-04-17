@@ -26,10 +26,10 @@ public class EnemyStateMachine : MonoBehaviour
         Pursue_Cooldown_Remaining,
         Waypoint_Delay_Max,
         Waypoint_Delay_Remaining,
-        Life_Bleed_Max,
-        Life_Bleed_Remaining,
         Attack_Move,
-        Attack_Move_Max
+        Attack_Move_Max,
+        Patience_Bleed_Max,
+        Patience_Bleed_Remaining
     }
 
     public int current_waypoint;
@@ -49,8 +49,8 @@ public class EnemyStateMachine : MonoBehaviour
         {Timer.Pursue_Cooldown_Remaining,0f},
         {Timer.Waypoint_Delay_Max,3f},
         {Timer.Waypoint_Delay_Remaining,3f},
-        {Timer.Life_Bleed_Max,1f},
-        {Timer.Life_Bleed_Remaining,1f}
+        {Timer.Patience_Bleed_Max,1f},
+        {Timer.Patience_Bleed_Remaining,1f}
     };
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -71,14 +71,6 @@ public class EnemyStateMachine : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //if (current_state == State.Patroling || current_state == State.Pursuing)
-        //{
-        //    if (!enemy.audio_player.isPlaying)
-        //    {
-        //        enemy.audio_player.PlayOneShot(enemy.walk_clip,0.4f);
-        //        enemy.audio_player.loop = true;
-        //    }
-        //}
         switch (current_state)
         {
             case State.Patroling:
@@ -140,12 +132,12 @@ public class EnemyStateMachine : MonoBehaviour
                     projectile_handler.initiate(enemy.player);
                     state_timers[Timer.Pursue_Cooldown_Remaining] = state_timers[Timer.Pursue_Cooldown_Max];
                 }
-                if (state_timers[Timer.Life_Bleed_Remaining]<=0)
+                if (state_timers[Timer.Patience_Bleed_Remaining]<=0)
                 {
-                    enemy.setLife(enemy.life - enemy.bleed_amount);
-                    state_timers[Timer.Life_Bleed_Remaining] = state_timers[Timer.Life_Bleed_Max];
+                    enemy.patience -= enemy.bleed_amount;
+                    state_timers[Timer.Patience_Bleed_Remaining] = state_timers[Timer.Patience_Bleed_Max];
+
                 }
-                state_timers[Timer.Life_Bleed_Remaining] -= Time.deltaTime;
                 break;
             case State.Dying:
                 nav_mesh_agent.velocity = Vector3.zero;

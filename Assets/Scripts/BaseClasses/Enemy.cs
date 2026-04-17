@@ -24,13 +24,14 @@ public class Enemy : MonoBehaviour
     public AudioClip death_clip;
     public float max_life = 100;
     public AudioClip walk_clip;
-    [NonSerialized] public float life;
+    public float patience = 100;
     public bool show_raycast = true;
     public Slider slider;
     public float speed = 10.0f;
     public float ray_vertical_adjust = 0.55f;
     public GameObject waypoints;
     [NonSerialized] public GameObject player;
+    [NonSerialized] public float life;
     public int experienceReward = 10;
 
     private Rigidbody rigid_body;
@@ -52,7 +53,6 @@ public class Enemy : MonoBehaviour
     private void Update()
     {
         var current_state = state_machine.enemy_animation.GetCurrentAnimatorStateInfo(0);
-
         if (life <= 0 && !state_machine.is_dying)
         {
             if (player != null) player.GetComponent<PlayerController>().ExitCombatState();
@@ -87,6 +87,11 @@ public class Enemy : MonoBehaviour
     public void unpause()
     {
         state_machine.enabled = true;
+    }
+
+    public void giveUp()
+    {
+        //TODO:Hookup logic to game ui
     }
 
     private void OnTriggerEnter(Collider other)
