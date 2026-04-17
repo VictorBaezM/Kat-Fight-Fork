@@ -108,7 +108,11 @@ public class EnemyEncounter : MonoBehaviour
                 _isActiveFighter = false;
                 // need a bunch of if != null or null reference errors in console
                 if (_animator != null) _animator.speed = 0f;
-                if (_enemy != null) _enemy.pause();
+                if (_enemy != null)
+                {
+                    _enemy.pause();
+                    _enemy.audio_player.Stop();
+                }
                 if (_navAgent != null) _navAgent.isStopped = true;
 
                 if (_projectileHandler != null)
@@ -143,7 +147,11 @@ public class EnemyEncounter : MonoBehaviour
             var enemyState = activeEnemy.GetComponent<EnemyStateMachine>();
             enemyState.setState(EnemyStateMachine.State.Patroling);
             if (_animator != null) _animator.speed = 1f;
-            if (_enemy != null) _enemy.unpause();
+            if (_enemy != null)
+            {
+                _enemy.unpause();
+                _enemy.audio_player.Play();
+            }
             if (_navAgent != null) _navAgent.isStopped = false;
 
             if (_projectileHandler != null)
