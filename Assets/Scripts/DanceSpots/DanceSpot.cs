@@ -1,16 +1,47 @@
+using System;
+using Player;
 using UnityEngine;
 
 public class DanceSpot : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private Enemy enemy;
 
-    // Update is called once per frame
+    private bool _playerInside;
+    private PlayerController _playerController;
+    
     void Update()
     {
-        
+        if (_playerInside && _playerController is not null)
+        {
+            if (_playerController.IsDancing && _playerController.CurrentDanceLevel != BackgroundMusicController.BeatAccuracyMultiplier.Bad)
+            {
+                if (enemy is not null)
+                {
+                    var attackForce = _playerController.CurrentDanceLevel switch
+                    {
+                        BackgroundMusicController.BeatAccuracyMultiplier.Okay => 5,
+                        BackgroundMusicController.BeatAccuracyMultiplier.Good => 10,
+                        BackgroundMusicController.BeatAccuracyMultiplier.Perfect => 20,
+                        _ => 0
+                    };
+                    // TODO: attack enemy 
+                }
+            }
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            _playerController = other.GetComponent<Player.PlayerController>();
+            _playerInside = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        _playerController = null;
+        _playerInside = false;
     }
 }

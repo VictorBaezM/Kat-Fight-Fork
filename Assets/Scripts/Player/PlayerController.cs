@@ -15,7 +15,7 @@ namespace Player
     {
         private const float RotationSpeed = 100f;
 
-        private static readonly int DanceLevel = Animator.StringToHash("danceLevel");
+        private static readonly int DanceLevelAnimation = Animator.StringToHash("danceLevel");
         private static readonly int DanceTrigger = Animator.StringToHash("dance");
         private static readonly int Jumping = Animator.StringToHash("jumping");
         private static readonly int Falling = Animator.StringToHash("falling");
@@ -63,6 +63,10 @@ namespace Player
         private Vector2 _smoothedMotion;
 
 
+        private BackgroundMusicController.BeatAccuracyMultiplier _danceLevel;
+
+        public BackgroundMusicController.BeatAccuracyMultiplier CurrentDanceLevel => _danceLevel;
+        
         private bool _dancing
         {
             get
@@ -163,7 +167,7 @@ namespace Player
             if (!_dancing && danceForever)
             {
                 _animator.SetTrigger(DanceTrigger);
-                _animator.SetInteger(DanceLevel, 1);
+                _animator.SetInteger(DanceLevelAnimation, 1);
             }
 
             if (_dancing) _look = Vector2.zero;
@@ -259,7 +263,7 @@ namespace Player
         private void Dance(int level)
         {
             _animator.SetTrigger(DanceTrigger);
-            _animator.SetInteger(DanceLevel, level);
+            _animator.SetInteger(DanceLevelAnimation, level);
         }
 
         private void OnMove(InputValue value)
@@ -349,6 +353,7 @@ namespace Player
             {
                 _backgroundMusicController.RegisterHit();
                 Dance(level);
+                _danceLevel = onBeat;
             }
 
             // Debounce
