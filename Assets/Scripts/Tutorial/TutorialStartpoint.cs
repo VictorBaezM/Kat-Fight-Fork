@@ -4,12 +4,12 @@ using TMPro;
 public class TutorialStartpoint : MonoBehaviour
 {
     public GameObject tutorialPanel;
-    private TMP_Text tutorialText;
+    [SerializeField] private TMP_Text tutorialText;
 
     private void Start()
     {
         tutorialPanel.SetActive(true);
-        tutorialText = tutorialPanel.transform.GetChild(0).GetComponent<TMP_Text>();
+        // tutorialText = tutorialPanel.transform.GetChild(0).GetComponent<TMP_Text>();
 
         if (tutorialText == null) Debug.LogWarning("Cannot find tutorial text element!");
 
