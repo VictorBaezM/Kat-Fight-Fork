@@ -22,7 +22,9 @@ public class Enemy : MonoBehaviour
     public AudioClip encounter_clip;
     public AudioClip attack_clip;
     public AudioClip death_clip;
-    public float life = 100;
+    public float max_life = 100;
+    public AudioClip walk_clip;
+    [NonSerialized] public float life;
     public bool show_raycast = true;
     public Slider slider;
     public float speed = 10.0f;
@@ -41,8 +43,7 @@ public class Enemy : MonoBehaviour
         if (GameManager.Instance != null)
             GameManager.Instance.RegisterEnemy(this);
 
-        if (slider != null)
-            slider.value = life;
+        setLife(max_life);
     }
 
 
@@ -51,10 +52,7 @@ public class Enemy : MonoBehaviour
     private void Update()
     {
         var current_state = state_machine.enemy_animation.GetCurrentAnimatorStateInfo(0);
-        //if (state_machine.enemy_animation.GetCurrentAnimatorStateInfo(0).IsName("die"))
-        //{
-        //    Destroy(gameObject);
-        //}
+
         if (life <= 0 && !state_machine.is_dying)
         {
             if (player != null) player.GetComponent<PlayerController>().ExitCombatState();
@@ -97,11 +95,18 @@ public class Enemy : MonoBehaviour
         if (projectile && !projectile.enemy_immune)
         {
             life -= 25;
-            if (life >= 0 && slider != null)
-                slider.value = life;
+            setLife(life);
+
             // Debug.Log("This projectile has hurt the enemy");
             Destroy(projectile.gameObject);
         }
+    }
+
+    public void setLife(float life)
+    {
+        this.life = life;
+        if (life >= 0 && slider != null)
+            slider.value = life / max_life * 100;
     }
     public Rigidbody getRigidBody()
     {
