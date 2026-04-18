@@ -35,16 +35,16 @@ public class DanceSpot : MonoBehaviour
         {
             var attackForce = _playerController.CurrentDanceLevel switch
             {
-                BackgroundMusicController.BeatAccuracyMultiplier.Okay => 5,
-                BackgroundMusicController.BeatAccuracyMultiplier.Good => 10,
-                BackgroundMusicController.BeatAccuracyMultiplier.Perfect => 20,
+                BackgroundMusicController.BeatAccuracyMultiplier.Okay => 25,
+                BackgroundMusicController.BeatAccuracyMultiplier.Good => 30,
+                BackgroundMusicController.BeatAccuracyMultiplier.Perfect => 50,
                 _ => 0
             };
 
             var bullet = Instantiate(projectile, transform.position, Quaternion.identity);
             var p = bullet.GetComponent<Projectile>();
             p.setParent(_enemy);
-            p.Parry(gameObject.transform.position);
+            p.Parry(gameObject.transform.position, attackForce);
             Destroy(gameObject);
         }
     }
@@ -60,7 +60,10 @@ public class DanceSpot : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        _playerController = null;
-        _playerInside = false;
+        if (other.CompareTag("Player"))
+        {
+            _playerController = null;
+            _playerInside = false;
+        }
     }
 }

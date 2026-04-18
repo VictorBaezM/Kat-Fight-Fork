@@ -97,7 +97,7 @@ public class Enemy : MonoBehaviour
         var projectile = other.GetComponentInParent<Projectile>();
         if (projectile && !projectile.enemy_immune)
         {
-            life -= 25;
+            life -= projectile.Damage;
             SetLife(life);
 
             // Debug.Log("This projectile has hurt the enemy");

@@ -312,7 +312,7 @@ namespace Player
                 _playerCamera.Priority = 5;
                 currentState = PlayerState.Fighting;
                 CombatCenter = transform.position; // current player pos
-                combatZone.drawZone(CombatCenter);
+                combatZone.DrawZone(CombatCenter);
                 _activeEnemy = enemy;
                 OnCombatStateChanged?.Invoke(true, enemy);
             }
@@ -392,7 +392,7 @@ namespace Player
             _currentInteractable = null;
         }
 
-        private void TakeOnDamange(int damage = 10)
+        private void TakeOnDamage(int damage = 10)
         {
             if (_dead) return;
             _move = Vector2.zero;
@@ -418,7 +418,7 @@ namespace Player
                 }
                 else
                 {
-                    TakeOnDamange();
+                    TakeOnDamage(projectile.Damage);
                     Destroy(projectile.gameObject);
                 }
             }
