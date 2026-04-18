@@ -343,7 +343,7 @@ RectTransform:
   m_GameObject: {fileID: 6833635533969044900}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.005, y: 0.005, z: 1}
+  m_LocalScale: {x: 0.006, y: 0.01, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2374491776283510571}
@@ -443,7 +443,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0.8}
+  m_AnchoredPosition: {x: 0, y: 1.57}
   m_SizeDelta: {x: 1, y: 0.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &1044542407793617758
@@ -1144,11 +1144,13 @@ MonoBehaviour:
   death_clip: {fileID: 8300000, guid: ced8c8ea89689b248baa43bee23e02a1, type: 3}
   max_life: 100
   walk_clip: {fileID: 8300000, guid: bc19bc295964f8440a0bab5fc2f0c598, type: 3}
+  patience: 100
   show_raycast: 1
   slider: {fileID: 8723818124675464142}
   speed: 5
   ray_vertical_adjust: 0.55
   waypoints: {fileID: 4774446168972389782}
+  experienceReward: 10
 --- !u!82 &5029314959783927024
 AudioSource:
   m_ObjectHideFlags: 0
