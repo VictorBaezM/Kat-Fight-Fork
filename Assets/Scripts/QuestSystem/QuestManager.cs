@@ -28,13 +28,19 @@ public class QuestManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.questEvents.onStartQuest += StartQuest;
-        GameManager.Instance.questEvents.onAdvanceQuest += AdvanceQuest;
-        GameManager.Instance.questEvents.onFinishQuest += FinishQuest;
-
-        GameManager.Instance.questEvents.onQuestStepStateChange += QuestStepStateChange;
-
-        GameManager.Instance.playerEvents.onPlayerLevelChange += PlayerLevelChange;
+        if (GameManager.Instance == null)
+            return;
+        if (GameManager.Instance.questEvents != null)
+        {
+            GameManager.Instance.questEvents.onStartQuest += StartQuest;
+            GameManager.Instance.questEvents.onAdvanceQuest += AdvanceQuest;
+            GameManager.Instance.questEvents.onFinishQuest += FinishQuest;
+            GameManager.Instance.questEvents.onQuestStepStateChange += QuestStepStateChange;
+        }
+        if (GameManager.Instance.playerEvents != null)
+        {
+            GameManager.Instance.playerEvents.onPlayerLevelChange += PlayerLevelChange;
+        }
     }
 
     private void OnDisable()

@@ -22,6 +22,8 @@ public class QuestLogUI : MonoBehaviour
 
     private void OnEnable()
     {
+        if (GameManager.Instance == null || GameManager.Instance.questEvents == null)
+            return;
         GameManager.Instance.questEvents.onQuestStateChange += QuestStateChange;
         PlayerController.OnQuestLogToggled += ToggleQuestLog;
     }
