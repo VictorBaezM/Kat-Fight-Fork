@@ -13,6 +13,8 @@ public class PlayerLevelUI : MonoBehaviour
 
     private void OnEnable()
     {
+        if (GameManager.Instance == null || GameManager.Instance.playerEvents == null)
+            return;
         GameManager.Instance.playerEvents.onPlayerExperienceChange += PlayerExperienceChange;
         GameManager.Instance.playerEvents.onPlayerLevelChange += PlayerLevelChange;
     }

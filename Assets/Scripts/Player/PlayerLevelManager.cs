@@ -19,6 +19,8 @@ public class PlayerLevelManager : MonoBehaviour
 
     private void OnEnable()
     {
+        if (GameManager.Instance == null || GameManager.Instance.playerEvents == null)
+            return;
         GameManager.Instance.playerEvents.onExperienceGained += ExperienceGained;
     }
 
