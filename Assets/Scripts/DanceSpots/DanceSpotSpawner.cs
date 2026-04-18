@@ -37,8 +37,10 @@ public class DanceSpotSpawner : MonoBehaviour
         
         if (Time.time >= _nextSpawnTime && _danceSpots.Count < 5 && _enemyStateMachine.IsAttacking)
         {
-            var x = _drawCombatZone.transform.position.x + Random.Range(-_drawCombatZone.radius, _drawCombatZone.radius);
-            var z = _drawCombatZone.transform.position.z + Random.Range(-_drawCombatZone.radius, _drawCombatZone.radius);
+            var x = _enemy.gameObject.transform.position.x + 
+                    Random.Range(-_drawCombatZone.radius + 1, _drawCombatZone.radius - 1);
+            var z = _enemy.gameObject.transform.position.z + 
+                    Random.Range(-_drawCombatZone.radius + 1, _drawCombatZone.radius - 1);
             var randomLocation = new Vector3(x, _drawCombatZone.transform.position.y, z);
             
             var spotGameObject = Instantiate(danceSpotPrefab, randomLocation, Quaternion.identity);
