@@ -4,6 +4,7 @@ using System.Threading;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace Player
 {
@@ -79,7 +80,7 @@ namespace Player
         public bool IsDancing => _dancing;
 
         // COMBAT ZONE
-        [SerializeField] private DrawCombatZone _combatZone;
+        [FormerlySerializedAs("_combatZone")] [SerializeField] private DrawCombatZone combatZone;
         public Vector3 CombatCenter { get; private set; }
 
         // used for enemy encounter
@@ -313,7 +314,7 @@ namespace Player
                 _playerCamera.Priority = 5;
                 currentState = PlayerState.Fighting;
                 CombatCenter = transform.position; // current player pos
-                _combatZone.drawZone(CombatCenter);
+                combatZone.drawZone(CombatCenter);
                 _activeEnemy = enemy;
                 OnCombatStateChanged?.Invoke(true, enemy);
             }
@@ -324,7 +325,7 @@ namespace Player
             _fightCamera.Priority = 5;
             _playerCamera.Priority = 10;
             currentState = PlayerState.Exploring;
-            _combatZone.hideZone();
+            combatZone.hideZone();
 
             OnCombatStateChanged?.Invoke(false, _activeEnemy);
         }
