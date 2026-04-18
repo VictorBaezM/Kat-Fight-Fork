@@ -58,8 +58,6 @@ public class Enemy : MonoBehaviour
             if (player != null) player.GetComponent<PlayerController>().ExitCombatState();
             if (GameManager.Instance != null)
                 GameManager.Instance.UnregisterEnemy(this);
-                
-            Destroy(gameObject);
             GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
             state_machine.projectile_handler.terminate();
             state_machine.Kill();
@@ -112,6 +110,10 @@ public class Enemy : MonoBehaviour
         this.life = life;
         if (life >= 0 && slider != null)
             slider.value = life / max_life * 100;
+    }
+    public void setPatience(float patience)
+    {
+        this.patience = patience;
     }
     public Rigidbody getRigidBody()
     {

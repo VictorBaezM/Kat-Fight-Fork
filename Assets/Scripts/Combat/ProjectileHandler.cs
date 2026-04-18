@@ -58,7 +58,7 @@ public class ProjectileHandler : MonoBehaviour
 
 
 
-                baragge_timer = barrage_interval;
+                baragge_timer = Random.Range(barrage_interval, barrage_interval +0.6f);
             }
         }
     }

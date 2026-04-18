@@ -576,6 +576,22 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0.038221356
       objectReference: {fileID: 0}
+    - target: {fileID: 1415347442602459095, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.98402387
+      objectReference: {fileID: 0}
+    - target: {fileID: 1415347442602459095, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.08877758
+      objectReference: {fileID: 0}
+    - target: {fileID: 1415347442602459095, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.15369874
+      objectReference: {fileID: 0}
+    - target: {fileID: 1415347442602459095, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.013866534
+      objectReference: {fileID: 0}
     - target: {fileID: 1794261316835802876, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: _combatZone
       value: 
@@ -927,10 +943,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 407370862401845133, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2563189985147954025, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
       propertyPath: combatZone
       value: 
       objectReference: {fileID: 1088961382}
+    - target: {fileID: 3154923368464032492, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.00000029802322
+      objectReference: {fileID: 0}
     - target: {fileID: 4490486309382079155, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -971,6 +995,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4731767152617850285, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4731767152617850285, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4849593841282245243, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5393415703454230219, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -987,6 +1023,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: YakusaMan
       objectReference: {fileID: 0}
+    - target: {fileID: 7445867895681497060, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445867895681497060, guid: f282ec1f39670498390ac0369cbd089f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1000,6 +1044,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4099347194907605830, guid: 364a46576df034abf8d7625d42f0101e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4772302907103423023, guid: 364a46576df034abf8d7625d42f0101e, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1263,6 +1311,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+--- !u!1001 &1568102402
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 15.288763
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.244
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.1815987
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7131790119723607779, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_Name
+      value: YakusaWoman
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445867895681497060, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445867895681497060, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5dedeb290c921494497d1e78df7cedb1, type: 3}
 --- !u!1001 &1588343818
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1320,6 +1433,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+--- !u!1001 &1693043413
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.010321
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.24400096
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 13.016553
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490486309382079155, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7131790119723607779, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_Name
+      value: YakusaDoctor
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445867895681497060, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445867895681497060, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3acfd8896fc180849bedc80590614b33, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1336,3 +1514,5 @@ SceneRoots:
   - {fileID: 1089940703}
   - {fileID: 1218097894}
   - {fileID: 1588343818}
+  - {fileID: 1568102402}
+  - {fileID: 1693043413}
