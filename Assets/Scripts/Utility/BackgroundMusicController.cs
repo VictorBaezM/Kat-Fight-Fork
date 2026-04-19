@@ -53,6 +53,8 @@ public class BackgroundMusicController : MonoBehaviour
     private AudioSource m_AudioSource;
     private GameObject rhythmMidpoint;
     private float timeCounter = 0;
+    private int uiAlphaValue = 255;
+    private float fadeTimer = 5f;
 
     private void Start()
     {
@@ -86,6 +88,11 @@ public class BackgroundMusicController : MonoBehaviour
             // Debug.LogWarning("Cannot get rhythm feedback panel!");
         }
 
+        uiAlphaValue = 255;
+        fadeTimer = 5f;
+
+        DisableAllFeedbackText();
+
         if (nowPlaying == null)
             // TODO: Remove this, for testing only
             LoadTrack("MAIN_MENU");
@@ -113,30 +120,40 @@ public class BackgroundMusicController : MonoBehaviour
     }
 
     // Should be called when the player attempts to parry. Will change the
-    // midpoint of the rhythm indicator to a color that corresponds to how
-    // close we are to being on-beat.
+    // midpoint and background of the rhythm indicator to a color that corresponds
+    //  to how close we are to being on-beat.
     public void RegisterHit(bool forceBad = false)
     {
         if (feedbackPanel == null) return;
         DisableAllFeedbackText();
-        var r = rhythmMidpoint.GetComponent<RawImage>();
+        var midpointImage = rhythmMidpoint.GetComponent<RawImage>();
+        var panelImage = rhythmPanel.GetComponent<Image>();
+        var feedbackPanelImage = feedbackPanel.GetComponent<Image>();
+
+        feedbackPanelImage.color = Color.white;
         hitRegisteredThisCycle = true;
+
         switch (forceBad ? BeatAccuracyMultiplier.Bad : onBeat)
         {
             case BeatAccuracyMultiplier.Bad:
-                r.color = FEEDBACK_COLOR_BAD;
+                midpointImage.color = new Vector4(FEEDBACK_COLOR_BAD.r, FEEDBACK_COLOR_BAD.g, FEEDBACK_COLOR_BAD.b, uiAlphaValue);
+                panelImage.color = new Vector4(FEEDBACK_COLOR_BAD.r, FEEDBACK_COLOR_BAD.g, FEEDBACK_COLOR_BAD.b, uiAlphaValue);
                 feedbackTextBad.SetActive(true);
                 break;
             case BeatAccuracyMultiplier.Okay:
-                r.color = FEEDBACK_COLOR_OKAY;
+                midpointImage.color = new Vector4(FEEDBACK_COLOR_OKAY.r, FEEDBACK_COLOR_OKAY.g, FEEDBACK_COLOR_OKAY.b, uiAlphaValue);
+                panelImage.color = new Vector4(FEEDBACK_COLOR_OKAY.r, FEEDBACK_COLOR_OKAY.g, FEEDBACK_COLOR_OKAY.b, uiAlphaValue);
                 feedbackTextOkay.SetActive(true);
                 break;
             case BeatAccuracyMultiplier.Good:
-                r.color = FEEDBACK_COLOR_GOOD;
+                midpointImage.color = new Vector4(FEEDBACK_COLOR_GOOD.r, FEEDBACK_COLOR_GOOD.g, FEEDBACK_COLOR_GOOD.b, uiAlphaValue);
+                feedbackPanelImage.color = new Vector4(FEEDBACK_COLOR_GOOD.r, FEEDBACK_COLOR_GOOD.g, FEEDBACK_COLOR_GOOD.b, uiAlphaValue);
                 feedbackTextGood.SetActive(true);
                 break;
             case BeatAccuracyMultiplier.Perfect:
-                r.color = FEEDBACK_COLOR_PERFECT;
+                midpointImage.color = new Vector4(FEEDBACK_COLOR_PERFECT.r, FEEDBACK_COLOR_PERFECT.g, FEEDBACK_COLOR_PERFECT.b, uiAlphaValue);
+                panelImage.color = new Vector4(FEEDBACK_COLOR_PERFECT.r, FEEDBACK_COLOR_PERFECT.g, FEEDBACK_COLOR_PERFECT.b, uiAlphaValue);
+                feedbackPanelImage.color = Color.grey;
                 feedbackTextPerfect.SetActive(true);
                 break;
             default:
@@ -194,12 +211,6 @@ public class BackgroundMusicController : MonoBehaviour
         }
         else
         {
-            // If we're here, then we are completely between beats. Check to see whether
-            // this is the first frame for which that's true - and tell the player that
-            // they missed a beat.
-            if (onBeat != BeatAccuracyMultiplier.Bad && !hitRegisteredThisCycle)
-                // Debug.Log("Forcing a miss");
-                RegisterHit(true);
             checkVal = BeatAccuracyMultiplier.Bad;
         }
 
@@ -229,6 +240,38 @@ public class BackgroundMusicController : MonoBehaviour
         var currentValue = cycleLength - timeCounter;
         var panelWidth = ((RectTransform)rhythmPanel.transform).rect.width;
 
+        if (hitRegisteredThisCycle)
+        {
+            fadeTimer = 5f;
+            uiAlphaValue = 255;
+        }
+        else
+        {
+            fadeTimer -= Time.deltaTime;
+
+            if (fadeTimer <= 3f)
+            {
+                uiAlphaValue = (int)(255 * fadeTimer / 15);
+                if (fadeTimer < 0f)
+                {
+                    fadeTimer = 0f;
+                    uiAlphaValue = 0;
+                }
+                rhythmPanel.GetComponent<Image>().color = FEEDBACK_COLOR_OKAY;
+                rhythmMidpoint.GetComponent<RawImage>().color = FEEDBACK_COLOR_OKAY;
+                DisableAllFeedbackText();
+            }
+        }
+
+        var rhythmColor = rhythmPanel.GetComponent<Image>().color;
+        rhythmPanel.GetComponent<Image>().color = new Vector4(rhythmColor.r, rhythmColor.g, rhythmColor.b, uiAlphaValue);
+
+        var feedbackColor = feedbackPanel.GetComponent<Image>().color;
+        feedbackPanel.GetComponent<Image>().color = new Vector4(feedbackColor.r, feedbackColor.g, feedbackColor.b, uiAlphaValue);
+
+        var midpointColor = rhythmMidpoint.GetComponent<RawImage>().color;
+        rhythmMidpoint.GetComponent<RawImage>().color = new Vector4(midpointColor.r, midpointColor.g, midpointColor.b, uiAlphaValue);
+
         while (currentValue < 2.5)
         {
             var left = Instantiate(rhythmIndicatorPrefab, rhythmMidpoint.transform);
@@ -239,11 +282,17 @@ public class BackgroundMusicController : MonoBehaviour
             right.transform.localPosition = new Vector3(0, 0, 0);
             right.transform.position += new Vector3(currentValue / 5f * panelWidth, 0, 0);
 
+            // Set desired alpha to new rhythm elements
+            Color c = left.GetComponent<RawImage>().color;
+            left.GetComponent<RawImage>().color = new Vector4(c.r, c.g, c.b, uiAlphaValue);
+            right.GetComponent<RawImage>().color = new Vector4(c.r, c.g, c.b, uiAlphaValue);
             currentValue += cycleLength;
 
             Destroy(left, 0.05f);
             Destroy(right, 0.05f);
         }
+
+        hitRegisteredThisCycle = false;
     }
 
     // Much of the below is adapted from https://github.com/westhillapps/UniBpmAnalyzer
