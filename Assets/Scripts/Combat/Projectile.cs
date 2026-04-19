@@ -14,6 +14,8 @@ public class Projectile : MonoBehaviour
     private readonly float projectile_expire = 5f;
     private readonly int target_waypoint = 0;
 
+    public int Damage { get; private set; } = 25;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
@@ -38,6 +40,12 @@ public class Projectile : MonoBehaviour
     public void setParent(Enemy parent)
     {
         this.parent = parent;
+    }
+
+    public void Parry(Vector3 playerPosition, int damage)
+    {
+        this.Damage = damage;
+        Parry(playerPosition);
     }
 
     public void Parry(Vector3 player_position)

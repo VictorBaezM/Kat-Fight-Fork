@@ -4,6 +4,7 @@ using System.Threading;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace Player
 {
@@ -40,8 +41,7 @@ namespace Player
         private Vector3 _airVelocity;
         private float _attackTimeout = 0f;
 
-        [Header("Components")] 
-        private Animator _animator;
+        [Header("Components")] private Animator _animator;
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
         private CharacterController _characterController;
@@ -66,8 +66,8 @@ namespace Player
         private BackgroundMusicController.BeatAccuracyMultiplier _danceLevel;
 
         public BackgroundMusicController.BeatAccuracyMultiplier CurrentDanceLevel => _danceLevel;
-        
-        private bool _dancing
+
+        private bool Dancing
         {
             get
             {
@@ -76,10 +76,12 @@ namespace Player
             }
         }
 
-        public bool IsDancing => _dancing;
+        public bool IsDancing => Dancing;
 
         // COMBAT ZONE
-        [SerializeField] private DrawCombatZone _combatZone;
+        [FormerlySerializedAs("_combatZone")] [SerializeField]
+        private DrawCombatZone combatZone;
+
         public Vector3 CombatCenter { get; private set; }
 
         // used for enemy encounter
@@ -135,6 +137,7 @@ namespace Player
                         transform.position = GameManager.Instance.SavedDoorPosition + facing * 2f;
                         transform.rotation = Quaternion.LookRotation(facing);
                     }
+
                     _characterController.enabled = true;
                 }
 
@@ -160,17 +163,13 @@ namespace Player
                 _jumping = false;
             }
 
-
-
-
-
-            if (!_dancing && danceForever)
+            if (!Dancing && danceForever)
             {
                 _animator.SetTrigger(DanceTrigger);
                 _animator.SetInteger(DanceLevelAnimation, 1);
             }
 
-            if (_dancing) _look = Vector2.zero;
+            if (Dancing) _look = Vector2.zero;
 
             _grounded = _characterController.isGrounded;
 
@@ -197,7 +196,7 @@ namespace Player
             var isFalling = !_grounded && _playerVelocity.y < -2.0f && !_jumping; // Only "fall" if moving down
 
             var finalMove = _playerVelocity;
-            if (_dancing)
+            if (Dancing)
             {
                 finalMove = Vector3.zero;
             }
@@ -271,7 +270,7 @@ namespace Player
             if (_grounded && !_dead &&
                 currentState != PlayerState.Interacting) // we can't move through the air like we can on ground
             {
-                if (_dancing) _animator.SetTrigger(ExitDance);
+                if (Dancing) _animator.SetTrigger(ExitDance);
 
                 _move = value.Get<Vector2>();
             }
@@ -283,7 +282,7 @@ namespace Player
 
         private void OnLook(InputValue value)
         {
-            if (!_dancing && _grounded && !_dead && currentState != PlayerState.Interacting)
+            if (!Dancing && _grounded && !_dead && currentState != PlayerState.Interacting)
                 _look = value.Get<Vector2>();
         }
 
@@ -313,7 +312,7 @@ namespace Player
                 _playerCamera.Priority = 5;
                 currentState = PlayerState.Fighting;
                 CombatCenter = transform.position; // current player pos
-                _combatZone.drawZone(CombatCenter);
+                combatZone.DrawZone(CombatCenter);
                 _activeEnemy = enemy;
                 OnCombatStateChanged?.Invoke(true, enemy);
             }
@@ -324,7 +323,7 @@ namespace Player
             _fightCamera.Priority = 5;
             _playerCamera.Priority = 10;
             currentState = PlayerState.Exploring;
-            _combatZone.hideZone();
+            combatZone.hideZone();
 
             OnCombatStateChanged?.Invoke(false, _activeEnemy);
         }
@@ -333,6 +332,8 @@ namespace Player
         {
             // Debounce
             if (Time.time < _attackTimeout) return;
+
+            if (_dead) return;
 
             if (!value.isPressed ||
                 _backgroundMusicController.onBeat ==
@@ -352,8 +353,8 @@ namespace Player
             if (onBeat != BackgroundMusicController.BeatAccuracyMultiplier.Bad)
             {
                 _backgroundMusicController.RegisterHit();
-                Dance(level);
                 _danceLevel = onBeat;
+                Dance(level);
             }
 
             // Debounce
@@ -393,7 +394,7 @@ namespace Player
             _currentInteractable = null;
         }
 
-        private void TakeOnDamange(int damage = 10)
+        private void TakeOnDamage(int damage = 10)
         {
             if (_dead) return;
             _move = Vector2.zero;
@@ -412,14 +413,14 @@ namespace Player
                 //Debug.Log("I am hit");
                 var projectile = hit.gameObject.GetComponent<Projectile>();
                 if (projectile == null) projectile = hit.gameObject.GetComponentInParent<Projectile>();
-                if (_dancing && projectile != null)
+                if (Dancing && projectile != null)
                 {
                     Debug.Log(hit.gameObject.transform.position);
                     projectile.Parry(hit.gameObject.transform.position);
                 }
                 else
                 {
-                    TakeOnDamange();
+                    TakeOnDamage(projectile.Damage);
                     Destroy(projectile.gameObject);
                 }
             }

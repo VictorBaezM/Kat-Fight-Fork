@@ -12,6 +12,8 @@ public class DrawCombatZone : MonoBehaviour
 
     private LineRenderer line;
 
+    public Vector3 center;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
@@ -24,8 +26,9 @@ public class DrawCombatZone : MonoBehaviour
         hideZone();
     }
 
-    public void drawZone(Vector3 centerPosition)
+    public void DrawZone(Vector3 centerPosition)
     {
+        center = centerPosition;
         line.enabled = true;
 
         line.positionCount = steps;
