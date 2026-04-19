@@ -333,6 +333,8 @@ namespace Player
             // Debounce
             if (Time.time < _attackTimeout) return;
 
+            if (_dead) return;
+
             if (!value.isPressed ||
                 _backgroundMusicController.onBeat ==
                 BackgroundMusicController.BeatAccuracyMultiplier.Bad ||
