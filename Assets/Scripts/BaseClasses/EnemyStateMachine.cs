@@ -68,6 +68,8 @@ public class EnemyStateMachine : MonoBehaviour
         enemy.audio_player.Play();
     }
 
+    public bool IsAttacking => current_state == State.Attacking;
+
     // Update is called once per frame
     void Update()
     {

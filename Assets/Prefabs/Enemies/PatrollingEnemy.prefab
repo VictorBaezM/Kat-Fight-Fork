@@ -883,12 +883,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+--- !u!1 &1141739172307716243 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9188188121639510470, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
+  m_PrefabInstance: {fileID: 8096141514788677973}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4172192311167988623 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5313648452113865434, guid: 34c3e17b02030442d9a4d88d65ce9ecc, type: 3}
   m_PrefabInstance: {fileID: 8096141514788677973}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1141739172307716243}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6fa9b95d4f57b4c239e704a2177e7224, type: 3}
@@ -1001,6 +1006,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eed2b0380c83c4707a783a7786c058a7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7199361342134977011}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eed2b0380c83c4707a783a7786c058a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5668274231833871708}
   m_SourcePrefab: {fileID: 100100000, guid: eed2b0380c83c4707a783a7786c058a7, type: 3}
 --- !u!1 &8445496395408247975 stripped
 GameObject:
@@ -1270,6 +1278,20 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &5668274231833871708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8445496395408247975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18255efb4aaac49748db1e197939bb6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  danceSpotPrefab: {fileID: 1021079344293009557, guid: 17d184db46dfa44e381d4dc363acab7f, type: 3}
+  combatZone: {fileID: 1141739172307716243}
 --- !u!4 &9115213718560888349 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eed2b0380c83c4707a783a7786c058a7, type: 3}

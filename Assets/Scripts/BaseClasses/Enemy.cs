@@ -44,7 +44,7 @@ public class Enemy : MonoBehaviour
         if (GameManager.Instance != null)
             GameManager.Instance.RegisterEnemy(this);
 
-        setLife(max_life);
+        SetLife(max_life);
     }
 
 
@@ -97,15 +97,17 @@ public class Enemy : MonoBehaviour
         var projectile = other.GetComponentInParent<Projectile>();
         if (projectile && !projectile.enemy_immune)
         {
-            life -= 25;
-            setLife(life);
+            life -= projectile.Damage;
+            SetLife(life);
 
             // Debug.Log("This projectile has hurt the enemy");
             Destroy(projectile.gameObject);
         }
     }
 
-    public void setLife(float life)
+
+
+    private void SetLife(float life)
     {
         this.life = life;
         if (life >= 0 && slider != null)
@@ -114,9 +116,5 @@ public class Enemy : MonoBehaviour
     public void setPatience(float patience)
     {
         this.patience = patience;
-    }
-    public Rigidbody getRigidBody()
-    {
-        return rigid_body;
     }
 }

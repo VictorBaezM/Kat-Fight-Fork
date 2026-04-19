@@ -4,29 +4,48 @@ using UnityEngine;
 
 public class DanceSpot : MonoBehaviour
 {
-    [SerializeField] private Enemy enemy;
+    [SerializeField] private GameObject projectile;
 
     private bool _playerInside;
     private PlayerController _playerController;
-    
+    private Enemy _enemy;
+    private float _destroyTime;
+
+    private void Start()
+    {
+        _playerController = FindFirstObjectByType<PlayerController>();
+        _destroyTime = Time.time + 15;
+    }
+
+    public void SetEnemy(Enemy enemy)
+    {
+        _enemy = enemy;
+    }
+
     void Update()
     {
-        if (_playerInside && _playerController is not null)
+        if (Time.time > _destroyTime)
         {
-            if (_playerController.IsDancing && _playerController.CurrentDanceLevel != BackgroundMusicController.BeatAccuracyMultiplier.Bad)
+            Destroy(gameObject);
+            return;
+        }
+
+        if (_playerInside
+            && _playerController.IsDancing)
+        {
+            var attackForce = _playerController.CurrentDanceLevel switch
             {
-                if (enemy is not null)
-                {
-                    var attackForce = _playerController.CurrentDanceLevel switch
-                    {
-                        BackgroundMusicController.BeatAccuracyMultiplier.Okay => 5,
-                        BackgroundMusicController.BeatAccuracyMultiplier.Good => 10,
-                        BackgroundMusicController.BeatAccuracyMultiplier.Perfect => 20,
-                        _ => 0
-                    };
-                    // TODO: attack enemy 
-                }
-            }
+                BackgroundMusicController.BeatAccuracyMultiplier.Okay => 25,
+                BackgroundMusicController.BeatAccuracyMultiplier.Good => 30,
+                BackgroundMusicController.BeatAccuracyMultiplier.Perfect => 50,
+                _ => 0
+            };
+
+            var bullet = Instantiate(projectile, transform.position, Quaternion.identity);
+            var p = bullet.GetComponent<Projectile>();
+            p.setParent(_enemy);
+            p.Parry(gameObject.transform.position, attackForce);
+            Destroy(gameObject);
         }
     }
 
@@ -41,7 +60,10 @@ public class DanceSpot : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        _playerController = null;
-        _playerInside = false;
+        if (other.CompareTag("Player"))
+        {
+            _playerController = null;
+            _playerInside = false;
+        }
     }
 }
