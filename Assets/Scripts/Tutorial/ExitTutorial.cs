@@ -11,16 +11,8 @@ public class ExitTutorial : MonoBehaviour, InterfaceInteractable
 
     private void Start()
     {
-        if (promptCanvas == null)
-            // Debug.LogError("No prompt UI set!");
-
-            // Disable UI on game start
+        if (promptCanvas != null)
             promptCanvas.SetActive(false);
-    }
-
-    // Update is called once per frame
-    private void Update()
-    {
     }
 
     private void OnTriggerEnter(Collider other)
@@ -45,13 +37,9 @@ public class ExitTutorial : MonoBehaviour, InterfaceInteractable
         }
     }
 
-    // What happens when player press the Interact key. Default is E
     public void Interact()
     {
-        // Debug.Log($"Exiting tutorial!");
-
-        Destroy(gameObject);
-
+        Debug.Log("ExitTutorial: Interact called, loading Level1");
         SceneManager.LoadScene("Scenes/Level1");
     }
 }
