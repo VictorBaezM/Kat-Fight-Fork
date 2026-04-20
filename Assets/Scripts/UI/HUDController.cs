@@ -43,8 +43,16 @@ public class HUDController : MonoBehaviour
 
         if (GameManager.Instance != null) GameManager.Instance.OnEnemyCountChanged += UpdateEnemyCount;
 
-        // Initialize displays
-        UpdateEnemyCount(0, 3);
+        if (GameManager.Instance != null && GameManager.Instance.IsInsideBuilding)
+        {
+            var total = GameManager.Instance.TotalEnemies;
+            var defeated = GameManager.Instance.DefeatedEnemyCount;
+            UpdateEnemyCount(defeated, total);
+        }
+        else
+        {
+            UpdateEnemyCount(0, 0);
+        }
         UpdateTimerDisplay();
 
         if (timerText != null)
