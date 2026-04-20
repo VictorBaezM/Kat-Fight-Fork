@@ -63,13 +63,14 @@ public class BuildingEntrance : MonoBehaviour, InterfaceInteractable
         // Save game/player state before transitioning
         if (GameManager.Instance != null)
         {
-            Vector3 awayFromDoor = promptCanvas != null ? -promptCanvas.transform.forward : transform.forward;
-            awayFromDoor.y = 0f;
-            awayFromDoor.Normalize();
+            Vector3 exitPosition = _player != null ? _player.transform.position : transform.position;
+            Vector3 facing = _player != null ? _player.transform.forward : transform.forward;
+            facing.y = 0f;
+            facing.Normalize();
             GameManager.Instance.SaveExitInfo(
                 SceneManager.GetActiveScene().path,
-                transform.position,
-                awayFromDoor
+                exitPosition,
+                facing
             );
             GameManager.Instance.SaveStateForTransition(true);
         }
