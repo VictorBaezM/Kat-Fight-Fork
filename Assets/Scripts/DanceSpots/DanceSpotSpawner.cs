@@ -35,7 +35,7 @@ public class DanceSpotSpawner : MonoBehaviour
     {
         _danceSpots = _danceSpots.Where((spot) => spot).ToList();
         
-        if (Time.time >= _nextSpawnTime && _danceSpots.Count < 5 && _enemyStateMachine.IsAttacking)
+        if (Time.time >= _nextSpawnTime && _danceSpots.Count < 5 && _enemyStateMachine.IsAttacking && combatZone.GetComponent<LineRenderer>().enabled)
         {
             var center = _drawCombatZone.center;
             var x = center.x + 
