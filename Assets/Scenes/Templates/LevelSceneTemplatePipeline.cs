@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.SceneTemplate;
@@ -69,3 +70,4 @@ public class LevelSceneTemplatePipeline : ISceneTemplatePipeline
         Debug.Log($"LevelSceneTemplatePipeline: Scene saved to {chosenPath}");
     }
 }
+#endif
