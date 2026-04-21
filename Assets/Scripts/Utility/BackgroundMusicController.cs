@@ -164,10 +164,18 @@ public class BackgroundMusicController : MonoBehaviour
 
     private void DisableAllFeedbackText()
     {
-        feedbackTextBad.SetActive(false);
-        feedbackTextOkay.SetActive(false);
-        feedbackTextGood.SetActive(false);
-        feedbackTextPerfect.SetActive(false);
+        if (feedbackTextBad != null) {
+            feedbackTextBad.SetActive(false);
+        }
+        if (feedbackTextOkay != null) {
+            feedbackTextOkay.SetActive(false);
+        }
+        if (feedbackTextGood != null) {
+            feedbackTextGood.SetActive(false);
+        }
+        if (feedbackTextPerfect != null) {
+            feedbackTextPerfect.SetActive(false);
+        }
     }
 
     // Adds the music tracks to the backgroundMusicMap, to be loaded with
