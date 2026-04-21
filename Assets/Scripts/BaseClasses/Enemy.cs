@@ -36,11 +36,36 @@ public class Enemy : MonoBehaviour
 
     private Rigidbody rigid_body;
     private EnemyStateMachine state_machine;
+    private string _uniqueId;
+
+    public string UniqueId => _uniqueId;
+
+    private string BuildUniqueId()
+    {
+        var path = gameObject.name;
+        var current = transform.parent;
+        while (current != null)
+        {
+            path = $"{current.name}/{path}";
+            current = current.parent;
+        }
+        return path;
+    }
 
     private void Start()
     {
         state_machine = GetComponent<EnemyStateMachine>();
         rigid_body = GetComponent<Rigidbody>();
+        _uniqueId = BuildUniqueId();
+
+        if (GameManager.Instance != null && GameManager.Instance.IsEnemyDefeated(_uniqueId))
+        {
+            GameManager.Instance.NotifyDefeatedEnemySkipped();
+            enabled = false;
+            Destroy(gameObject);
+            return;
+        }
+
         if (GameManager.Instance != null)
             GameManager.Instance.RegisterEnemy(this);
 
@@ -48,7 +73,7 @@ public class Enemy : MonoBehaviour
     }
 
 
-   
+
 
     private void Update()
     {

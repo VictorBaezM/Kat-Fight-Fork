@@ -27,20 +27,23 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject gameOverUI;
 
     private readonly List<Enemy> _activeEnemies = new();
+    private readonly HashSet<string> _defeatedEnemyIds = new();
 
     public event Action<int, int> OnEnemyCountChanged;
     public event Action OnAllEnemiesDefeated;
 
     private int _totalEnemies;
     private bool _totalEnemiesLocked;
+    private int _sceneDefeatedCount;
 
     public int TotalEnemies => _totalEnemies;
+    public int DefeatedEnemyCount => _defeatedEnemyIds.Count;
 
     // EVENTS FOR QUEST AND LEVELUP
     public PlayerEvents playerEvents;
     public MiscEvents miscEvents;
     public QuestEvents questEvents;
-    
+
     // ---- Building transition state ----
     private int _savedPlayerHealth;
     private float _savedElapsedTime;
@@ -64,7 +67,6 @@ public class GameManager : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
-            Debug.LogError("You can only have one Game Manager!");
             return;
         }
 
@@ -75,16 +77,32 @@ public class GameManager : MonoBehaviour
         questEvents = new QuestEvents();
 
         DontDestroyOnLoad(gameObject);
-
-        // Only lock enemy count if we're NOT restoring from a building transition
-        // (interior scenes have no enemies, so locking would overwrite the real count)
-        if (!_isInsideBuilding)
-            StartCoroutine(LockEnemyCountNextFrame());
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void OnDestroy()
     {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
         if (Instance == this) Instance = null;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        _activeEnemies.Clear();
+        _sceneDefeatedCount = 0;
+
+        if (!_isInsideBuilding)
+        {
+            _totalEnemiesLocked = false;
+            StartCoroutine(LockEnemyCountNextFrame());
+        }
+    }
+
+    public bool IsEnemyDefeated(string enemyId) => _defeatedEnemyIds.Contains(enemyId);
+
+    public void NotifyDefeatedEnemySkipped()
+    {
+        _sceneDefeatedCount++;
     }
 
     public void RegisterEnemy(Enemy enemy)
@@ -95,6 +113,7 @@ public class GameManager : MonoBehaviour
 
     public void UnregisterEnemy(Enemy enemy)
     {
+        _defeatedEnemyIds.Add(enemy.UniqueId);
         _activeEnemies.Remove(enemy);
 
         var defeated = _totalEnemies - _activeEnemies.Count;
@@ -175,8 +194,9 @@ public class GameManager : MonoBehaviour
     private IEnumerator LockEnemyCountNextFrame()
     {
         yield return null; // wait one frame so all enemies have called RegisterEnemy()
-        _totalEnemies = _activeEnemies.Count;
+        _totalEnemies = _activeEnemies.Count + _sceneDefeatedCount;
         _totalEnemiesLocked = true;
+        OnEnemyCountChanged?.Invoke(_sceneDefeatedCount, _totalEnemies);
     }
 
     public void SaveStateForTransition(bool enteringBuilding)

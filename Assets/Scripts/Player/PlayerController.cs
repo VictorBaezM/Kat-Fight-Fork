@@ -131,13 +131,10 @@ namespace Player
                 if (!GameManager.Instance.IsInsideBuilding && GameManager.Instance.SavedDoorPosition != Vector3.zero)
                 {
                     _characterController.enabled = false;
+                    transform.position = GameManager.Instance.SavedDoorPosition;
                     var facing = GameManager.Instance.SavedExitFacingDirection;
                     if (facing != Vector3.zero)
-                    {
-                        transform.position = GameManager.Instance.SavedDoorPosition + facing * 2f;
-                        transform.rotation = Quaternion.LookRotation(facing);
-                    }
-
+                        transform.rotation = Quaternion.LookRotation(-facing);
                     _characterController.enabled = true;
                 }
 
