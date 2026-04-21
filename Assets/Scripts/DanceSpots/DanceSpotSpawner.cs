@@ -3,39 +3,38 @@ using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
-
-[RequireComponent(typeof(Enemy))]
-[RequireComponent(typeof(EnemyStateMachine))]
+[RequireComponent(typeof(DrawCombatZone))]
+[RequireComponent(typeof(LineRenderer))]
 public class DanceSpotSpawner : MonoBehaviour
 {
     private const float MinSpawnTime = 5f;
     private const float MaxSpawnTime = 10f;
     
     [SerializeField] private GameObject danceSpotPrefab;
-    [SerializeField] private GameObject combatZone;
     
     private float _nextSpawnTime;
-    private Enemy _enemy;
-    private EnemyStateMachine _enemyStateMachine;
+    private List<Enemy> _enemies;
     private DrawCombatZone _drawCombatZone;
-
-    private List<DanceSpot> _danceSpots = new(); 
+    private List<DanceSpot> _danceSpots = new();
+    private LineRenderer _lineRenderer;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _nextSpawnTime = Time.time + 10;
-        _enemy = GetComponent<Enemy>();
-        _drawCombatZone = combatZone.GetComponent<DrawCombatZone>();
-        _enemyStateMachine = GetComponent<EnemyStateMachine>();
+        _drawCombatZone = GetComponent<DrawCombatZone>();
+        _lineRenderer = GetComponent<LineRenderer>();
+        _enemies = Resources.FindObjectsOfTypeAll<Enemy>().ToList();
     }
 
-    // Update is called once per frame
     void Update()
     {
         _danceSpots = _danceSpots.Where((spot) => spot).ToList();
+        _enemies = _enemies.Where((enemy) => enemy).ToList();
         
-        if (Time.time >= _nextSpawnTime && _danceSpots.Count < 5 && _enemyStateMachine.IsAttacking && combatZone.GetComponent<LineRenderer>().enabled)
+        Enemy enemyTarget = _enemies.FirstOrDefault(enemy => enemy.GetComponent<EnemyStateMachine>().IsAttacking);
+
+        if (enemyTarget && Time.time >= _nextSpawnTime && _danceSpots.Count < 5 && _lineRenderer.enabled)
         {
             var center = _drawCombatZone.center;
             var x = center.x + 
@@ -47,7 +46,7 @@ public class DanceSpotSpawner : MonoBehaviour
             var spotGameObject = Instantiate(danceSpotPrefab, randomLocation, Quaternion.identity);
             
             var danceSpot = spotGameObject.GetComponentInChildren<DanceSpot>();
-            danceSpot.SetEnemy(_enemy);
+            danceSpot.SetEnemy(enemyTarget);
             
             _danceSpots.Add(danceSpot);
             _nextSpawnTime = Time.time + Random.Range(MinSpawnTime, MaxSpawnTime);
