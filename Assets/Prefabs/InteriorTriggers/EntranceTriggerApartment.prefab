@@ -67,6 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec91c3aee68cb40e48425e56acf803a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameStateHandler: {fileID: 11400000, guid: 483dcc945158f456baedf04074134da4, type: 2}
   interiorScenePath: Scenes/Interior_Apartment
   promptCanvas: {fileID: 5110929349346885616}
   doorSound: {fileID: 0}

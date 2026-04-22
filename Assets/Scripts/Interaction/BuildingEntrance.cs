@@ -1,10 +1,12 @@
 using System.Collections;
+using GameState;
 using Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class BuildingEntrance : MonoBehaviour, InterfaceInteractable
 {
+    [SerializeField] private GameStateHandler gameStateHandler;
     [SerializeField] private string interiorScenePath;
 
     [SerializeField] private GameObject promptCanvas;
@@ -61,6 +63,7 @@ public class BuildingEntrance : MonoBehaviour, InterfaceInteractable
         if (string.IsNullOrEmpty(interiorScenePath)) return;
 
         // Save game/player state before transitioning
+        // TODO: this should really be handled by the GameManager class
         if (GameManager.Instance != null)
         {
             Vector3 exitPosition = _player != null ? _player.transform.position : transform.position;
@@ -68,12 +71,14 @@ public class BuildingEntrance : MonoBehaviour, InterfaceInteractable
             facing.y = 0f;
             facing.Normalize();
             GameManager.Instance.SaveExitInfo(
-                SceneManager.GetActiveScene().path,
+                SceneManager.GetActiveScene().buildIndex,
                 exitPosition,
                 facing
             );
             GameManager.Instance.SaveStateForTransition(true);
         }
+
+        gameStateHandler.ReturnSceneIndex = SceneManager.GetActiveScene().buildIndex;
 
         if (_player != null)
         {

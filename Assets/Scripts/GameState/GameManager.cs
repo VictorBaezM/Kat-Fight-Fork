@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
     private int _savedPlayerHealth;
     private float _savedElapsedTime;
     private bool _savedTimerWasRunning;
-    private string _returnScenePath;
+    private int _returnSceneBuildIndex;
     private Vector3 _savedDoorPosition;
     private Vector3 _savedExitFacingDirection;
     private bool _isInsideBuilding;
@@ -56,7 +56,7 @@ public class GameManager : MonoBehaviour
     public int SavedPlayerHealth => _savedPlayerHealth;
     public float SavedElapsedTime => _savedElapsedTime;
     public bool SavedTimerWasRunning => _savedTimerWasRunning;
-    public string ReturnScenePath => _returnScenePath;
+    public int ReturnSceneBuildIndex => _returnSceneBuildIndex;
     public Vector3 SavedDoorPosition => _savedDoorPosition;
     public Vector3 SavedExitFacingDirection => _savedExitFacingDirection;
     public bool IsInsideBuilding => _isInsideBuilding;
@@ -218,9 +218,9 @@ public class GameManager : MonoBehaviour
         HasStateToRestore = true;
     }
 
-    public void SaveExitInfo(string returnScene, Vector3 doorPosition, Vector3 exitFacingDirection)
+    public void SaveExitInfo(int returnSceneBuildIndex, Vector3 doorPosition, Vector3 exitFacingDirection)
     {
-        _returnScenePath = returnScene;
+        _returnSceneBuildIndex = returnSceneBuildIndex;
         _savedDoorPosition = doorPosition;
         _savedExitFacingDirection = exitFacingDirection;
     }
