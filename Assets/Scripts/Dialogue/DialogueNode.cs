@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "DialogueNode", menuName = "Scriptable Objects/DialogueNode")]
+[CreateAssetMenu(fileName = "DialogueNode", menuName = "Dialogue/DialogueNode")]
 public class DialogueNode : ScriptableObject
 {
     [Header("Content")] public string speakerName;
