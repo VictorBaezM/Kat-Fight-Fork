@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70f1e70875b1f4030926548c7059bedc, type: 3}
   m_Name: HelpFindGlasses
   m_EditorClassIdentifier: 
-  <id>k__BackingField: 
+  <id>k__BackingField: HelpFindGlasses
   displayName: 
   levelRequirement: 0
   questPrerequisites: []
