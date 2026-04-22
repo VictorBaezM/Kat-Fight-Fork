@@ -168,4 +168,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18255efb4aaac49748db1e197939bb6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  danceSpotPrefab: {fileID: 1021079344293009557, guid: 17d184db46dfa44e381d4dc363acab7f, type: 3}
+  danceSpotPrefab: {fileID: 5930044243303492221, guid: f095c22530a004ecc8939a695bdea9ed, type: 3}

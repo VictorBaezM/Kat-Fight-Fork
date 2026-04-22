@@ -4498,6 +4498,10 @@ PrefabInstance:
       value: -0.015296751
       objectReference: {fileID: 0}
     - target: {fileID: 1794261316835802876, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
+      propertyPath: combatZone
+      value: 
+      objectReference: {fileID: 1311871100}
+    - target: {fileID: 1794261316835802876, guid: f7ed0c328c4c04f9694c234972298d34, type: 3}
       propertyPath: _combatZone
       value: 
       objectReference: {fileID: 1311871100}
