@@ -3166,7 +3166,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6603010759384409493}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13393937, y: 0.15289834, z: -0.020920536, w: 0.9788997}
+  m_LocalRotation: {x: 0.088777564, y: 0.15369871, z: -0.0138665335, w: 0.98402387}
   m_LocalPosition: {x: -0.5144368, y: 1.5, z: -1.9327066}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3814,7 +3814,7 @@ Animator:
   m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
+  m_AnimatePhysics: 1
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -3872,7 +3872,7 @@ MonoBehaviour:
   fightCamera: {fileID: 3632711498031047731}
   danceForever: 0
   attackDebounceTime: 5
-  _combatZone: {fileID: 0}
+  combatZone: {fileID: 0}
   currentState: 0
 --- !u!143 &677302822301184415
 CharacterController:

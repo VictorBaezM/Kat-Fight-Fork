@@ -39,7 +39,7 @@ namespace Player
 
 
         private Vector3 _airVelocity;
-        private float _attackTimeout = 0f;
+        private float _attackTimeout;
 
         [Header("Components")] private Animator _animator;
         private AudioSource _audioSource;
@@ -267,7 +267,11 @@ namespace Player
             if (_grounded && !_dead &&
                 currentState != PlayerState.Interacting) // we can't move through the air like we can on ground
             {
-                if (Dancing) _animator.SetTrigger(ExitDance);
+                if (Dancing)
+                {
+                    _animator.SetTrigger(ExitDance);
+                    _attackTimeout = 0.5f;
+                }
 
                 _move = value.Get<Vector2>();
             }

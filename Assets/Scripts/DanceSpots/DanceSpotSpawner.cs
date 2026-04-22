@@ -38,9 +38,9 @@ public class DanceSpotSpawner : MonoBehaviour
         {
             var center = _drawCombatZone.center;
             var x = center.x + 
-                    Random.Range(-_drawCombatZone.radius + 1, _drawCombatZone.radius - 1);
+                    Random.Range(-_drawCombatZone.radius + 2, _drawCombatZone.radius - 2);
             var z = center.z + 
-                    Random.Range(-_drawCombatZone.radius + 1, _drawCombatZone.radius - 1);
+                    Random.Range(-_drawCombatZone.radius + 2, _drawCombatZone.radius - 2);
             var randomLocation = new Vector3(x, center.y, z);
             
             var spotGameObject = Instantiate(danceSpotPrefab, randomLocation, Quaternion.identity);
