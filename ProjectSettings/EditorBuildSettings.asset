@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Tutorial.unity
     guid: 82d893d6c468559d395cfc11c992cc5e
   - enabled: 1
-    path: Assets/Scenes/Level1.unity
+    path: Assets/Scenes/Levels/Level1.unity
     guid: ca93ac0d9173f4292aeb5c7a41dc1244
   - enabled: 0
     path: Assets/Scenes/BasicCity.unity
@@ -41,6 +41,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Interior_Arcade.unity
     guid: def5989c18efe4c13aa74cd836c1b470
+  - enabled: 1
+    path: Assets/Scenes/Levels/PFuckingR.unity
+    guid: 3c2649bfe941849e2918d1357b490c34
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 53748946b722a4b7485fe7afe103361c, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
