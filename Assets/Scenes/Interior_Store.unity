@@ -4190,7 +4190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee1d37a97156448bb2e2e39a849805c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  exteriorScenePath: Scenes/Level1
+  gameStateHandler: {fileID: 11400000, guid: 483dcc945158f456baedf04074134da4, type: 2}
   promptCanvas: {fileID: 52472838}
   doorSound: {fileID: 8300000, guid: 30b9bd549322e4e13a45f2133f94731d, type: 3}
   soundDelay: 0.5
