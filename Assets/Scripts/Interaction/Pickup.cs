@@ -46,11 +46,13 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
 
         Destroy(gameObject);
 
+        GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
         if (itemName == "Catnip")
         {
-            GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
             GameManager.Instance.miscEvents.CatnipCollected();
         }
+        
+        GameManager.Instance.miscEvents.PickedUpItem(itemName);
 
         if (_player != null)
         {

@@ -37,11 +37,9 @@ namespace Player
         [SerializeField] private bool danceForever;
         [SerializeField] private float attackDebounceTime = 2f;
 
-
-        private Vector3 _airVelocity;
-        private float _attackTimeout;
-
-        [Header("Components")] private Animator _animator;
+        
+        [Header("Components")] 
+        private Animator _animator;
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
         private CharacterController _characterController;
@@ -59,8 +57,9 @@ namespace Player
         private CinemachineCamera _playerCamera;
         private CinemachineCamera _fightCamera;
         private Vector3 _playerVelocity = Vector3.zero;
-
         private Vector2 _smoothedMotion;
+        private Vector3 _airVelocity;
+        private float _attackTimeout;
 
 
         private BackgroundMusicController.BeatAccuracyMultiplier _danceLevel;
@@ -365,17 +364,12 @@ namespace Player
         public void OnInteract(InputValue value)
         {
             if (value.isPressed && _currentInteractable != null && !_dead && currentState != PlayerState.Fighting)
-            {
                 _currentInteractable.Interact();
-            }
         }
 
         public void OnToggleQuestLog(InputValue value)
         {
-            if (value.isPressed && !_dead && currentState != PlayerState.Fighting)
-            {
-                OnQuestLogToggled?.Invoke();
-            }
+            if (value.isPressed && !_dead && currentState != PlayerState.Fighting) OnQuestLogToggled?.Invoke();
         }
 
         public void Heal(int amount)

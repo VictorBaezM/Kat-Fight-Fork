@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: HelpFindGlasses
   m_EditorClassIdentifier: 
   <id>k__BackingField: HelpFindGlasses
-  displayName: 
-  levelRequirement: 0
+  displayName: Find Yui's Glasses
+  levelRequirement: 1
   questPrerequisites: []
-  questStepPrefabs: []
-  experienceReward: 0
+  questStepPrefabs:
+  - {fileID: 4281022181851481660, guid: 437c98963da014e4cbab74c9f8a42173, type: 3}
+  experienceReward: 1000
