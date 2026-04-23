@@ -12,6 +12,7 @@ namespace Player
     [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(AudioSource))]
+    [RequireComponent(typeof(ParticleSystem))]
     public class PlayerController : MonoBehaviour
     {
         private const float RotationSpeed = 100f;
@@ -43,6 +44,7 @@ namespace Player
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
         private CharacterController _characterController;
+        private ParticleSystem _dustParticles;
 
         // Whatever the player is standing next to
         private InterfaceInteractable _currentInteractable;
@@ -126,6 +128,7 @@ namespace Player
             _audioSource = GetComponent<AudioSource>();
             _playerCamera = playerCamera.GetComponent<CinemachineCamera>();
             _fightCamera = fightCamera.GetComponent<CinemachineCamera>();
+            _dustParticles = GetComponent<ParticleSystem>();
 
             if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore)
             {
@@ -225,6 +228,7 @@ namespace Player
                 finalMove *= playerSpeed;
                 _animator.SetFloat(Velx, _move.x);
                 _animator.SetFloat(Vely, _move.y);
+                KickUpDust();
                 PlayFootStep();
             }
             else if (!_grounded)
@@ -295,6 +299,7 @@ namespace Player
                     _attackTimeout = 0.5f;
                 }
 
+               
                 _move = value.Get<Vector2>();
             }
             else
@@ -319,6 +324,14 @@ namespace Player
         private void PlayFootStep()
         {
             if (!_audioSource.isPlaying && _audioSource.resource != footstep) _audioSource.PlayOneShot(footstep, 0.5f);
+        }
+
+        private void KickUpDust()
+        {
+            if (!_dustParticles.isPlaying)
+            {
+                _dustParticles.Play();
+            }
         }
 
         private void PlayDeathSound()
