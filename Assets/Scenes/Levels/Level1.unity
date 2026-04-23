@@ -3752,6 +3752,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: tracks.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: 'tracks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: cf0ed2561a6ebb6e7899700d8d40fa36, type: 3}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: 'tracks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 2e8520051f97e4ad3bed677dc618d22a, type: 3}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: rhythmIndicatorPrefab
       value: 
       objectReference: {fileID: 631573797853850271, guid: 74dc2ea1c0a91aa0a805ce5fd7bd4fd2, type: 3}
