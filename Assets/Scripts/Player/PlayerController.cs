@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Threading;
+using Dances;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -37,6 +39,7 @@ namespace Player
         [SerializeField] private GameObject fightCamera;
         [SerializeField] private bool danceForever;
         [SerializeField] private float attackDebounceTime = 2f;
+        [SerializeField] private DanceLibrary danceLibrary;
 
         
         [Header("Components")] 
@@ -45,6 +48,8 @@ namespace Player
         private BackgroundMusicController _backgroundMusicController;
         private CharacterController _characterController;
         private ParticleSystem _dustParticles;
+
+        private AnimatorOverrideController _animatorOverrideController;
 
         // Whatever the player is standing next to
         private InterfaceInteractable _currentInteractable;
@@ -123,12 +128,15 @@ namespace Player
         private void Awake()
         {
             _animator = GetComponent<Animator>();
+            _animatorOverrideController = new AnimatorOverrideController(_animator.runtimeAnimatorController);
+            _animator.runtimeAnimatorController = _animatorOverrideController;
             _characterController = GetComponent<CharacterController>();
             _backgroundMusicController = musicController.GetComponent<BackgroundMusicController>();
             _audioSource = GetComponent<AudioSource>();
             _playerCamera = playerCamera.GetComponent<CinemachineCamera>();
             _fightCamera = fightCamera.GetComponent<CinemachineCamera>();
             _dustParticles = GetComponent<ParticleSystem>();
+            danceLibrary.Changed += RebindDanceSlots;
 
             if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore)
             {
@@ -147,6 +155,28 @@ namespace Player
             }
         }
 
+        public void RebindDanceSlots()
+        {
+            var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+            _animatorOverrideController.GetOverrides(overrides);
+            
+            for (int i = 0; i < overrides.Count; i++)
+            {
+                var key = overrides[i].Key;
+                AnimationClip newClip = key.name switch
+                {
+                    "DanceOk"      => danceLibrary.GetEquipped(Dance.DanceLevel.Ok)?.clip,
+                    "DanceGood"    => danceLibrary.GetEquipped(Dance.DanceLevel.Good)?.clip,
+                    "DancePerfect" => danceLibrary.GetEquipped(Dance.DanceLevel.Perfect)?.clip,
+                    _ => overrides[i].Value
+                };
+                if (newClip != null)
+                    overrides[i] = new KeyValuePair<AnimationClip, AnimationClip>(key, newClip);
+            }
+
+            _animatorOverrideController.ApplyOverrides(overrides);
+        }
+        
         private void OnEnable()
         {
             if (GameManager.Instance != null)
@@ -163,6 +193,8 @@ namespace Player
                 GameManager.Instance.playerEvents.onPlayerExperienceChange -= OnExperienceChanged;
                 GameManager.Instance.playerEvents.onPlayerLevelChange -= OnPlayerLevelChanged;
             }
+
+            danceLibrary.Changed -= RebindDanceSlots;
         }
 
 
@@ -255,7 +287,7 @@ namespace Player
             _animator.SetBool(Falling, isFalling);
             _animator.SetBool(Jumping, _jumping);
             _jumping = false;
-        }
+        } 
 
 
         private void OnAnimatorMove()
@@ -280,12 +312,16 @@ namespace Player
         }
 
 
-        private void Dance(int level)
+        private void StartDance(Dance.DanceLevel level)
         {
-            _animator.SetTrigger(DanceTrigger);
-            _animator.SetInteger(DanceLevelAnimation, level);
-            _animator.SetInteger("experience", _experience);
-            _animator.SetInteger("playerLevel", _level);
+            string state = level switch
+            {
+                Dance.DanceLevel.Good    => "DanceGood",
+                Dance.DanceLevel.Ok      => "DanceOk",
+                Dance.DanceLevel.Perfect => "DancePerfect",
+                _ => null
+            };
+            if (state != null) _animator.Play(state, 0, 0f);
         }
 
         private void OnMove(InputValue value)
@@ -380,18 +416,14 @@ namespace Player
             var onBeat = _backgroundMusicController.onBeat;
             var level = onBeat switch
             {
-                BackgroundMusicController.BeatAccuracyMultiplier.Bad => 0,
-                BackgroundMusicController.BeatAccuracyMultiplier.Good => 1,
-                BackgroundMusicController.BeatAccuracyMultiplier.Okay => 2,
-                BackgroundMusicController.BeatAccuracyMultiplier.Perfect => 3,
+                BackgroundMusicController.BeatAccuracyMultiplier.Good => Dance.DanceLevel.Good,
+                BackgroundMusicController.BeatAccuracyMultiplier.Okay => Dance.DanceLevel.Ok,
+                BackgroundMusicController.BeatAccuracyMultiplier.Perfect => Dance.DanceLevel.Perfect,
                 _ => throw new ArgumentOutOfRangeException()
             };
-            if (onBeat != BackgroundMusicController.BeatAccuracyMultiplier.Bad)
-            {
-                _backgroundMusicController.RegisterHit();
-                _danceLevel = onBeat;
-                Dance(level);
-            }
+            _backgroundMusicController.RegisterHit();
+            _danceLevel = onBeat;
+            StartDance(level);
 
             // Debounce
             _attackTimeout = Time.time + attackDebounceTime;
