@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject gameOverUI;
     private readonly List<Enemy> _activeEnemies = new();
     private readonly HashSet<string> _defeatedEnemyIds = new();
-
+    
     public event Action<int, int> OnEnemyCountChanged;
     public event Action OnAllEnemiesDefeated;
 

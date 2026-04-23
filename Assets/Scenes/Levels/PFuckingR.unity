@@ -6180,6 +6180,10 @@ PrefabInstance:
       propertyPath: m_Volume
       value: 0.107
       objectReference: {fileID: 0}
+    - target: {fileID: 2586258253306844299, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3112205360409859241, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: m_Name
       value: MusicController
@@ -6225,6 +6229,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: mainTrack
+      value: LONELINESS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: rhythmPanel
       value: 
       objectReference: {fileID: 1299604129}
@@ -6236,6 +6244,14 @@ PrefabInstance:
       propertyPath: rhythmMidpoint
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: tracks.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: 'tracks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 1f853c0f6fd4c4b3fb8e83fd5abc984d, type: 3}
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: rhythmIndicatorPrefab
       value: 
