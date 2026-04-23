@@ -20,6 +20,8 @@ public class BackgroundMusicController : MonoBehaviour
     public AudioClip nowPlaying;
     public BeatAccuracyMultiplier onBeat;
     public Dictionary<string, string> backgroundMusicMap = new();
+    public AudioClip[] tracks;
+    public int currentTrack = 0;
     public GameObject rhythmPanel;
     public GameObject rhythmIndicatorPrefab;
     public GameObject feedbackPanel;
@@ -55,6 +57,7 @@ public class BackgroundMusicController : MonoBehaviour
     private float timeCounter = 0;
     private int uiAlphaValue = 255;
     private float fadeTimer = 5f;
+    private bool playing;
 
     private void Start()
     {
@@ -66,16 +69,8 @@ public class BackgroundMusicController : MonoBehaviour
         if (rhythmPanel != null)
         {
             rhythmMidpoint = rhythmPanel.transform.GetChild(0).gameObject;
-            if (rhythmMidpoint == null)
-            {
-                // Debug.LogWarning("Could not get midpoint of beat panel!");
-            }
         }
-        else
-        {
-            // Debug.LogWarning("Cannot find rhythm indicator panel!");
-        }
-
+        
         if (feedbackPanel != null)
         {
             feedbackTextBad = feedbackPanel.transform.GetChild(0).gameObject;
@@ -83,26 +78,22 @@ public class BackgroundMusicController : MonoBehaviour
             feedbackTextGood = feedbackPanel.transform.GetChild(2).gameObject;
             feedbackTextPerfect = feedbackPanel.transform.GetChild(3).gameObject;
         }
-        else
-        {
-            // Debug.LogWarning("Cannot get rhythm feedback panel!");
-        }
 
         uiAlphaValue = 255;
         fadeTimer = 5f;
 
         DisableAllFeedbackText();
 
-        if (nowPlaying == null)
-            // TODO: Remove this, for testing only
-            LoadTrack("MAIN_MENU");
         TogglePlayPause();
     }
 
     private void Update()
     {
-        if (m_AudioSource.isPlaying) timeCounter += Time.deltaTime;
-
+        if (m_AudioSource.isPlaying && playing) timeCounter += Time.deltaTime;
+        else if (playing)
+        {
+           LoadNextTrack(); 
+        }
         onBeat = CheckOnBeat();
 
         if (timeCounter >= cycleLength) timeCounter -= cycleLength;
@@ -111,12 +102,16 @@ public class BackgroundMusicController : MonoBehaviour
     }
 
     // Should be called when a music change is needed.
-    public void LoadTrack(string key)
+    public void LoadNextTrack()
     {
-        m_AudioSource.clip = Resources.Load<AudioClip>(backgroundMusicMap[key]);
-        nowPlaying = m_AudioSource.clip;
+        if (tracks.Length == 0) return;
+        if (currentTrack >= tracks.Length) currentTrack = 0; 
+        nowPlaying = tracks[currentTrack];
+        m_AudioSource.clip = nowPlaying;
+        m_AudioSource.Play();
         computedBPM = AnalyzeBPM();
         cycleLength = 1f / (computedBPM / 60);
+        currentTrack++;
     }
 
     // Should be called when the player attempts to parry. Will change the
@@ -182,19 +177,12 @@ public class BackgroundMusicController : MonoBehaviour
     // LoadTrack().
     private void SetupClips()
     {
-        backgroundMusicMap.Add("MAIN_MENU", "AudioClips/Ether_Disco");
-        backgroundMusicMap.Add("TUTORIAL", "AudioClips/Juniper");
-
-        // TODO: Maybe add sanity checking for all AudioClips?
     }
 
     // Should be used to start or stop the music and rhythm tracking.
     public void TogglePlayPause()
     {
-        if (m_AudioSource.isPlaying)
-            m_AudioSource.Pause();
-        else
-            m_AudioSource.Play();
+        playing = !playing;
     }
 
     // Returns a BeatAccuracyMultipler indicating how close or far the player is
