@@ -14,18 +14,14 @@ public class GameManager : MonoBehaviour
     }
 
     public static GameManager Instance { get; private set; }
-
     public State CurrentState { get; private set; } = State.Playing;
 
+    public string nextLevel;
     public GameObject bossPrefab;
-
     private GameObject _bossEnemy;
-
     [Header("UI References")] [SerializeField]
     private GameObject victoryUI;
-
     [SerializeField] private GameObject gameOverUI;
-
     private readonly List<Enemy> _activeEnemies = new();
     private readonly HashSet<string> _defeatedEnemyIds = new();
 
@@ -83,9 +79,7 @@ public class GameManager : MonoBehaviour
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        // TODO: ask Gabriel what this was supposed to do.
-        // because this will still happen even if DontDestroyOnLoad is called.
-        // if (Instance == this) Instance = null;
+        if (Instance != this) Instance = null;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -100,7 +94,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public bool IsEnemyDefeated(string enemyId) => _defeatedEnemyIds.Contains(enemyId);
+    public bool IsEnemyDefeated(string enemyId)
+    {
+        return _defeatedEnemyIds.Contains(enemyId);
+    }
 
     public void NotifyDefeatedEnemySkipped()
     {
@@ -146,6 +143,10 @@ public class GameManager : MonoBehaviour
 
         CurrentState = State.Victory;
 
+        if (nextLevel != null)
+        {
+            SceneManager.LoadSceneAsync(nextLevel);
+        }
         // Small delay so the death animation can play
         Invoke(nameof(ShowVictoryUI), 1.5f);
     }
@@ -204,10 +205,7 @@ public class GameManager : MonoBehaviour
     public void SaveStateForTransition(bool enteringBuilding)
     {
         var player = FindFirstObjectByType<Player.PlayerController>();
-        if (player != null)
-        {
-            _savedPlayerHealth = player.Health;
-        }
+        if (player != null) _savedPlayerHealth = player.Health;
 
         var hud = FindFirstObjectByType<HUDController>();
         if (hud != null)

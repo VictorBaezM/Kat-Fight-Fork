@@ -8671,6 +8671,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5593439490639218885, guid: f3c108056ff12452189689cb3fde9bc8, type: 3}
+      propertyPath: nextLevel
+      value: PFuckingR
+      objectReference: {fileID: 0}
+    - target: {fileID: 5593439490639218885, guid: f3c108056ff12452189689cb3fde9bc8, type: 3}
       propertyPath: victoryUI
       value: 
       objectReference: {fileID: 731899787}
