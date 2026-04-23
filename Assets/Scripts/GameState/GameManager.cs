@@ -19,7 +19,7 @@ public class GameManager : MonoBehaviour
 
     public GameObject bossPrefab;
 
-    private GameObject bossEnemy;
+    private GameObject _bossEnemy;
 
     [Header("UI References")] [SerializeField]
     private GameObject victoryUI;
@@ -83,7 +83,9 @@ public class GameManager : MonoBehaviour
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        if (Instance == this) Instance = null;
+        // TODO: ask Gabriel what this was supposed to do.
+        // because this will still happen even if DontDestroyOnLoad is called.
+        // if (Instance == this) Instance = null;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -121,10 +123,10 @@ public class GameManager : MonoBehaviour
 
         if (_activeEnemies.Count == 0 && CurrentState == State.Playing)
         {
-            if (bossEnemy == null)
+            if (_bossEnemy == null)
             {
                 if (bossPrefab != null)
-                    bossEnemy = Instantiate(bossPrefab).transform.GetChild(0).gameObject;
+                    _bossEnemy = Instantiate(bossPrefab).transform.GetChild(0).gameObject;
             }
             else
             {
