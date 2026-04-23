@@ -48,7 +48,7 @@ namespace Player
         private InterfaceInteractable _currentInteractable;
         private CinemachineFollow _cinemachineFollow;
 
-        private bool _dead => Health <= 0;
+        private bool Dead => Health <= 0;
         private GameObject _activeEnemy = null;
         private bool _grounded;
         private bool _jumping;
@@ -60,6 +60,10 @@ namespace Player
         private Vector2 _smoothedMotion;
         private Vector3 _airVelocity;
         private float _attackTimeout;
+        
+        // Level and experience;
+        private int _experience;
+        private int _level;
 
 
         private BackgroundMusicController.BeatAccuracyMultiplier _danceLevel;
@@ -136,8 +140,25 @@ namespace Player
                         transform.rotation = Quaternion.LookRotation(-facing);
                     _characterController.enabled = true;
                 }
-
                 StartCoroutine(ClearTransitionStateNextFrame());
+            }
+        }
+
+        private void OnEnable()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.playerEvents.onPlayerExperienceChange += OnExperienceChanged;
+                GameManager.Instance.playerEvents.onPlayerLevelChange += OnPlayerLevelChanged;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.playerEvents.onPlayerExperienceChange -= OnExperienceChanged;
+                GameManager.Instance.playerEvents.onPlayerLevelChange -= OnPlayerLevelChanged;
             }
         }
 
@@ -259,11 +280,13 @@ namespace Player
         {
             _animator.SetTrigger(DanceTrigger);
             _animator.SetInteger(DanceLevelAnimation, level);
+            _animator.SetInteger("experience", _experience);
+            _animator.SetInteger("playerLevel", _level);
         }
 
         private void OnMove(InputValue value)
         {
-            if (_grounded && !_dead &&
+            if (_grounded && !Dead &&
                 currentState != PlayerState.Interacting) // we can't move through the air like we can on ground
             {
                 if (Dancing)
@@ -282,13 +305,13 @@ namespace Player
 
         private void OnLook(InputValue value)
         {
-            if (!Dancing && _grounded && !_dead && currentState != PlayerState.Interacting)
+            if (!Dancing && _grounded && !Dead && currentState != PlayerState.Interacting)
                 _look = value.Get<Vector2>();
         }
 
         public void OnJump(InputValue value)
         {
-            if (_dead || (!_grounded && currentState != PlayerState.Interacting)) return;
+            if (Dead || (!_grounded && currentState != PlayerState.Interacting)) return;
 
             _jumping = value.isPressed;
         }
@@ -333,7 +356,7 @@ namespace Player
             // Debounce
             if (Time.time < _attackTimeout) return;
 
-            if (_dead) return;
+            if (Dead) return;
 
             if (!value.isPressed ||
                 _backgroundMusicController.onBeat ==
@@ -363,18 +386,18 @@ namespace Player
 
         public void OnInteract(InputValue value)
         {
-            if (value.isPressed && _currentInteractable != null && !_dead && currentState != PlayerState.Fighting)
+            if (value.isPressed && _currentInteractable != null && !Dead && currentState != PlayerState.Fighting)
                 _currentInteractable.Interact();
         }
 
         public void OnToggleQuestLog(InputValue value)
         {
-            if (value.isPressed && !_dead && currentState != PlayerState.Fighting) OnQuestLogToggled?.Invoke();
+            if (value.isPressed && !Dead && currentState != PlayerState.Fighting) OnQuestLogToggled?.Invoke();
         }
 
         public void Heal(int amount)
         {
-            if (_dead || amount <= 0) return;
+            if (Dead || amount <= 0) return;
             Health += amount;
         }
 
@@ -391,7 +414,7 @@ namespace Player
 
         private void TakeOnDamage(int damage = 10)
         {
-            if (_dead) return;
+            if (Dead) return;
             _move = Vector2.zero;
 
             Health -= damage;
@@ -400,6 +423,10 @@ namespace Player
 
             if (Health <= 0) Kill();
         }
+
+        private void OnExperienceChanged(int experience) => _experience = experience;
+        private void OnPlayerLevelChanged(int level) => _level = level;
+
 
         public void OnTriggerEnter(Collider hit)
         {
