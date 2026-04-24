@@ -70,7 +70,7 @@ public class BackgroundMusicController : MonoBehaviour
         {
             rhythmMidpoint = rhythmPanel.transform.GetChild(0).gameObject;
         }
-
+        
         if (feedbackPanel != null)
         {
             feedbackTextBad = feedbackPanel.transform.GetChild(0).gameObject;
@@ -276,6 +276,10 @@ public class BackgroundMusicController : MonoBehaviour
             right.transform.localPosition = new Vector3(0, 0, 0);
             right.transform.position += new Vector3(currentValue / 5f * panelWidth, 0, 0);
 
+            // Set desired alpha to new rhythm elements
+            Color c = left.GetComponent<RawImage>().color;
+            left.GetComponent<RawImage>().color = new Vector4(c.r, c.g, c.b, uiAlphaValue);
+            right.GetComponent<RawImage>().color = new Vector4(c.r, c.g, c.b, uiAlphaValue);
             currentValue += cycleLength;
 
             Destroy(left, 0.05f);
