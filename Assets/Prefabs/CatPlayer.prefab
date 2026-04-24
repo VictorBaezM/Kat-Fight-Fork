@@ -3875,6 +3875,8 @@ MonoBehaviour:
   danceForever: 0
   attackDebounceTime: 1
   danceLibrary: {fileID: 11400000, guid: 6ce61aec61da04593ad27f3a2c2fdffd, type: 2}
+  ignoreMovement: 0
+  animatorController: {fileID: 9100000, guid: 9ab3e32cdf06b40139d211e0887c73a9, type: 2}
   combatZone: {fileID: 0}
   currentState: 0
 --- !u!143 &677302822301184415
