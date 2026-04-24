@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79b1d31123242d590c705c42d277a10, type: 3}
   m_Name: DanceLibrary
   m_EditorClassIdentifier: 
-  Dances: []
+  Dances:
+  - {fileID: 11400000, guid: 1c145e6bd197e403c8a47b301f4279e7, type: 2}
+  - {fileID: 11400000, guid: 07747d6b5cc1549c08a7fe5706a4d2ee, type: 2}
+  - {fileID: 11400000, guid: a4ea2bc47035043fc8a56fe6af2a8b66, type: 2}

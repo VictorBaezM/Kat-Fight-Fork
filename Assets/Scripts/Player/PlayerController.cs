@@ -38,7 +38,7 @@ namespace Player
         [SerializeField] private GameObject playerCamera;
         [SerializeField] private GameObject fightCamera;
         [SerializeField] private bool danceForever;
-        [SerializeField] private float attackDebounceTime = 2f;
+        [SerializeField] private float attackDebounceTime = 1f;
         [SerializeField] private DanceLibrary danceLibrary;
 
         
