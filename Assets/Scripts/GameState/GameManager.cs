@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using Slider = UnityEngine.UI.Slider;
 using Dances;
 
 public class GameManager : MonoBehaviour
@@ -19,6 +20,9 @@ public class GameManager : MonoBehaviour
 
     public string nextLevel;
     public GameObject bossPrefab;
+    public Slider patienceSlider;
+    private GameObject _bossEnemy;
+    [Header("UI References")] [SerializeField]
 
     private bool _bossSpawned;
 
