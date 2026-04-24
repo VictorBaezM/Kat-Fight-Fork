@@ -70,7 +70,7 @@ public class BackgroundMusicController : MonoBehaviour
         {
             rhythmMidpoint = rhythmPanel.transform.GetChild(0).gameObject;
         }
-        
+
         if (feedbackPanel != null)
         {
             feedbackTextBad = feedbackPanel.transform.GetChild(0).gameObject;
@@ -92,7 +92,7 @@ public class BackgroundMusicController : MonoBehaviour
         if (m_AudioSource.isPlaying && playing) timeCounter += Time.deltaTime;
         else if (playing)
         {
-           LoadNextTrack(); 
+            LoadNextTrack();
         }
         onBeat = CheckOnBeat();
 
@@ -105,7 +105,7 @@ public class BackgroundMusicController : MonoBehaviour
     public void LoadNextTrack()
     {
         if (tracks.Length == 0) return;
-        if (currentTrack >= tracks.Length) currentTrack = 0; 
+        if (currentTrack >= tracks.Length) currentTrack = 0;
         nowPlaying = tracks[currentTrack];
         m_AudioSource.clip = nowPlaying;
         m_AudioSource.Play();
@@ -131,23 +131,23 @@ public class BackgroundMusicController : MonoBehaviour
         switch (forceBad ? BeatAccuracyMultiplier.Bad : onBeat)
         {
             case BeatAccuracyMultiplier.Bad:
-                midpointImage.color = new Vector4(FEEDBACK_COLOR_BAD.r, FEEDBACK_COLOR_BAD.g, FEEDBACK_COLOR_BAD.b, uiAlphaValue);
-                panelImage.color = new Vector4(FEEDBACK_COLOR_BAD.r, FEEDBACK_COLOR_BAD.g, FEEDBACK_COLOR_BAD.b, uiAlphaValue);
+                midpointImage.color = FEEDBACK_COLOR_BAD;
+                panelImage.color = FEEDBACK_COLOR_BAD;
                 feedbackTextBad.SetActive(true);
                 break;
             case BeatAccuracyMultiplier.Okay:
-                midpointImage.color = new Vector4(FEEDBACK_COLOR_OKAY.r, FEEDBACK_COLOR_OKAY.g, FEEDBACK_COLOR_OKAY.b, uiAlphaValue);
-                panelImage.color = new Vector4(FEEDBACK_COLOR_OKAY.r, FEEDBACK_COLOR_OKAY.g, FEEDBACK_COLOR_OKAY.b, uiAlphaValue);
+                midpointImage.color = FEEDBACK_COLOR_OKAY;
+                panelImage.color = FEEDBACK_COLOR_OKAY;
                 feedbackTextOkay.SetActive(true);
                 break;
             case BeatAccuracyMultiplier.Good:
-                midpointImage.color = new Vector4(FEEDBACK_COLOR_GOOD.r, FEEDBACK_COLOR_GOOD.g, FEEDBACK_COLOR_GOOD.b, uiAlphaValue);
-                feedbackPanelImage.color = new Vector4(FEEDBACK_COLOR_GOOD.r, FEEDBACK_COLOR_GOOD.g, FEEDBACK_COLOR_GOOD.b, uiAlphaValue);
+                midpointImage.color = FEEDBACK_COLOR_GOOD;
+                panelImage.color = FEEDBACK_COLOR_GOOD;
                 feedbackTextGood.SetActive(true);
                 break;
             case BeatAccuracyMultiplier.Perfect:
-                midpointImage.color = new Vector4(FEEDBACK_COLOR_PERFECT.r, FEEDBACK_COLOR_PERFECT.g, FEEDBACK_COLOR_PERFECT.b, uiAlphaValue);
-                panelImage.color = new Vector4(FEEDBACK_COLOR_PERFECT.r, FEEDBACK_COLOR_PERFECT.g, FEEDBACK_COLOR_PERFECT.b, uiAlphaValue);
+                midpointImage.color = FEEDBACK_COLOR_PERFECT;
+                panelImage.color = FEEDBACK_COLOR_PERFECT;
                 feedbackPanelImage.color = Color.grey;
                 feedbackTextPerfect.SetActive(true);
                 break;
@@ -159,16 +159,20 @@ public class BackgroundMusicController : MonoBehaviour
 
     private void DisableAllFeedbackText()
     {
-        if (feedbackTextBad != null) {
+        if (feedbackTextBad != null)
+        {
             feedbackTextBad.SetActive(false);
         }
-        if (feedbackTextOkay != null) {
+        if (feedbackTextOkay != null)
+        {
             feedbackTextOkay.SetActive(false);
         }
-        if (feedbackTextGood != null) {
+        if (feedbackTextGood != null)
+        {
             feedbackTextGood.SetActive(false);
         }
-        if (feedbackTextPerfect != null) {
+        if (feedbackTextPerfect != null)
+        {
             feedbackTextPerfect.SetActive(false);
         }
     }
@@ -259,14 +263,8 @@ public class BackgroundMusicController : MonoBehaviour
             }
         }
 
-        var rhythmColor = rhythmPanel.GetComponent<Image>().color;
-        rhythmPanel.GetComponent<Image>().color = new Vector4(rhythmColor.r, rhythmColor.g, rhythmColor.b, uiAlphaValue);
-
         var feedbackColor = feedbackPanel.GetComponent<Image>().color;
         feedbackPanel.GetComponent<Image>().color = new Vector4(feedbackColor.r, feedbackColor.g, feedbackColor.b, uiAlphaValue);
-
-        var midpointColor = rhythmMidpoint.GetComponent<RawImage>().color;
-        rhythmMidpoint.GetComponent<RawImage>().color = new Vector4(midpointColor.r, midpointColor.g, midpointColor.b, uiAlphaValue);
 
         while (currentValue < 2.5)
         {
@@ -278,10 +276,6 @@ public class BackgroundMusicController : MonoBehaviour
             right.transform.localPosition = new Vector3(0, 0, 0);
             right.transform.position += new Vector3(currentValue / 5f * panelWidth, 0, 0);
 
-            // Set desired alpha to new rhythm elements
-            Color c = left.GetComponent<RawImage>().color;
-            left.GetComponent<RawImage>().color = new Vector4(c.r, c.g, c.b, uiAlphaValue);
-            right.GetComponent<RawImage>().color = new Vector4(c.r, c.g, c.b, uiAlphaValue);
             currentValue += cycleLength;
 
             Destroy(left, 0.05f);
