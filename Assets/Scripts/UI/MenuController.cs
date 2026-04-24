@@ -1,3 +1,5 @@
+using GameState;
+using Player;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -7,6 +9,7 @@ public class MainMenuController : MonoBehaviour
     public GameObject mainMenuPanel;
     public GameObject settingsPanel;
     public GameObject creditsPanel;
+    public GameStateHandler gameStateHandler;
 
     [Header("Gamepad Navigation - First Selected Buttons")]
     public GameObject mainMenuFirstSelected;
@@ -24,14 +27,22 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Scenes/Tutorial");
         Time.timeScale = 1f;
+        AudioListener.pause = false;
+        SceneManager.LoadScene("Scenes/Tutorial");
     }
 
     public void OpenDances()
     {
-        SceneManager.LoadScene("Scenes/DanceEquipMenu");
+        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        gameStateHandler.ReturnSceneIndex = currentSceneIndex;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.SaveStateForMenuTransition(currentSceneIndex);
+
         Time.timeScale = 1f;
+        AudioListener.pause = false;
+        SceneManager.LoadScene("Scenes/DanceEquipMenu", LoadSceneMode.Single);
     }
 
     public void OpenSettings()
@@ -83,6 +94,7 @@ public class MainMenuController : MonoBehaviour
     {
         // TODO: Eventually add a pause here so the player doesn't get blindsided
         Time.timeScale = 1f;
+        AudioListener.pause = false;
         pauseMenuCanvasGroup.interactable = false;
         pauseMenuCanvasGroup.blocksRaycasts = false;
         pauseMenuCanvasGroup.alpha = 0f;
@@ -90,8 +102,9 @@ public class MainMenuController : MonoBehaviour
 
     public void QuitToTitle()
     {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
         SceneManager.LoadScene("Scenes/MainMenu");
-        Time.timeScale = 0f;
     }
 
     public void QuitGame()

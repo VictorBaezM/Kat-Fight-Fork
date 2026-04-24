@@ -1195,6 +1195,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3506302663410427455, guid: e0f1826cd288f4870aa4c064bfd87925, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -22.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4312099590248343668, guid: e0f1826cd288f4870aa4c064bfd87925, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 20.314
+      objectReference: {fileID: 0}
     - target: {fileID: 4403729588982385489, guid: e0f1826cd288f4870aa4c064bfd87925, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2568,9 +2576,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4011342238076171145, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4011342238076171145, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4411968462433801907, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
       propertyPath: m_Name
       value: HUDCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 6061619738872454888, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6061619738872454888, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6737693695699157680, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6737693695699157680, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6737693695699157680, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7419009639322158616, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
       propertyPath: m_Pivot.x

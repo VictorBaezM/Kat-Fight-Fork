@@ -53,7 +53,7 @@ namespace UI
 
         public void OnClick()
         {
-            if (_dance == null) return;
+            if (_dance == null || !danceLibrary.IsUnlocked(_dance)) return;
             danceLibrary.Equip(_dance);
             _playerController.StartDance(_dance.level);
         }

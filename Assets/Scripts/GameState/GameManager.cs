@@ -75,6 +75,17 @@ public class GameManager : MonoBehaviour
     public int SavedPlayerExperience => _savedPlayerExperience;
     public bool IsLevelTransition => _isLevelTransition;
 
+    // ---- Menu transition state (e.g. dance equip menu round-trip) ----
+    private Vector3 _savedMenuPosition;
+    private Vector3 _savedMenuFacing;
+    private int _menuReturnSceneIndex;
+    private bool _isMenuTransition;
+
+    public Vector3 SavedMenuPosition => _savedMenuPosition;
+    public Vector3 SavedMenuFacing => _savedMenuFacing;
+    public int MenuReturnSceneIndex => _menuReturnSceneIndex;
+    public bool IsMenuTransition => _isMenuTransition;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -88,7 +99,6 @@ public class GameManager : MonoBehaviour
         
 
         Instance = this;
-        danceLibrary.Initialize(0);
 
         playerEvents = new PlayerEvents();
         miscEvents = new MiscEvents();
@@ -111,6 +121,11 @@ public class GameManager : MonoBehaviour
     {
         _activeEnemies.Clear();
         _sceneDefeatedCount = 0;
+        
+        // Clear scene-local event subscribers to prevent leaks from
+        // any subscriber that forgot to unsubscribe in OnDisable.
+        OnEnemyCountChanged = null;
+        OnAllEnemiesDefeated = null;
 
         if (!_isInsideBuilding)
         {
@@ -297,6 +312,33 @@ public class GameManager : MonoBehaviour
     {
         HasStateToRestore = false;
         _isLevelTransition = false;
+        _isMenuTransition = false;
+    }
+
+    public void SaveStateForMenuTransition(int returnSceneBuildIndex)
+    {
+        _isMenuTransition = false;
+
+        var player = FindFirstObjectByType<Player.PlayerController>();
+        if (player == null) return;
+
+        _savedPlayerHealth = player.Health;
+        _savedMenuPosition = player.transform.position;
+        var facing = player.transform.forward;
+        facing.y = 0f;
+        facing.Normalize();
+        _savedMenuFacing = facing;
+        _menuReturnSceneIndex = returnSceneBuildIndex;
+
+        var hud = FindFirstObjectByType<HUDController>();
+        if (hud != null)
+        {
+            _savedElapsedTime = hud.ElapsedTime;
+            _savedTimerWasRunning = hud.TimerRunning;
+        }
+
+        _isMenuTransition = true;
+        HasStateToRestore = true;
     }
 
     private void ResetState()

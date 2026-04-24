@@ -1057,6 +1057,7 @@ MonoBehaviour:
   contentView: {fileID: 604644688}
   player: {fileID: 1424143831}
   eventSystem: {fileID: 329407941}
+  gameStateHandler: {fileID: 11400000, guid: 483dcc945158f456baedf04074134da4, type: 2}
 --- !u!1001 &126617448
 PrefabInstance:
   m_ObjectHideFlags: 0

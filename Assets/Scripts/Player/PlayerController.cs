@@ -1,12 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using Dances;
 using Unity.Cinemachine;
-using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 namespace Player
@@ -42,7 +41,7 @@ namespace Player
         [SerializeField] private float attackDebounceTime = 1f;
         [SerializeField] private DanceLibrary danceLibrary;
         [SerializeField] private bool ignoreMovement;
-        [SerializeField] private AnimatorController animatorController;
+        [SerializeField] private RuntimeAnimatorController animatorController;
 
         
         [Header("Components")] 
@@ -143,9 +142,27 @@ namespace Player
 
             if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore)
             {
+                // For a menu round-trip the saved state belongs to the scene the player came from.
+                // Skip in any other scene (e.g. the dance equip menu's preview player) so the
+                // saved state survives until the player actually returns home.
+                if (GameManager.Instance.IsMenuTransition
+                    && SceneManager.GetActiveScene().buildIndex != GameManager.Instance.MenuReturnSceneIndex)
+                {
+                    return;
+                }
+
                 Health = GameManager.Instance.SavedPlayerHealth;
 
-                if (!GameManager.Instance.IsInsideBuilding && GameManager.Instance.SavedDoorPosition != Vector3.zero)
+                if (GameManager.Instance.IsMenuTransition && GameManager.Instance.SavedMenuPosition != Vector3.zero)
+                {
+                    _characterController.enabled = false;
+                    transform.position = GameManager.Instance.SavedMenuPosition;
+                    var facing = GameManager.Instance.SavedMenuFacing;
+                    if (facing != Vector3.zero)
+                        transform.rotation = Quaternion.LookRotation(facing);
+                    _characterController.enabled = true;
+                }
+                else if (!GameManager.Instance.IsInsideBuilding && GameManager.Instance.SavedDoorPosition != Vector3.zero)
                 {
                     _characterController.enabled = false;
                     transform.position = GameManager.Instance.SavedDoorPosition;
@@ -163,7 +180,7 @@ namespace Player
             var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>();
             _animatorOverrideController.GetOverrides(overrides);
             
-            for (int i = 0; i < overrides.Count; i++)
+            for (var i = 0; i < overrides.Count; i++)
             {
                 var key = overrides[i].Key;
                 var newClip = key.name switch
@@ -187,6 +204,8 @@ namespace Player
                 GameManager.Instance.playerEvents.onPlayerExperienceChange += OnExperienceChanged;
                 GameManager.Instance.playerEvents.onPlayerLevelChange += OnPlayerLevelChanged;
             }
+            
+            RebindDanceSlots();
         }
 
         private void OnDisable()

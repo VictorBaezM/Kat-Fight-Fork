@@ -1204,6 +1204,7 @@ MonoBehaviour:
   mainMenuPanel: {fileID: 0}
   settingsPanel: {fileID: 1120222563}
   creditsPanel: {fileID: 1219815013}
+  gameStateHandler: {fileID: 11400000, guid: 483dcc945158f456baedf04074134da4, type: 2}
   mainMenuFirstSelected: {fileID: 1086652044}
   creditsFirstSelected: {fileID: 1061745426}
 --- !u!1 &535693354

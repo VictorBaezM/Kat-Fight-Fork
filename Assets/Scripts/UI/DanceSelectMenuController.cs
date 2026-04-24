@@ -1,5 +1,5 @@
-using System;
 using Dances;
+using GameState;
 using Player;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,10 +14,11 @@ namespace UI
         [SerializeField] private Transform contentView;
         [SerializeField] private PlayerController player;
         [SerializeField] private EventSystem eventSystem;
+        [SerializeField] private GameStateHandler gameStateHandler;
     
         private void Awake()
         { 
-            foreach (var dance in danceLibrary.Dances)
+            foreach (var dance in danceLibrary.dances)
             {
                 var selectDance = Instantiate(selectDancePrefab, contentView);
                 selectDance.GetComponent<DanceSelect>().Setup(dance,player);
@@ -28,7 +29,14 @@ namespace UI
 
         public void OnBackClicked()
         {
-            SceneManager.LoadScene("MainMenu");
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+
+            int returnIndex = (GameManager.Instance != null && GameManager.Instance.IsMenuTransition)
+                ? GameManager.Instance.MenuReturnSceneIndex
+                : gameStateHandler.ReturnSceneIndex;
+
+            SceneManager.LoadScene(returnIndex, LoadSceneMode.Single);
         }
     }
     

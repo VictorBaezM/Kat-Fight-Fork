@@ -64,7 +64,6 @@ public class BackgroundMusicController : MonoBehaviour
         m_AudioSource = GetComponent<AudioSource>();
         m_AudioSource.loop = true;
         m_AudioSource.volume = 0.107f;
-        SetupClips();
 
         if (rhythmPanel != null)
         {
@@ -83,8 +82,16 @@ public class BackgroundMusicController : MonoBehaviour
         fadeTimer = 5f;
 
         DisableAllFeedbackText();
+    }
 
-        TogglePlayPause();
+    private void OnEnable()
+    {
+        playing = true;
+    }
+
+    private void OnDisable()
+    {
+        playing = false;
     }
 
     private void Update()
@@ -175,12 +182,6 @@ public class BackgroundMusicController : MonoBehaviour
         {
             feedbackTextPerfect.SetActive(false);
         }
-    }
-
-    // Adds the music tracks to the backgroundMusicMap, to be loaded with
-    // LoadTrack().
-    private void SetupClips()
-    {
     }
 
     // Should be used to start or stop the music and rhythm tracking.
