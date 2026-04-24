@@ -31,7 +31,12 @@ namespace UI
         {
             Time.timeScale = 1f;
             AudioListener.pause = false;
-            SceneManager.LoadScene(gameStateHandler.ReturnSceneIndex, LoadSceneMode.Single);
+
+            int returnIndex = (GameManager.Instance != null && GameManager.Instance.IsMenuTransition)
+                ? GameManager.Instance.MenuReturnSceneIndex
+                : gameStateHandler.ReturnSceneIndex;
+
+            SceneManager.LoadScene(returnIndex, LoadSceneMode.Single);
         }
     }
     

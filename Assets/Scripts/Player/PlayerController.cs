@@ -5,6 +5,7 @@ using Dances;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 namespace Player
@@ -141,9 +142,27 @@ namespace Player
 
             if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore)
             {
+                // For a menu round-trip the saved state belongs to the scene the player came from.
+                // Skip in any other scene (e.g. the dance equip menu's preview player) so the
+                // saved state survives until the player actually returns home.
+                if (GameManager.Instance.IsMenuTransition
+                    && SceneManager.GetActiveScene().buildIndex != GameManager.Instance.MenuReturnSceneIndex)
+                {
+                    return;
+                }
+
                 Health = GameManager.Instance.SavedPlayerHealth;
 
-                if (!GameManager.Instance.IsInsideBuilding && GameManager.Instance.SavedDoorPosition != Vector3.zero)
+                if (GameManager.Instance.IsMenuTransition && GameManager.Instance.SavedMenuPosition != Vector3.zero)
+                {
+                    _characterController.enabled = false;
+                    transform.position = GameManager.Instance.SavedMenuPosition;
+                    var facing = GameManager.Instance.SavedMenuFacing;
+                    if (facing != Vector3.zero)
+                        transform.rotation = Quaternion.LookRotation(facing);
+                    _characterController.enabled = true;
+                }
+                else if (!GameManager.Instance.IsInsideBuilding && GameManager.Instance.SavedDoorPosition != Vector3.zero)
                 {
                     _characterController.enabled = false;
                     transform.position = GameManager.Instance.SavedDoorPosition;

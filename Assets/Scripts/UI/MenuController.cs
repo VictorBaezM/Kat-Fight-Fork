@@ -34,7 +34,11 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenDances()
     {
-        gameStateHandler.ReturnSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        gameStateHandler.ReturnSceneIndex = currentSceneIndex;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.SaveStateForMenuTransition(currentSceneIndex);
 
         Time.timeScale = 1f;
         AudioListener.pause = false;

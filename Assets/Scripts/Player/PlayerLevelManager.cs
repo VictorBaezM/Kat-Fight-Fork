@@ -38,8 +38,7 @@ public class PlayerLevelManager : MonoBehaviour
 
     private void Start()
     {
-        if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore
-            && GameManager.Instance.IsLevelTransition)
+        if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore)
         {
             currentLevel = GameManager.Instance.SavedPlayerLevel;
             currentExperience = GameManager.Instance.SavedPlayerExperience;
