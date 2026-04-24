@@ -38,8 +38,9 @@ namespace Player
         [SerializeField] private GameObject playerCamera;
         [SerializeField] private GameObject fightCamera;
         [SerializeField] private bool danceForever;
-        [SerializeField] private float attackDebounceTime = 2f;
+        [SerializeField] private float attackDebounceTime = 1f;
         [SerializeField] private DanceLibrary danceLibrary;
+        [SerializeField] private bool ignoreMovement;
 
         
         [Header("Components")] 
@@ -312,7 +313,7 @@ namespace Player
         }
 
 
-        private void StartDance(Dance.DanceLevel level)
+        public void StartDance(Dance.DanceLevel level)
         {
             string state = level switch
             {
@@ -326,6 +327,7 @@ namespace Player
 
         private void OnMove(InputValue value)
         {
+            if (ignoreMovement) return;
             if (_grounded && !Dead &&
                 currentState != PlayerState.Interacting) // we can't move through the air like we can on ground
             {
@@ -403,6 +405,7 @@ namespace Player
         private void OnAttack(InputValue value)
         {
             // Debounce
+            if (ignoreMovement) return;
             if (Time.time < _attackTimeout) return;
 
             if (Dead) return;

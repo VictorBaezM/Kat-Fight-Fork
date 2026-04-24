@@ -1,16 +1,29 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class VictoryUI : MonoBehaviour
 {
     [Header("References")] [SerializeField]
     private GameManager gameManager;
 
+    [Header("Gamepad Navigation")]
+    public GameObject firstSelected;
+
     private void Start()
     {
-        if (gameManager == null)
-            gameManager = GameManager.Instance;
+        gameManager = GameManager.Instance;
 
+        gameManager.RegisterVictoryUI(gameObject);
         gameObject.SetActive(false);
+    }
+
+    private void OnEnable()
+    {
+        if (firstSelected != null && EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(firstSelected);
+        }
     }
 
     public void OnQuitClicked()

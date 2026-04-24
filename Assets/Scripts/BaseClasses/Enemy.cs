@@ -16,6 +16,7 @@ using Slider = UnityEngine.UI.Slider;
 [RequireComponent(typeof(EnemyEncounter))]
 [RequireComponent(typeof(ProjectileHandler))]
 [RequireComponent(typeof(AudioSource))]
+[RequireComponent(typeof(ParticleSystem))]
 public class Enemy : MonoBehaviour
 {
     public float aggro_range = 0f;
@@ -42,6 +43,8 @@ public class Enemy : MonoBehaviour
     private Rigidbody rigid_body;
     private EnemyStateMachine state_machine;
     private string _uniqueId;
+    private NavMeshAgent _navMeshAgent;
+    private ParticleSystem _dustParticles;
 
     public string UniqueId => _uniqueId;
 
@@ -55,6 +58,12 @@ public class Enemy : MonoBehaviour
             current = current.parent;
         }
         return path;
+    }
+
+    private void Awake()
+    {
+        _dustParticles = GetComponent<ParticleSystem>();
+        _navMeshAgent = GetComponent<NavMeshAgent>();
     }
 
     private void Start()
@@ -79,9 +88,6 @@ public class Enemy : MonoBehaviour
         SetPatience(max_patience);
     }
 
-
-
-
     private void Update()
     {
         var current_state = state_machine.enemy_animation.GetCurrentAnimatorStateInfo(0);
@@ -102,6 +108,15 @@ public class Enemy : MonoBehaviour
         if (show_raycast == true)
         {
             debugShowRays();
+        }
+
+        if (_navMeshAgent.velocity.magnitude > 0 && !_dustParticles.isPlaying)
+        {
+            _dustParticles.Play();
+        }
+        else if (_navMeshAgent.velocity.magnitude == 0 && _dustParticles.isPlaying)
+        {
+            _dustParticles.Pause();
         }
     }
 

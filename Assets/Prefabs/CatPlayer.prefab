@@ -3873,7 +3873,7 @@ MonoBehaviour:
   playerCamera: {fileID: 6603010759384409493}
   fightCamera: {fileID: 3632711498031047731}
   danceForever: 0
-  attackDebounceTime: 5
+  attackDebounceTime: 1
   danceLibrary: {fileID: 11400000, guid: 6ce61aec61da04593ad27f3a2c2fdffd, type: 2}
   combatZone: {fileID: 0}
   currentState: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: defaultGood
   displayName: Step Hip Hop
-  level: 0
-  clip: {fileID: 0}
+  level: 1
+  clip: {fileID: -203655887218126122, guid: 2d3bfbb9e6cf244319b130b95d8ce115, type: 3}
   unlockByDefault: 1
   unlockedAtLevel: 0
