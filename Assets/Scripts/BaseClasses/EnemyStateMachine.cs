@@ -13,6 +13,7 @@ public class EnemyStateMachine : MonoBehaviour
 {
     public enum State
     {
+        Idle,
         Patroling,
         Pursuing,
         Attacking,
@@ -81,6 +82,8 @@ public class EnemyStateMachine : MonoBehaviour
                     enemy_animation.SetTrigger("StartWalking");
                     enemy.audio_player.loop = true;
                     enemy.audio_player.Play();
+                    enemy.patience_slider.gameObject.SetActive(false);
+                    enemy.SetPatience(enemy.max_patience);
                 }
                 var direction_1 = Quaternion.Euler(0, 0, 0);
                 var direction_2 = Quaternion.Euler(0, 20, 0);
@@ -104,6 +107,8 @@ public class EnemyStateMachine : MonoBehaviour
                     }
                 }
                 state_timers[Timer.Pursue_Cooldown_Remaining] -= Time.deltaTime;
+                break;
+            case State.Idle:
                 break;
             case State.Pursuing:
                 if (state_timers[Timer.Pursue_Remaining]< 0)
@@ -129,6 +134,7 @@ public class EnemyStateMachine : MonoBehaviour
                 nav_mesh_agent.velocity = Vector3.zero;
                 if (!projectile_handler.isActive())
                 {
+                    enemy.patience_slider.gameObject.SetActive(true);
                     enemy_animation.SetTrigger("StopWalking");
                     enemy_encounter.triggerCombat(enemy.player);
                     projectile_handler.initiate(enemy.player);
@@ -136,12 +142,14 @@ public class EnemyStateMachine : MonoBehaviour
                 }
                 if (state_timers[Timer.Patience_Bleed_Remaining]<=0)
                 {
-                    enemy.patience -= enemy.bleed_amount;
+                    enemy.SetPatience(enemy.patience -enemy.bleed_amount);
                     state_timers[Timer.Patience_Bleed_Remaining] = state_timers[Timer.Patience_Bleed_Max];
 
                 }
+                state_timers[Timer.Patience_Bleed_Remaining] -= Time.deltaTime;
                 break;
             case State.Dying:
+                enemy.patience_slider.gameObject.SetActive(false);
                 nav_mesh_agent.velocity = Vector3.zero;
                 var status = enemy_animation.GetCurrentAnimatorStateInfo(0);
                 var time = status.normalizedTime;
@@ -160,6 +168,12 @@ public class EnemyStateMachine : MonoBehaviour
         setState(State.Dying);
         enemy.audio_player.PlayOneShot(enemy.death_clip);
 
+    }
+
+    public void giveUp()
+    {
+        enemy_animation.SetTrigger("Idle");
+        setState(State.Idle);
     }
 
     private void nextWaypoint()
@@ -196,8 +210,8 @@ public class EnemyStateMachine : MonoBehaviour
         current_state = state;
     }
 
-    public void getState(State state)
+    public State getState()
     {
-        current_state = state;
+        return current_state;
     }
 }

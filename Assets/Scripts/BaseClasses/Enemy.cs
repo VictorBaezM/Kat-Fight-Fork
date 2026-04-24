@@ -3,7 +3,10 @@ using System;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
+using static EnemyStateMachine;
 using static UnityEngine.EventSystems.EventTrigger;
+using Slider = UnityEngine.UI.Slider;
 
 [RequireComponent(typeof(CapsuleCollider))]
 [RequireComponent(typeof(NavMeshAgent))]
@@ -24,14 +27,16 @@ public class Enemy : MonoBehaviour
     public AudioClip death_clip;
     public float max_life = 100;
     public AudioClip walk_clip;
-    public float patience = 100;
+    public float max_patience = 10;
     public bool show_raycast = true;
     public Slider slider;
+    public Slider patience_slider;
     public float speed = 10.0f;
     public float ray_vertical_adjust = 0.55f;
     public GameObject waypoints;
     [NonSerialized] public GameObject player;
     [NonSerialized] public float life;
+    [NonSerialized] public float patience;
     public int experienceReward = 10;
 
     private Rigidbody rigid_body;
@@ -57,7 +62,7 @@ public class Enemy : MonoBehaviour
         state_machine = GetComponent<EnemyStateMachine>();
         rigid_body = GetComponent<Rigidbody>();
         _uniqueId = BuildUniqueId();
-
+        patience_slider.gameObject.SetActive(false);
         if (GameManager.Instance != null && GameManager.Instance.IsEnemyDefeated(_uniqueId))
         {
             GameManager.Instance.NotifyDefeatedEnemySkipped();
@@ -70,6 +75,7 @@ public class Enemy : MonoBehaviour
             GameManager.Instance.RegisterEnemy(this);
 
         SetLife(max_life);
+        SetPatience(max_patience);
     }
 
 
@@ -80,13 +86,17 @@ public class Enemy : MonoBehaviour
         var current_state = state_machine.enemy_animation.GetCurrentAnimatorStateInfo(0);
         if (life <= 0 && !state_machine.is_dying)
         {
-            if (player != null) player.GetComponent<PlayerController>().ExitCombatState();
-            if (GameManager.Instance != null)
-                GameManager.Instance.UnregisterEnemy(this);
-            GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
-            state_machine.projectile_handler.terminate();
+            if(state_machine.getState() != State.Idle)
+            {
+                defeat();
+            }
             state_machine.Kill();
             return;
+        }
+        if (patience <= 0)
+        {
+            defeat();
+            state_machine.giveUp();
         }
         if (show_raycast == true)
         {
@@ -112,11 +122,6 @@ public class Enemy : MonoBehaviour
         state_machine.enabled = true;
     }
 
-    public void giveUp()
-    {
-        //TODO:Hookup logic to game ui
-    }
-
     private void OnTriggerEnter(Collider other)
     {
         var projectile = other.GetComponentInParent<Projectile>();
@@ -130,7 +135,14 @@ public class Enemy : MonoBehaviour
         }
     }
 
-
+    private void defeat()
+    {
+        if (player != null) player.GetComponent<PlayerController>().ExitCombatState();
+        if (GameManager.Instance != null)
+            GameManager.Instance.UnregisterEnemy(this);
+        GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
+        state_machine.projectile_handler.terminate();
+    }
 
     private void SetLife(float life)
     {
@@ -138,8 +150,10 @@ public class Enemy : MonoBehaviour
         if (life >= 0 && slider != null)
             slider.value = life / max_life * 100;
     }
-    public void setPatience(float patience)
+    public void SetPatience(float patience)
     {
         this.patience = patience;
+        if (patience >= 0 && patience_slider != null)
+            patience_slider.value = patience / max_patience * 100;
     }
 }
