@@ -39,7 +39,6 @@ public class ExitTutorial : MonoBehaviour, InterfaceInteractable
 
     public void Interact()
     {
-        Debug.Log("ExitTutorial: Interact called, loading Level1");
-        SceneManager.LoadScene("Scenes/Level1");
+        SceneManager.LoadScene("Scenes/Levels/Level1");
     }
 }

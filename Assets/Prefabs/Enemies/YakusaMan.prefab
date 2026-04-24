@@ -1353,9 +1353,10 @@ MonoBehaviour:
   death_clip: {fileID: 8300000, guid: ced8c8ea89689b248baa43bee23e02a1, type: 3}
   max_life: 500
   walk_clip: {fileID: 8300000, guid: aec151e64ac9b402bbb6799e7a9a67e9, type: 3}
-  patience: 100
+  max_patience: 50
   show_raycast: 1
   slider: {fileID: 5246142006285440625}
+  patience_slider: {fileID: 0}
   speed: 10
   ray_vertical_adjust: 0.55
   waypoints: {fileID: 4774446168972389782}

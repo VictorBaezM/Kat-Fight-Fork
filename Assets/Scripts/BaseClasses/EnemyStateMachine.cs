@@ -82,7 +82,8 @@ public class EnemyStateMachine : MonoBehaviour
                     enemy_animation.SetTrigger("StartWalking");
                     enemy.audio_player.loop = true;
                     enemy.audio_player.Play();
-                    enemy.patience_slider.gameObject.SetActive(false);
+                    if (enemy.patience_slider != null)
+                        enemy.patience_slider.gameObject.SetActive(false);
                     enemy.SetPatience(enemy.max_patience);
                 }
                 var direction_1 = Quaternion.Euler(0, 0, 0);
@@ -135,7 +136,8 @@ public class EnemyStateMachine : MonoBehaviour
                 nav_mesh_agent.velocity = Vector3.zero;
                 if (!projectile_handler.isActive())
                 {
-                    enemy.patience_slider.gameObject.SetActive(true);
+                    if (enemy.patience_slider != null)
+                        enemy.patience_slider.gameObject.SetActive(true);
                     enemy_animation.SetTrigger("StopWalking");
                     enemy_encounter.triggerCombat(enemy.player);
                     projectile_handler.initiate(enemy.player);
@@ -150,7 +152,8 @@ public class EnemyStateMachine : MonoBehaviour
                 state_timers[Timer.Patience_Bleed_Remaining] -= Time.deltaTime;
                 break;
             case State.Dying:
-                enemy.patience_slider.gameObject.SetActive(false);
+                if (enemy.patience_slider != null)
+                    enemy.patience_slider.gameObject.SetActive(false);
                 nav_mesh_agent.velocity = Vector3.zero;
                 var status = enemy_animation.GetCurrentAnimatorStateInfo(0);
                 var time = status.normalizedTime;
@@ -175,7 +178,8 @@ public class EnemyStateMachine : MonoBehaviour
     {
         enemy_animation.SetTrigger("Idle");
         setState(State.Idle);
-        enemy.patience_slider.gameObject.SetActive(false);
+        if (enemy.patience_slider != null)
+            enemy.patience_slider.gameObject.SetActive(false);
     }
 
     private void nextWaypoint()
