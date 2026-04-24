@@ -11,6 +11,9 @@ public class PlayerLevelManager : MonoBehaviour
     private int currentLevel;
     private int currentExperience;
 
+    public int CurrentLevel => currentLevel;
+    public int CurrentExperience => currentExperience;
+
     private void Awake()
     {
         currentLevel = startingLevel;
@@ -35,15 +38,22 @@ public class PlayerLevelManager : MonoBehaviour
 
     private void Start()
     {
+        if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore
+            && GameManager.Instance.IsLevelTransition)
+        {
+            currentLevel = GameManager.Instance.SavedPlayerLevel;
+            currentExperience = GameManager.Instance.SavedPlayerExperience;
+        }
+
         GameManager.Instance.playerEvents.PlayerLevelChange(currentLevel);
         GameManager.Instance.playerEvents.PlayerExperienceChange(currentExperience);
     }
 
-    private void ExperienceGained(int experience) 
+    private void ExperienceGained(int experience)
     {
         currentExperience += experience;
         // check if we're ready to level up
-        while (currentExperience >= GlobalConstants.experienceToLevelUp) 
+        while (currentExperience >= GlobalConstants.experienceToLevelUp)
         {
             currentExperience -= GlobalConstants.experienceToLevelUp;
             currentLevel++;

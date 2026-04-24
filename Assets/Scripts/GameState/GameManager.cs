@@ -66,10 +66,22 @@ public class GameManager : MonoBehaviour
     public bool IsInsideBuilding => _isInsideBuilding;
     public bool HasStateToRestore { get; private set; }
 
+    // ---- Level transition state ----
+    private int _savedPlayerLevel;
+    private int _savedPlayerExperience;
+    private bool _isLevelTransition;
+
+    public int SavedPlayerLevel => _savedPlayerLevel;
+    public int SavedPlayerExperience => _savedPlayerExperience;
+    public bool IsLevelTransition => _isLevelTransition;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
         {
+            Instance.nextLevel = nextLevel;
+            Instance.bossPrefab = bossPrefab;
+            Instance.patienceSlider = patienceSlider;
             Destroy(gameObject);
             return;
         }
@@ -81,6 +93,9 @@ public class GameManager : MonoBehaviour
         playerEvents = new PlayerEvents();
         miscEvents = new MiscEvents();
         questEvents = new QuestEvents();
+
+        playerEvents.onPlayerLevelChange += level => _savedPlayerLevel = level;
+        playerEvents.onPlayerExperienceChange += xp => _savedPlayerExperience = xp;
 
         DontDestroyOnLoad(gameObject);
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -159,12 +174,35 @@ public class GameManager : MonoBehaviour
 
         CurrentState = State.Victory;
 
-        if (nextLevel != null)
+        if (!string.IsNullOrEmpty(nextLevel))
         {
-            SceneManager.LoadSceneAsync(nextLevel);
+            SaveStateForLevelTransition();
+            Time.timeScale = 0f;
+            StartCoroutine(LoadNextLevelAfterDelay(1.5f));
         }
-        // Small delay so the death animation can play
-        Invoke(nameof(ShowVictoryUI), 1.5f);
+        else
+        {
+            // Final level: show victory screen after animation delay
+            Invoke(nameof(ShowVictoryUI), 1.5f);
+        }
+    }
+
+    private IEnumerator LoadNextLevelAfterDelay(float delay)
+    {
+        string targetLevel = nextLevel;
+        yield return new WaitForSecondsRealtime(delay);
+
+        CurrentState = State.Playing;
+        _defeatedEnemyIds.Clear();
+        _activeEnemies.Clear();
+        _totalEnemies = 0;
+        _totalEnemiesLocked = false;
+        _sceneDefeatedCount = 0;
+        _bossSpawned = false;
+        nextLevel = null;
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(targetLevel);
     }
 
     public void TriggerGameOver()
@@ -258,6 +296,7 @@ public class GameManager : MonoBehaviour
     public void ClearTransitionState()
     {
         HasStateToRestore = false;
+        _isLevelTransition = false;
     }
 
     private void ResetState()
@@ -270,6 +309,20 @@ public class GameManager : MonoBehaviour
         _sceneDefeatedCount = 0;
         _bossSpawned = false;
         _isInsideBuilding = false;
+        _isLevelTransition = false;
         HasStateToRestore = false;
+        _savedPlayerLevel = 0;
+        _savedPlayerExperience = 0;
+        nextLevel = null;
+    }
+
+    public void SaveStateForLevelTransition()
+    {
+        var player = FindFirstObjectByType<Player.PlayerController>();
+        if (player != null) _savedPlayerHealth = player.Health;
+
+        _isLevelTransition = true;
+        _isInsideBuilding = false;
+        HasStateToRestore = true;
     }
 }

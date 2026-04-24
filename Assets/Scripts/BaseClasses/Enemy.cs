@@ -72,7 +72,8 @@ public class Enemy : MonoBehaviour
         rigid_body = GetComponent<Rigidbody>();
         _uniqueId = BuildUniqueId();
         patience_slider = GameManager.Instance.patienceSlider;
-        patience_slider.gameObject.SetActive(false);
+        if (patience_slider != null)
+            patience_slider.gameObject.SetActive(false);
         if (GameManager.Instance != null && GameManager.Instance.IsEnemyDefeated(_uniqueId))
         {
             GameManager.Instance.NotifyDefeatedEnemySkipped();
@@ -170,6 +171,8 @@ public class Enemy : MonoBehaviour
     {
         this.patience = patience;
         if (patience >= 0 && patience_slider != null)
+        {
             patience_slider.value = patience / max_patience * 100;
+        }
     }
 }
