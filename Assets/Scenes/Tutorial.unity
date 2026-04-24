@@ -8406,6 +8406,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PauseCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 5080839940042549335, guid: e0f1826cd288f4870aa4c064bfd87925, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5617776083751300891, guid: e0f1826cd288f4870aa4c064bfd87925, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
