@@ -8564,7 +8564,24 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 348731843}
-    m_RemovedComponents: []
+    - target: {fileID: 8519958013025365771, guid: 9d520b25d38354f8eb0a161025da47eb, type: 3}
+      propertyPath: gameManager
+      value: 
+      objectReference: {fileID: 348731843}
+    - target: {fileID: 8681800972197123357, guid: 9d520b25d38354f8eb0a161025da47eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8681800972197123357, guid: 9d520b25d38354f8eb0a161025da47eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnQuitClicked
+      objectReference: {fileID: 0}
+    - target: {fileID: 8681800972197123357, guid: 9d520b25d38354f8eb0a161025da47eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VictoryUI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 7023895332519421565, guid: 9d520b25d38354f8eb0a161025da47eb, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

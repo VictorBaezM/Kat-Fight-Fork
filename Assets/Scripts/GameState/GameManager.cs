@@ -18,10 +18,13 @@ public class GameManager : MonoBehaviour
 
     public string nextLevel;
     public GameObject bossPrefab;
-    private GameObject _bossEnemy;
-    [Header("UI References")] [SerializeField]
+
+    private bool _bossSpawned;
+
+    [Header("UI References")]
     private GameObject victoryUI;
-    [SerializeField] private GameObject gameOverUI;
+    private GameObject gameOverUI;
+
     private readonly List<Enemy> _activeEnemies = new();
     private readonly HashSet<string> _defeatedEnemyIds = new();
     
@@ -79,7 +82,7 @@ public class GameManager : MonoBehaviour
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        if (Instance != this) Instance = null;
+        if (Instance == this) Instance = null;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -120,10 +123,13 @@ public class GameManager : MonoBehaviour
 
         if (_activeEnemies.Count == 0 && CurrentState == State.Playing)
         {
-            if (_bossEnemy == null)
+            if (!_bossSpawned)
             {
                 if (bossPrefab != null)
-                    _bossEnemy = Instantiate(bossPrefab).transform.GetChild(0).gameObject;
+                {
+                    _bossSpawned = true;
+                    Instantiate(bossPrefab);
+                }
             }
             else
             {
@@ -136,6 +142,9 @@ public class GameManager : MonoBehaviour
     {
         return _activeEnemies.Count;
     }
+
+    public void RegisterGameOverUI(GameObject ui) => gameOverUI = ui;
+    public void RegisterVictoryUI(GameObject ui) => victoryUI = ui;
 
     public void TriggerVictory()
     {
@@ -177,6 +186,10 @@ public class GameManager : MonoBehaviour
 
     private void FreezeAndUnlockCursor()
     {
+        // Stop all looping audio (e.g. enemy walk sounds) before freezing time
+        foreach (var source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+            source.Stop();
+
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -184,12 +197,14 @@ public class GameManager : MonoBehaviour
 
     public void RetryLevel()
     {
+        ResetState();
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void QuitToMainMenu()
     {
+        ResetState();
         Time.timeScale = 1f;
         SceneManager.LoadScene("Scenes/MainMenu");
     }
@@ -200,6 +215,14 @@ public class GameManager : MonoBehaviour
         _totalEnemies = _activeEnemies.Count + _sceneDefeatedCount;
         _totalEnemiesLocked = true;
         OnEnemyCountChanged?.Invoke(_sceneDefeatedCount, _totalEnemies);
+
+        // If all enemies were already defeated and the boss was previously spawned
+        // (e.g. returning from a building), re-spawn the boss
+        if (_activeEnemies.Count == 0 && _bossSpawned && bossPrefab != null
+            && CurrentState == State.Playing)
+        {
+            Instantiate(bossPrefab);
+        }
     }
 
     public void SaveStateForTransition(bool enteringBuilding)
@@ -227,6 +250,19 @@ public class GameManager : MonoBehaviour
 
     public void ClearTransitionState()
     {
+        HasStateToRestore = false;
+    }
+
+    private void ResetState()
+    {
+        CurrentState = State.Playing;
+        _defeatedEnemyIds.Clear();
+        _activeEnemies.Clear();
+        _totalEnemies = 0;
+        _totalEnemiesLocked = false;
+        _sceneDefeatedCount = 0;
+        _bossSpawned = false;
+        _isInsideBuilding = false;
         HasStateToRestore = false;
     }
 }
