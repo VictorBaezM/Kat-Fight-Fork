@@ -926,8 +926,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 240430858}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.21169339, y: 0.15073909, z: -0.033065274, w: 0.9650753}
-  m_LocalPosition: {x: 2.5755632, y: 3.8002002, z: -1.9027066}
+  m_LocalRotation: {x: 0.23156184, y: 0.15002468, z: -0.036168598, w: 0.96050173}
+  m_LocalPosition: {x: -2.0144367, y: 4.2210283, z: -5.932707}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1938,6 +1938,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: tracks.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: 'tracks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 7a763d3fc70eecb3baf094365b440bf7, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3543,7 +3551,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee1d37a97156448bb2e2e39a849805c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  exteriorScenePath: Scenes/Level1
+  gameStateHandler: {fileID: 11400000, guid: 483dcc945158f456baedf04074134da4, type: 2}
   promptCanvas: {fileID: 363669431}
   doorSound: {fileID: 8300000, guid: 30b9bd549322e4e13a45f2133f94731d, type: 3}
   soundDelay: 0.5

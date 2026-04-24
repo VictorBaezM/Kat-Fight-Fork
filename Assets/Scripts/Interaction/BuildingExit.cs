@@ -1,12 +1,12 @@
 using System.Collections;
+using GameState;
 using Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class BuildingExit : MonoBehaviour, InterfaceInteractable
 {
-    [SerializeField] private string exteriorScenePath;
-
+    [SerializeField] private GameStateHandler gameStateHandler;
     [SerializeField] private GameObject promptCanvas;
 
     [Header("Audio")]
@@ -57,8 +57,6 @@ public class BuildingExit : MonoBehaviour, InterfaceInteractable
 
     public void Interact()
     {
-        if (string.IsNullOrEmpty(exteriorScenePath)) return;
-
         if (_player != null)
         {
             _player.ClearInteractable();
@@ -72,17 +70,22 @@ public class BuildingExit : MonoBehaviour, InterfaceInteractable
         if (doorSound != null && _audioSource != null)
         {
             _audioSource.PlayOneShot(doorSound);
-            StartCoroutine(LoadSceneAfterDelay(soundDelay));
+            StartCoroutine(LoadSceneAfterDelay());
         }
         else
         {
-            SceneManager.LoadScene(exteriorScenePath);
+          LoadExitScene(); 
         }
     }
 
-    private IEnumerator LoadSceneAfterDelay(float delay)
+    private void LoadExitScene()
     {
-        yield return new WaitForSeconds(delay);
-        SceneManager.LoadScene(exteriorScenePath);
+        SceneManager.LoadScene(gameStateHandler.ReturnSceneIndex);
+    }
+
+    private IEnumerator LoadSceneAfterDelay()
+    {
+        yield return new WaitUntil(() => !_audioSource.isPlaying);
+        LoadExitScene();
     }
 }

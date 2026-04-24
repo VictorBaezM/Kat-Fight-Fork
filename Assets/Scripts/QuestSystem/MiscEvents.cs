@@ -12,4 +12,11 @@ public class MiscEvents
             onCatnipCollected();
         }
     }
+
+    public event Action<string> onItemPickedUp;
+
+    public void PickedUpItem(string name)
+    {
+        onItemPickedUp?.Invoke(name);
+    }
 }

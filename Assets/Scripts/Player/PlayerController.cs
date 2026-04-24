@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Threading;
+using Dances;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +14,7 @@ namespace Player
     [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(AudioSource))]
+    [RequireComponent(typeof(ParticleSystem))]
     public class PlayerController : MonoBehaviour
     {
         private const float RotationSpeed = 100f;
@@ -35,22 +38,24 @@ namespace Player
         [SerializeField] private GameObject playerCamera;
         [SerializeField] private GameObject fightCamera;
         [SerializeField] private bool danceForever;
-        [SerializeField] private float attackDebounceTime = 2f;
+        [SerializeField] private float attackDebounceTime = 1f;
+        [SerializeField] private DanceLibrary danceLibrary;
 
-
-        private Vector3 _airVelocity;
-        private float _attackTimeout;
-
-        [Header("Components")] private Animator _animator;
+        
+        [Header("Components")] 
+        private Animator _animator;
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
         private CharacterController _characterController;
+        private ParticleSystem _dustParticles;
+
+        private AnimatorOverrideController _animatorOverrideController;
 
         // Whatever the player is standing next to
         private InterfaceInteractable _currentInteractable;
         private CinemachineFollow _cinemachineFollow;
 
-        private bool _dead => Health <= 0;
+        private bool Dead => Health <= 0;
         private GameObject _activeEnemy = null;
         private bool _grounded;
         private bool _jumping;
@@ -59,8 +64,13 @@ namespace Player
         private CinemachineCamera _playerCamera;
         private CinemachineCamera _fightCamera;
         private Vector3 _playerVelocity = Vector3.zero;
-
         private Vector2 _smoothedMotion;
+        private Vector3 _airVelocity;
+        private float _attackTimeout;
+        
+        // Level and experience;
+        private int _experience;
+        private int _level;
 
 
         private BackgroundMusicController.BeatAccuracyMultiplier _danceLevel;
@@ -118,11 +128,15 @@ namespace Player
         private void Awake()
         {
             _animator = GetComponent<Animator>();
+            _animatorOverrideController = new AnimatorOverrideController(_animator.runtimeAnimatorController);
+            _animator.runtimeAnimatorController = _animatorOverrideController;
             _characterController = GetComponent<CharacterController>();
             _backgroundMusicController = musicController.GetComponent<BackgroundMusicController>();
             _audioSource = GetComponent<AudioSource>();
             _playerCamera = playerCamera.GetComponent<CinemachineCamera>();
             _fightCamera = fightCamera.GetComponent<CinemachineCamera>();
+            _dustParticles = GetComponent<ParticleSystem>();
+            danceLibrary.Changed += RebindDanceSlots;
 
             if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore)
             {
@@ -137,9 +151,50 @@ namespace Player
                         transform.rotation = Quaternion.LookRotation(-facing);
                     _characterController.enabled = true;
                 }
-
                 StartCoroutine(ClearTransitionStateNextFrame());
             }
+        }
+
+        public void RebindDanceSlots()
+        {
+            var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+            _animatorOverrideController.GetOverrides(overrides);
+            
+            for (int i = 0; i < overrides.Count; i++)
+            {
+                var key = overrides[i].Key;
+                AnimationClip newClip = key.name switch
+                {
+                    "DanceOk"      => danceLibrary.GetEquipped(Dance.DanceLevel.Ok)?.clip,
+                    "DanceGood"    => danceLibrary.GetEquipped(Dance.DanceLevel.Good)?.clip,
+                    "DancePerfect" => danceLibrary.GetEquipped(Dance.DanceLevel.Perfect)?.clip,
+                    _ => overrides[i].Value
+                };
+                if (newClip != null)
+                    overrides[i] = new KeyValuePair<AnimationClip, AnimationClip>(key, newClip);
+            }
+
+            _animatorOverrideController.ApplyOverrides(overrides);
+        }
+        
+        private void OnEnable()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.playerEvents.onPlayerExperienceChange += OnExperienceChanged;
+                GameManager.Instance.playerEvents.onPlayerLevelChange += OnPlayerLevelChanged;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.playerEvents.onPlayerExperienceChange -= OnExperienceChanged;
+                GameManager.Instance.playerEvents.onPlayerLevelChange -= OnPlayerLevelChanged;
+            }
+
+            danceLibrary.Changed -= RebindDanceSlots;
         }
 
 
@@ -205,6 +260,7 @@ namespace Player
                 finalMove *= playerSpeed;
                 _animator.SetFloat(Velx, _move.x);
                 _animator.SetFloat(Vely, _move.y);
+                KickUpDust();
                 PlayFootStep();
             }
             else if (!_grounded)
@@ -231,7 +287,7 @@ namespace Player
             _animator.SetBool(Falling, isFalling);
             _animator.SetBool(Jumping, _jumping);
             _jumping = false;
-        }
+        } 
 
 
         private void OnAnimatorMove()
@@ -256,15 +312,21 @@ namespace Player
         }
 
 
-        private void Dance(int level)
+        private void StartDance(Dance.DanceLevel level)
         {
-            _animator.SetTrigger(DanceTrigger);
-            _animator.SetInteger(DanceLevelAnimation, level);
+            string state = level switch
+            {
+                Dance.DanceLevel.Good    => "DanceGood",
+                Dance.DanceLevel.Ok      => "DanceOk",
+                Dance.DanceLevel.Perfect => "DancePerfect",
+                _ => null
+            };
+            if (state != null) _animator.Play(state, 0, 0f);
         }
 
         private void OnMove(InputValue value)
         {
-            if (_grounded && !_dead &&
+            if (_grounded && !Dead &&
                 currentState != PlayerState.Interacting) // we can't move through the air like we can on ground
             {
                 if (Dancing)
@@ -273,6 +335,7 @@ namespace Player
                     _attackTimeout = 0.5f;
                 }
 
+               
                 _move = value.Get<Vector2>();
             }
             else
@@ -283,13 +346,13 @@ namespace Player
 
         private void OnLook(InputValue value)
         {
-            if (!Dancing && _grounded && !_dead && currentState != PlayerState.Interacting)
+            if (!Dancing && _grounded && !Dead && currentState != PlayerState.Interacting)
                 _look = value.Get<Vector2>();
         }
 
         public void OnJump(InputValue value)
         {
-            if (_dead || (!_grounded && currentState != PlayerState.Interacting)) return;
+            if (Dead || (!_grounded && currentState != PlayerState.Interacting)) return;
 
             _jumping = value.isPressed;
         }
@@ -297,6 +360,14 @@ namespace Player
         private void PlayFootStep()
         {
             if (!_audioSource.isPlaying && _audioSource.resource != footstep) _audioSource.PlayOneShot(footstep, 0.5f);
+        }
+
+        private void KickUpDust()
+        {
+            if (!_dustParticles.isPlaying)
+            {
+                _dustParticles.Play();
+            }
         }
 
         private void PlayDeathSound()
@@ -334,7 +405,7 @@ namespace Player
             // Debounce
             if (Time.time < _attackTimeout) return;
 
-            if (_dead) return;
+            if (Dead) return;
 
             if (!value.isPressed ||
                 _backgroundMusicController.onBeat ==
@@ -345,18 +416,14 @@ namespace Player
             var onBeat = _backgroundMusicController.onBeat;
             var level = onBeat switch
             {
-                BackgroundMusicController.BeatAccuracyMultiplier.Bad => 0,
-                BackgroundMusicController.BeatAccuracyMultiplier.Good => 1,
-                BackgroundMusicController.BeatAccuracyMultiplier.Okay => 2,
-                BackgroundMusicController.BeatAccuracyMultiplier.Perfect => 3,
+                BackgroundMusicController.BeatAccuracyMultiplier.Good => Dance.DanceLevel.Good,
+                BackgroundMusicController.BeatAccuracyMultiplier.Okay => Dance.DanceLevel.Ok,
+                BackgroundMusicController.BeatAccuracyMultiplier.Perfect => Dance.DanceLevel.Perfect,
                 _ => throw new ArgumentOutOfRangeException()
             };
-            if (onBeat != BackgroundMusicController.BeatAccuracyMultiplier.Bad)
-            {
-                _backgroundMusicController.RegisterHit();
-                _danceLevel = onBeat;
-                Dance(level);
-            }
+            _backgroundMusicController.RegisterHit();
+            _danceLevel = onBeat;
+            StartDance(level);
 
             // Debounce
             _attackTimeout = Time.time + attackDebounceTime;
@@ -364,23 +431,18 @@ namespace Player
 
         public void OnInteract(InputValue value)
         {
-            if (value.isPressed && _currentInteractable != null && !_dead && currentState != PlayerState.Fighting)
-            {
+            if (value.isPressed && _currentInteractable != null && !Dead && currentState != PlayerState.Fighting)
                 _currentInteractable.Interact();
-            }
         }
 
         public void OnToggleQuestLog(InputValue value)
         {
-            if (value.isPressed && !_dead && currentState != PlayerState.Fighting)
-            {
-                OnQuestLogToggled?.Invoke();
-            }
+            if (value.isPressed && !Dead && currentState != PlayerState.Fighting) OnQuestLogToggled?.Invoke();
         }
 
         public void Heal(int amount)
         {
-            if (_dead || amount <= 0) return;
+            if (Dead || amount <= 0) return;
             Health += amount;
         }
 
@@ -397,7 +459,7 @@ namespace Player
 
         private void TakeOnDamage(int damage = 10)
         {
-            if (_dead) return;
+            if (Dead) return;
             _move = Vector2.zero;
 
             Health -= damage;
@@ -406,6 +468,10 @@ namespace Player
 
             if (Health <= 0) Kill();
         }
+
+        private void OnExperienceChanged(int experience) => _experience = experience;
+        private void OnPlayerLevelChanged(int level) => _level = level;
+
 
         public void OnTriggerEnter(Collider hit)
         {

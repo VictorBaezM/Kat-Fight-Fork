@@ -3317,6 +3317,18 @@ PrefabInstance:
       propertyPath: feedbackPanel
       value: 
       objectReference: {fileID: 562960297}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: tracks.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: 'tracks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: b45b2ae9eceeb42fe8a246a16e83866a, type: 3}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: 'tracks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 1c1566805bff24a36b6bbace10913446, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6126,7 +6138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee1d37a97156448bb2e2e39a849805c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  exteriorScenePath: Scenes/Level1
+  gameStateHandler: {fileID: 11400000, guid: 483dcc945158f456baedf04074134da4, type: 2}
   promptCanvas: {fileID: 957738546}
   doorSound: {fileID: 8300000, guid: 30b9bd549322e4e13a45f2133f94731d, type: 3}
   soundDelay: 0.5
