@@ -111,6 +111,7 @@ public class EnemyStateMachine : MonoBehaviour
             case State.Idle:
                 break;
             case State.Pursuing:
+                enemy.SetPatience(enemy.max_patience);
                 if (state_timers[Timer.Pursue_Remaining]< 0)
                 {
                     setState(State.Patroling);
@@ -174,6 +175,7 @@ public class EnemyStateMachine : MonoBehaviour
     {
         enemy_animation.SetTrigger("Idle");
         setState(State.Idle);
+        enemy.patience_slider.gameObject.SetActive(false);
     }
 
     private void nextWaypoint()

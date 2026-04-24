@@ -62,6 +62,7 @@ public class Enemy : MonoBehaviour
         state_machine = GetComponent<EnemyStateMachine>();
         rigid_body = GetComponent<Rigidbody>();
         _uniqueId = BuildUniqueId();
+        patience_slider = GameManager.Instance.patienceSlider;
         patience_slider.gameObject.SetActive(false);
         if (GameManager.Instance != null && GameManager.Instance.IsEnemyDefeated(_uniqueId))
         {
@@ -93,7 +94,7 @@ public class Enemy : MonoBehaviour
             state_machine.Kill();
             return;
         }
-        if (patience <= 0)
+        if (state_machine.getState() != State.Idle && patience <= 0)
         {
             defeat();
             state_machine.giveUp();

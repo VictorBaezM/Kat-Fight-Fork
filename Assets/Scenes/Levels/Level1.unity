@@ -4382,10 +4382,6 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1554279079458770551, guid: cef8a9be72043f34bb0708f8c7172d0f, type: 3}
-      propertyPath: patience_slider
-      value: 
-      objectReference: {fileID: 253070686}
     - target: {fileID: 3429990916936770413, guid: cef8a9be72043f34bb0708f8c7172d0f, type: 3}
       propertyPath: combatZone
       value: 
@@ -5348,10 +5344,6 @@ PrefabInstance:
       propertyPath: combatZone
       value: 
       objectReference: {fileID: 1311871100}
-    - target: {fileID: 1890752011393931126, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
-      propertyPath: patience_slider
-      value: 
-      objectReference: {fileID: 253070686}
     - target: {fileID: 2865171442348667871, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: combatZone
       value: 
@@ -7660,10 +7652,6 @@ PrefabInstance:
       propertyPath: max_patience
       value: 10
       objectReference: {fileID: 0}
-    - target: {fileID: 8694564347278262779, guid: b648a93e6358aaa42a0772720dec963c, type: 3}
-      propertyPath: patience_slider
-      value: 
-      objectReference: {fileID: 253070686}
     - target: {fileID: 8905986407668948630, guid: b648a93e6358aaa42a0772720dec963c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 72.8
@@ -8793,6 +8781,10 @@ PrefabInstance:
       propertyPath: gameOverUI
       value: 
       objectReference: {fileID: 2071307033}
+    - target: {fileID: 5593439490639218885, guid: f3c108056ff12452189689cb3fde9bc8, type: 3}
+      propertyPath: patienceSlider
+      value: 
+      objectReference: {fileID: 253070686}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
