@@ -1,4 +1,3 @@
-using System;
 using Dances;
 using GameState;
 using Player;
@@ -30,8 +29,9 @@ namespace UI
 
         public void OnBackClicked()
         {
-            SceneManager.LoadScene(gameStateHandler.ReturnSceneIndex, LoadSceneMode.Single);
             Time.timeScale = 1f;
+            AudioListener.pause = false;
+            SceneManager.LoadScene(gameStateHandler.ReturnSceneIndex, LoadSceneMode.Single);
         }
     }
     

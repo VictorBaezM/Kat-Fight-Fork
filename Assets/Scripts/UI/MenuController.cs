@@ -27,16 +27,18 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Scenes/Tutorial");
         Time.timeScale = 1f;
+        AudioListener.pause = false;
+        SceneManager.LoadScene("Scenes/Tutorial");
     }
 
     public void OpenDances()
     {
         gameStateHandler.ReturnSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        
-        SceneManager.LoadScene("Scenes/DanceEquipMenu", LoadSceneMode.Single);
+
         Time.timeScale = 1f;
+        AudioListener.pause = false;
+        SceneManager.LoadScene("Scenes/DanceEquipMenu", LoadSceneMode.Single);
     }
 
     public void OpenSettings()
@@ -88,6 +90,7 @@ public class MainMenuController : MonoBehaviour
     {
         // TODO: Eventually add a pause here so the player doesn't get blindsided
         Time.timeScale = 1f;
+        AudioListener.pause = false;
         pauseMenuCanvasGroup.interactable = false;
         pauseMenuCanvasGroup.blocksRaycasts = false;
         pauseMenuCanvasGroup.alpha = 0f;
@@ -95,8 +98,9 @@ public class MainMenuController : MonoBehaviour
 
     public void QuitToTitle()
     {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
         SceneManager.LoadScene("Scenes/MainMenu");
-        Time.timeScale = 0f;
     }
 
     public void QuitGame()

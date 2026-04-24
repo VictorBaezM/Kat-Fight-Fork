@@ -110,6 +110,11 @@ public class GameManager : MonoBehaviour
     {
         _activeEnemies.Clear();
         _sceneDefeatedCount = 0;
+        
+        // Clear scene-local event subscribers to prevent leaks from
+        // any subscriber that forgot to unsubscribe in OnDisable.
+        OnEnemyCountChanged = null;
+        OnAllEnemiesDefeated = null;
 
         if (!_isInsideBuilding)
         {
