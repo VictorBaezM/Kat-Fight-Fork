@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DefaultOk
   m_EditorClassIdentifier: 
   id: defaultOk
-  displayName: Step Hip Hop
+  displayName: Billie Jean
   level: 2
   clip: {fileID: -800029577823953589, guid: 9f24481eba78b9543b563b494a2779b8, type: 3}
   unlockByDefault: 1

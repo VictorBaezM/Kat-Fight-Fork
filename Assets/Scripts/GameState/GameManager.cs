@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using Dances;
 
 public class GameManager : MonoBehaviour
 {
@@ -22,6 +23,7 @@ public class GameManager : MonoBehaviour
     [Header("UI References")] [SerializeField]
     private GameObject victoryUI;
     [SerializeField] private GameObject gameOverUI;
+    [SerializeField] private DanceLibrary danceLibrary;
     private readonly List<Enemy> _activeEnemies = new();
     private readonly HashSet<string> _defeatedEnemyIds = new();
     
@@ -65,8 +67,10 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+        
 
         Instance = this;
+        danceLibrary.Initialize(0);
 
         playerEvents = new PlayerEvents();
         miscEvents = new MiscEvents();
