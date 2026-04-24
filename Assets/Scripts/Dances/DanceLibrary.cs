@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Dances
@@ -29,6 +30,22 @@ namespace Dances
         public void SetPlayerLevel(int level)
         {
             PlayerLevel = level;
+        }
+
+        private void OnEnable()
+        {
+            if (GameManager.Instance)
+            {
+                GameManager.Instance.playerEvents.onPlayerLevelChange += SetPlayerLevel;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (GameManager.Instance)
+            {
+                GameManager.Instance.playerEvents.onPlayerLevelChange -= SetPlayerLevel;
+            }
         }
 
         public Dance GetEquipped(Dance.DanceLevel slot)
