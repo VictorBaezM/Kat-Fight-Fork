@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Dances;
 using Unity.Cinemachine;
+using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -41,6 +42,7 @@ namespace Player
         [SerializeField] private float attackDebounceTime = 1f;
         [SerializeField] private DanceLibrary danceLibrary;
         [SerializeField] private bool ignoreMovement;
+        [SerializeField] private AnimatorController animatorController;
 
         
         [Header("Components")] 
@@ -128,8 +130,8 @@ namespace Player
 
         private void Awake()
         {
+            _animatorOverrideController = new AnimatorOverrideController(animatorController);
             _animator = GetComponent<Animator>();
-            _animatorOverrideController = new AnimatorOverrideController(_animator.runtimeAnimatorController);
             _animator.runtimeAnimatorController = _animatorOverrideController;
             _characterController = GetComponent<CharacterController>();
             _backgroundMusicController = musicController.GetComponent<BackgroundMusicController>();
@@ -164,7 +166,7 @@ namespace Player
             for (int i = 0; i < overrides.Count; i++)
             {
                 var key = overrides[i].Key;
-                AnimationClip newClip = key.name switch
+                var newClip = key.name switch
                 {
                     "DanceOk"      => danceLibrary.GetEquipped(Dance.DanceLevel.Ok)?.clip,
                     "DanceGood"    => danceLibrary.GetEquipped(Dance.DanceLevel.Good)?.clip,
@@ -348,6 +350,7 @@ namespace Player
 
         private void OnLook(InputValue value)
         {
+            if (ignoreMovement) return;
             if (!Dancing && _grounded && !Dead && currentState != PlayerState.Interacting)
                 _look = value.Get<Vector2>();
         }

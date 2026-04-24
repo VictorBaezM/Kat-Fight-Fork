@@ -16,5 +16,5 @@ MonoBehaviour:
   displayName: Space Micheal
   level: 3
   clip: {fileID: 6399688618412404248, guid: 0da7e29cc6d205f47b0780031dbacb40, type: 3}
-  unlockByDefault: 0
-  unlockedAtLevel: 100
+  unlockByDefault: 1
+  unlockedAtLevel: 0
