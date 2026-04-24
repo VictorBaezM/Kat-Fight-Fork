@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
@@ -7,6 +8,10 @@ public class MainMenuController : MonoBehaviour
     public GameObject settingsPanel;
     public GameObject creditsPanel;
 
+    [Header("Gamepad Navigation - First Selected Buttons")]
+    public GameObject mainMenuFirstSelected;
+    public GameObject creditsFirstSelected;
+
     private CanvasGroup pauseMenuCanvasGroup;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -14,6 +19,7 @@ public class MainMenuController : MonoBehaviour
     {
         pauseMenuCanvasGroup = transform.parent.gameObject.GetComponent<CanvasGroup>();
         mainMenuPanel = transform.gameObject;
+        SelectUIElement(mainMenuFirstSelected);
     }
 
     // Update is called once per frame
@@ -33,6 +39,7 @@ public class MainMenuController : MonoBehaviour
         {
             mainMenuPanel.SetActive(false);
             settingsPanel.SetActive(true);
+            SelectUIElement(mainMenuFirstSelected);
         }
     }
 
@@ -42,6 +49,7 @@ public class MainMenuController : MonoBehaviour
         {
             mainMenuPanel.SetActive(true);
             settingsPanel.SetActive(false);
+            SelectUIElement(mainMenuFirstSelected);
         }
     }
 
@@ -51,6 +59,7 @@ public class MainMenuController : MonoBehaviour
         {
             mainMenuPanel.SetActive(false);
             creditsPanel.SetActive(true);
+            SelectUIElement(creditsFirstSelected);
         }
     }
 
@@ -60,6 +69,7 @@ public class MainMenuController : MonoBehaviour
         {
             mainMenuPanel.SetActive(true);
             creditsPanel.SetActive(false);
+            SelectUIElement(mainMenuFirstSelected);
         }
     }
 
@@ -90,5 +100,12 @@ public class MainMenuController : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    private void SelectUIElement(GameObject element)
+    {
+        if (element == null || EventSystem.current == null) return;
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(element);
     }
 }
