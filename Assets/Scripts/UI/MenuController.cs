@@ -22,14 +22,15 @@ public class MainMenuController : MonoBehaviour
         SelectUIElement(mainMenuFirstSelected);
     }
 
-    // Update is called once per frame
-    private void Update()
-    {
-    }
-
     public void StartGame()
     {
         SceneManager.LoadScene("Scenes/Tutorial");
+        Time.timeScale = 1f;
+    }
+
+    public void OpenDances()
+    {
+        SceneManager.LoadScene("Scenes/DanceEquipMenu");
         Time.timeScale = 1f;
     }
 

@@ -15,6 +15,6 @@ MonoBehaviour:
   id: defaultPerfect
   displayName: Beat It!
   level: 3
-  clip: {fileID: -2741742848476625729, guid: 52515d9de1869db49b44de9bf5462b34, type: 3}
+  clip: {fileID: 69728905833815723, guid: eecca8a37273d1e45920f240c4c031a6, type: 3}
   unlockByDefault: 1
   unlockedAtLevel: 0

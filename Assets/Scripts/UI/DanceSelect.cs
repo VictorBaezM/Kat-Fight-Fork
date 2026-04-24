@@ -2,6 +2,7 @@ using Dances;
 using Player;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace UI
@@ -14,6 +15,7 @@ namespace UI
         [SerializeField] private TextMeshProUGUI playerLevel;
         [SerializeField] private Image indicatorColor;
         [SerializeField] private DanceLibrary danceLibrary;
+        [SerializeField] private TextMeshProUGUI danceDuration;
 
 
         private Dance _dance;
@@ -38,7 +40,15 @@ namespace UI
                 Dance.DanceLevel.Perfect => Color.green,
                 _ => Color.clear
             };
-            playerLevel.text = "Player Level " + _dance.unlockedAtLevel;
+            if (_dance.unlockedAtLevel > 0)
+            {
+                playerLevel.text = $"Player Level  {_dance.unlockedAtLevel} needed";
+            }
+            else
+            {
+                playerLevel.gameObject.SetActive(false);
+            }
+            danceDuration.text = $"{_dance.Duration:F} seconds";
         }
 
         public void OnClick()
@@ -47,12 +57,12 @@ namespace UI
             danceLibrary.Equip(_dance);
             _playerController.StartDance(_dance.level);
         }
-
+        
         private void Update()
         {
             if (_dance)
             {
-                equippedIndicator.SetActive(danceLibrary.GetEquipped(_dance.level) == _dance);
+                equippedIndicator.SetActive(danceLibrary.GetEquipped(_dance.level).id == _dance.id);
             }
         }
     }

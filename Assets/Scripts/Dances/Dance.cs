@@ -17,6 +17,7 @@ namespace Dances
         public string id;
         public string displayName;
         public DanceLevel level = DanceLevel.Ok;
+        public float Duration => clip.length;
 
         [Header("Preview")]
         public AnimationClip clip;

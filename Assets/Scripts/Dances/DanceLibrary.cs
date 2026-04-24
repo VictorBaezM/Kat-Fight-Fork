@@ -65,11 +65,11 @@ namespace Dances
             Changed?.Invoke();
         }
 
-        public void Unequip(Dance.DanceLevel slot)
-        {
-            if (_equipdDances.Remove(slot)) Changed?.Invoke();
-            var first = Dances.Find(d => d.level == slot && d.unlockByDefault);
-            if (first != null) _equipdDances[slot] = first.id;
-        }
+        // public void Unequip(Dance.DanceLevel slot)
+        // {
+        //     if (_equipdDances.Remove(slot)) Changed?.Invoke();
+        //     var first = Dances.Find(d => d.level == slot && d.unlockByDefault);
+        //     if (first != null) _equipdDances[slot] = first.id;
+        // }
     }
 }

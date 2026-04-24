@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Levels/Level2.unity
     guid: 8b79995cc24254c78b7ebf15def6cadd
+  - enabled: 1
+    path: Assets/Scenes/DanceEquipMenu.unity
+    guid: cc5be87da282a4bb488d3e6d369565e4
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 53748946b722a4b7485fe7afe103361c, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
