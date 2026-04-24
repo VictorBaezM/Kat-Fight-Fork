@@ -17,7 +17,7 @@ namespace UI
     
         private void Awake()
         { 
-            foreach (var dance in danceLibrary.Dances)
+            foreach (var dance in danceLibrary.dances)
             {
                 var selectDance = Instantiate(selectDancePrefab, contentView);
                 selectDance.GetComponent<DanceSelect>().Setup(dance,player);
@@ -28,7 +28,15 @@ namespace UI
 
         public void OnBackClicked()
         {
-            SceneManager.LoadScene("MainMenu");
+            if (GameManager.Instance)
+            {
+                GameManager.Instance.SaveStateForTransition(false);
+                SceneManager.LoadScene(GameManager.Instance.ReturnSceneBuildIndex);
+            }
+            else
+            {
+                SceneManager.LoadScene("MainMenu");
+            }
         }
     }
     

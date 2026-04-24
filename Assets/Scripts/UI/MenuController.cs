@@ -1,3 +1,4 @@
+using Player;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -30,6 +31,28 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenDances()
     {
+        if (SceneManager.GetActiveScene().name != "MainMenu")
+        {
+            if (GameManager.Instance)
+            {
+                var player = FindFirstObjectByType<PlayerController>();
+                var exitPosition = player != null ? player.transform.position : transform.position;
+                var facing = player != null ? player.transform.forward : transform.forward;
+                facing.y = 0f;
+                facing.Normalize();
+                GameManager.Instance.SaveExitInfo(
+                    SceneManager.GetActiveScene().buildIndex,
+                    exitPosition,
+                    facing
+                );
+                GameManager.Instance.SaveStateForTransition(false);
+                
+                if (player != null)
+                {
+                    player.ClearInteractable();
+                }
+            }
+        };
         SceneManager.LoadScene("Scenes/DanceEquipMenu");
         Time.timeScale = 1f;
     }
