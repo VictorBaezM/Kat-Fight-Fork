@@ -8,32 +8,36 @@ namespace Dances
     [CreateAssetMenu(fileName = "DanceLibrary", menuName = "Kat Fight/Dance Library", order = 0)]
     public class DanceLibrary : ScriptableObject
     {
-        public List<Dance> Dances = new();
-        private readonly Dictionary<Dance.DanceLevel, string> _equipdDances = new();
-        
-        public int PlayerLevel { get; private set; }
+        public List<Dance> dances = new();
+        private readonly Dictionary<Dance.DanceLevel, string> _equippedDances = new();
+        private int _playerLevel;
+
         public event Action Changed;
 
-        public void Initialize(int playerLevel)
-        {
-            PlayerLevel = playerLevel;
-            _equipdDances.Clear();
+        private bool Initialized => _equippedDances.Count != 0;
 
-            foreach (Dance.DanceLevel slot in Enum.GetValues(typeof(Dance.DanceLevel)))
+
+        private void Initialize()
+        {
+            if (!Initialized)
             {
-                var first = Dances.Find(d => d.level == slot && d.unlockByDefault);
-                if (first != null) _equipdDances[slot] = first.id;
-            }
+                foreach (Dance.DanceLevel slot in Enum.GetValues(typeof(Dance.DanceLevel)))
+                {
+                    var first = dances.Find(d => d.level == slot && d.unlockByDefault);
+                    if (first != null) _equippedDances[slot] = first.id;
+                }
+            };
             Changed?.Invoke();
         }
 
-        public void SetPlayerLevel(int level)
+        private void SetPlayerLevel(int level)
         {
-            PlayerLevel = level;
+            _playerLevel = level;
         }
 
         private void OnEnable()
         {
+            Initialize();
             if (GameManager.Instance)
             {
                 GameManager.Instance.playerEvents.onPlayerLevelChange += SetPlayerLevel;
@@ -50,26 +54,26 @@ namespace Dances
 
         public Dance GetEquipped(Dance.DanceLevel slot)
         {
-            if (_equipdDances.TryGetValue(slot, out var id))
-            {
-                return Dances.Find(d => d.id == id);
-            }
-
-            return null;
+            return _equippedDances.TryGetValue(slot, out var id) ? dances.Find(d => d.id == id) : null;
         }
 
         public void Equip(Dance d)
         {
-            if (d == null || !d.IsUnlockedAt(PlayerLevel)) return;
-            _equipdDances[d.level] = d.id;
+            if (d == null || !d.IsUnlockedAt(_playerLevel)) return;
+            _equippedDances[d.level] = d.id;
             Changed?.Invoke();
         }
 
-        // public void Unequip(Dance.DanceLevel slot)
-        // {
-        //     if (_equipdDances.Remove(slot)) Changed?.Invoke();
-        //     var first = Dances.Find(d => d.level == slot && d.unlockByDefault);
-        //     if (first != null) _equipdDances[slot] = first.id;
-        // }
+        public void Unequip(Dance.DanceLevel slot)
+        {
+            if (_equippedDances.Remove(slot)) Changed?.Invoke();
+            var first = dances.Find(d => d.level == slot && d.unlockByDefault);
+            if (first != null) _equippedDances[slot] = first.id;
+        }
+
+        public bool IsUnlocked(Dance dance)
+        {
+            return dance.unlockByDefault || dance.unlockedAtLevel <= _playerLevel;
+        }
     }
 }

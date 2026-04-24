@@ -7385,7 +7385,6 @@ GameObject:
   - component: {fileID: 1954639552}
   - component: {fileID: 1954639551}
   - component: {fileID: 1954639550}
-  - component: {fileID: 1954639549}
   - component: {fileID: 1954639554}
   m_Layer: 0
   m_Name: Main Camera
@@ -7394,18 +7393,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1954639549
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1954639548}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46e190e721dea46eda17353d8855f234, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1954639550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8049,6 +8036,14 @@ PrefabInstance:
       propertyPath: feedbackPanel
       value: 
       objectReference: {fileID: 1891185182}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: tracks.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
+      propertyPath: 'tracks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: a2a97cf689cc9463081959a7807274ab, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

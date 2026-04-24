@@ -1,3 +1,5 @@
+using GameState;
+using Player;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -7,6 +9,7 @@ public class MainMenuController : MonoBehaviour
     public GameObject mainMenuPanel;
     public GameObject settingsPanel;
     public GameObject creditsPanel;
+    public GameStateHandler gameStateHandler;
 
     [Header("Gamepad Navigation - First Selected Buttons")]
     public GameObject mainMenuFirstSelected;
@@ -30,7 +33,9 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenDances()
     {
-        SceneManager.LoadScene("Scenes/DanceEquipMenu");
+        gameStateHandler.ReturnSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        
+        SceneManager.LoadScene("Scenes/DanceEquipMenu", LoadSceneMode.Single);
         Time.timeScale = 1f;
     }
 

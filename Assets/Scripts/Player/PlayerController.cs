@@ -1,10 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using Dances;
 using Unity.Cinemachine;
-using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -42,7 +40,7 @@ namespace Player
         [SerializeField] private float attackDebounceTime = 1f;
         [SerializeField] private DanceLibrary danceLibrary;
         [SerializeField] private bool ignoreMovement;
-        [SerializeField] private AnimatorController animatorController;
+        [SerializeField] private RuntimeAnimatorController animatorController;
 
         
         [Header("Components")] 
@@ -163,7 +161,7 @@ namespace Player
             var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>();
             _animatorOverrideController.GetOverrides(overrides);
             
-            for (int i = 0; i < overrides.Count; i++)
+            for (var i = 0; i < overrides.Count; i++)
             {
                 var key = overrides[i].Key;
                 var newClip = key.name switch
@@ -187,6 +185,8 @@ namespace Player
                 GameManager.Instance.playerEvents.onPlayerExperienceChange += OnExperienceChanged;
                 GameManager.Instance.playerEvents.onPlayerLevelChange += OnPlayerLevelChanged;
             }
+            
+            RebindDanceSlots();
         }
 
         private void OnDisable()

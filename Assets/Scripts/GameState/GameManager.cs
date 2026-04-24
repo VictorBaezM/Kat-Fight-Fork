@@ -88,7 +88,6 @@ public class GameManager : MonoBehaviour
         
 
         Instance = this;
-        danceLibrary.Initialize(0);
 
         playerEvents = new PlayerEvents();
         miscEvents = new MiscEvents();
