@@ -1,10 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using Dances;
 using Unity.Cinemachine;
-using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -42,7 +40,7 @@ namespace Player
         [SerializeField] private float attackDebounceTime = 1f;
         [SerializeField] private DanceLibrary danceLibrary;
         [SerializeField] private bool ignoreMovement;
-        [SerializeField] private AnimatorController animatorController;
+        [SerializeField] private RuntimeAnimatorController animatorController;
 
         
         [Header("Components")] 

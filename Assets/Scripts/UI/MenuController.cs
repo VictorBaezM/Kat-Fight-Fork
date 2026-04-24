@@ -1,3 +1,4 @@
+using GameState;
 using Player;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,6 +9,7 @@ public class MainMenuController : MonoBehaviour
     public GameObject mainMenuPanel;
     public GameObject settingsPanel;
     public GameObject creditsPanel;
+    public GameStateHandler gameStateHandler;
 
     [Header("Gamepad Navigation - First Selected Buttons")]
     public GameObject mainMenuFirstSelected;
@@ -31,29 +33,9 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenDances()
     {
-        if (SceneManager.GetActiveScene().name != "MainMenu")
-        {
-            if (GameManager.Instance)
-            {
-                var player = FindFirstObjectByType<PlayerController>();
-                var exitPosition = player != null ? player.transform.position : transform.position;
-                var facing = player != null ? player.transform.forward : transform.forward;
-                facing.y = 0f;
-                facing.Normalize();
-                GameManager.Instance.SaveExitInfo(
-                    SceneManager.GetActiveScene().buildIndex,
-                    exitPosition,
-                    facing
-                );
-                GameManager.Instance.SaveStateForTransition(false);
-                
-                if (player != null)
-                {
-                    player.ClearInteractable();
-                }
-            }
-        };
-        SceneManager.LoadScene("Scenes/DanceEquipMenu");
+        gameStateHandler.ReturnSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        
+        SceneManager.LoadScene("Scenes/DanceEquipMenu", LoadSceneMode.Single);
         Time.timeScale = 1f;
     }
 

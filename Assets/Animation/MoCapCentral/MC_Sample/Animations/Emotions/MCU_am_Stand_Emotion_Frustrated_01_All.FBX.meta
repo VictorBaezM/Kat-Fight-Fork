@@ -1051,6 +1051,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 291284
   packageName: MC Sample - Believable 3D Animations by MoCap Central
-  packageVersion: 1.2.0
-  assetPath: Assets/MoCapCentral/MC_Sample/Animations/Emotions/MCU_am_Stand_Emotion_Frustrated_01_All.FBX
-  uploadId: 835434
+  packageVersion: 1.2.1
+  assetPath: Assets/Animation/MoCapCentral/MC_Sample/Animations/Emotions/MCU_am_Stand_Emotion_Frustrated_01_All.FBX
+  uploadId: 896658

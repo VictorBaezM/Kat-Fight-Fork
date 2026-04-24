@@ -1,5 +1,6 @@
 using System;
 using Dances;
+using GameState;
 using Player;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,6 +15,7 @@ namespace UI
         [SerializeField] private Transform contentView;
         [SerializeField] private PlayerController player;
         [SerializeField] private EventSystem eventSystem;
+        [SerializeField] private GameStateHandler gameStateHandler;
     
         private void Awake()
         { 
@@ -28,15 +30,8 @@ namespace UI
 
         public void OnBackClicked()
         {
-            if (GameManager.Instance)
-            {
-                GameManager.Instance.SaveStateForTransition(false);
-                SceneManager.LoadScene(GameManager.Instance.ReturnSceneBuildIndex);
-            }
-            else
-            {
-                SceneManager.LoadScene("MainMenu");
-            }
+            SceneManager.LoadScene(gameStateHandler.ReturnSceneIndex, LoadSceneMode.Single);
+            Time.timeScale = 1f;
         }
     }
     
