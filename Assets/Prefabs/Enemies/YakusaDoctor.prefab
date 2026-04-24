@@ -1801,7 +1801,7 @@ MonoBehaviour:
   projectile: {fileID: 4415906021592500788, guid: b470ec5910e45984b888da4c745005b5, type: 3}
   projectile_speed: 11.42
   baragge_timer: 0.5
-  baragge_multiplier: 4
+  baragge_multiplier: 5
   start: 0
   tempo: 1
 --- !u!54 &5013290085966423526

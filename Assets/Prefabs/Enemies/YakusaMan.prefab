@@ -1347,7 +1347,7 @@ MonoBehaviour:
   aggro_range: 20
   attack_pattern: 7
   audio_player: {fileID: 742863726633711581}
-  bleed_amount: 10
+  bleed_amount: 2
   encounter_clip: {fileID: 8300000, guid: 6334959ffb1601441a60fd32c49fa5e9, type: 3}
   attack_clip: {fileID: 8300000, guid: fa6431f36f7eac64f8fc3b1e4118c450, type: 3}
   death_clip: {fileID: 8300000, guid: ced8c8ea89689b248baa43bee23e02a1, type: 3}
@@ -1373,10 +1373,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1c312274ccdc074692c54d1c89b54c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectile: {fileID: 8195639765025805449, guid: be657ea38873c5c408c0609fe1ca591c, type: 3}
+  projectile: {fileID: 2991572231334186731, guid: c62029c604d355649a5cd9458ee59d10, type: 3}
   projectile_speed: 5
   baragge_timer: 0.3
-  baragge_multiplier: 2
+  baragge_multiplier: 3
   start: 0
   tempo: 1
 --- !u!54 &5013290085966423526
