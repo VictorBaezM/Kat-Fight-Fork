@@ -1,6 +1,5 @@
 using UnityEngine;
 using TMPro;
-using System.Runtime.CompilerServices;
 
 public class TutorialController : MonoBehaviour
 {
@@ -55,7 +54,7 @@ public class TutorialController : MonoBehaviour
                         tutorialText.text = "Getting close with objects like this will trigger something.";
                         break;
                     case TutorialType.COLLECTIBLE:
-                        tutorialText.text = "Here's some catnip! Catnip will heal you. Yum!";
+                        tutorialText.text = "Here's some catnip! Catnip will give you a small amount of XP and heal you. Yum!";
                         break;
                     case TutorialType.ENEMY:
                         tutorialText.text =

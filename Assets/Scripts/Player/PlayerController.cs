@@ -99,7 +99,7 @@ namespace Player
         // used for enemy encounter
         public static event Action<bool, GameObject> OnCombatStateChanged;
 
-        private int _health = 100;
+        private int _health = 50;
 
         public int Health
         {
@@ -477,6 +477,7 @@ namespace Player
         {
             if (Dead || amount <= 0) return;
             Health += amount;
+            Debug.Log("Player health " + Health);
         }
 
         // Methods for OBJECTS to register themselves
