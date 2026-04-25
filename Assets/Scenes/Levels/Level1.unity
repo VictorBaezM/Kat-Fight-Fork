@@ -8808,6 +8808,10 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 0.39215687
       objectReference: {fileID: 0}
+    - target: {fileID: 4099347194907605830, guid: 364a46576df034abf8d7625d42f0101e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4772302907103423023, guid: 364a46576df034abf8d7625d42f0101e, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -9119,6 +9123,10 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 348731843}
+    - target: {fileID: 1774915403126784451, guid: 9d520b25d38354f8eb0a161025da47eb, type: 3}
+      propertyPath: countdownDuration
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3006120141161644616, guid: 9d520b25d38354f8eb0a161025da47eb, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -9378,6 +9386,10 @@ PrefabInstance:
       propertyPath: gameOverUI
       value: 
       objectReference: {fileID: 2071307033}
+    - target: {fileID: 5593439490639218885, guid: f3c108056ff12452189689cb3fde9bc8, type: 3}
+      propertyPath: nextLevelName
+      value: Level 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5593439490639218885, guid: f3c108056ff12452189689cb3fde9bc8, type: 3}
       propertyPath: patienceSlider
       value: 

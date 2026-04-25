@@ -2872,6 +2872,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1774915403126784451, guid: 9d520b25d38354f8eb0a161025da47eb, type: 3}
+      propertyPath: countdownDuration
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3006120141161644616, guid: 9d520b25d38354f8eb0a161025da47eb, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -6704,6 +6708,10 @@ PrefabInstance:
       propertyPath: gameOverUI
       value: 
       objectReference: {fileID: 392329353}
+    - target: {fileID: 5593439490639218885, guid: f3c108056ff12452189689cb3fde9bc8, type: 3}
+      propertyPath: nextLevelName
+      value: Level 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5593439490639218885, guid: f3c108056ff12452189689cb3fde9bc8, type: 3}
       propertyPath: patienceSlider
       value: 

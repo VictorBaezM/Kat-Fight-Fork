@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     public State CurrentState { get; private set; } = State.Playing;
 
     public string nextLevel;
+    public string nextLevelName;
     public GameObject bossPrefab;
     public Slider patienceSlider;
     public Boolean pacifist = true;
@@ -30,6 +31,7 @@ public class GameManager : MonoBehaviour
     [Header("UI References")]
     private GameObject victoryUI;
     private GameObject victoryUIAlternate;
+    private GameObject levelTransitionUI;
     [SerializeField] private GameObject gameOverUI;
     [SerializeField] private DanceLibrary danceLibrary;
     private readonly List<Enemy> _activeEnemies = new();
@@ -95,6 +97,7 @@ public class GameManager : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Instance.nextLevel = nextLevel;
+            Instance.nextLevelName = nextLevelName;
             Instance.bossPrefab = bossPrefab;
             Instance.patienceSlider = patienceSlider;
             Destroy(gameObject);
@@ -190,6 +193,7 @@ public class GameManager : MonoBehaviour
     public void RegisterVictoryUI(GameObject ui) => victoryUI = ui;
 
     public void RegisterVictoryUIAlternate(GameObject ui) => victoryUIAlternate = ui;
+    public void RegisterLevelTransitionUI(GameObject ui) => levelTransitionUI = ui;
 
     public void TriggerVictory()
     {
@@ -200,8 +204,7 @@ public class GameManager : MonoBehaviour
         if (!string.IsNullOrEmpty(nextLevel))
         {
             SaveStateForLevelTransition();
-            Time.timeScale = 0f;
-            StartCoroutine(LoadNextLevelAfterDelay(1.5f));
+            ShowLevelTransitionUI();
         }
         else
         {
@@ -236,6 +239,24 @@ public class GameManager : MonoBehaviour
 
         // Small delay so the death animation can play
         Invoke(nameof(ShowGameOverUI), 1.5f);
+    }
+
+    private void ShowLevelTransitionUI()
+    {
+        if (levelTransitionUI != null)
+        {
+            var transitionScript = levelTransitionUI.GetComponent<LevelTransitionUI>();
+            if (transitionScript != null)
+                transitionScript.SetNextLevelName(
+                    string.IsNullOrEmpty(nextLevelName) ? nextLevel : nextLevelName);
+            levelTransitionUI.SetActive(true);
+        }
+        FreezeAndUnlockCursor();
+    }
+
+    public void LoadNextLevel()
+    {
+        StartCoroutine(LoadNextLevelAfterDelay(0f));
     }
 
     private void ShowVictoryUI()
