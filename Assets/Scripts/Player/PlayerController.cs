@@ -477,7 +477,6 @@ namespace Player
         {
             if (Dead || amount <= 0) return;
             Health += amount;
-            Debug.Log("Player health " + Health);
         }
 
         // Methods for OBJECTS to register themselves
