@@ -9027,18 +9027,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: TutorialPanel
       objectReference: {fileID: 0}
-    - target: {fileID: 1640724223382276186, guid: a4baae8d535060bc7a08d628cca95fce, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3400243897375681861, guid: a4baae8d535060bc7a08d628cca95fce, type: 3}
-      propertyPath: m_TargetGraphic
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4141031156295407918, guid: a4baae8d535060bc7a08d628cca95fce, type: 3}
-      propertyPath: m_text
-      value: Tutorial
-      objectReference: {fileID: 0}
     - target: {fileID: 6352470300326496963, guid: a4baae8d535060bc7a08d628cca95fce, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -9117,14 +9105,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6352470300326496963, guid: a4baae8d535060bc7a08d628cca95fce, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8771771142037407176, guid: a4baae8d535060bc7a08d628cca95fce, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9172571689882080688, guid: a4baae8d535060bc7a08d628cca95fce, type: 3}
-      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
