@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 507f07876c21429682e56e9e0b481ee2, type: 3}
+  m_Name: CareAboutUs
+  m_EditorClassIdentifier: 
+  id: careAboutUs
+  displayName: Don't Care
+  level: 1
+  clip: {fileID: -6294964969110581267, guid: afab8d82b0e872d458b20e7ff6c66564, type: 3}
+  unlockByDefault: 0
+  unlockedAtLevel: 1
