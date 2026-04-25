@@ -8,6 +8,7 @@ public class TutorialPanel : MonoBehaviour
     public GameObject firstSelectedButton;
 
     public GameObject player;
+    public GameObject questManager;
 
     private void OnEnable()
     {
@@ -15,6 +16,7 @@ public class TutorialPanel : MonoBehaviour
         // AudioListener.pause = true;
 
         player.SetActive(false);
+        questManager.SetActive(false);
         SelectUIElement(firstSelectedButton);
     }
 
@@ -28,6 +30,7 @@ public class TutorialPanel : MonoBehaviour
     {
         gameObject.SetActive(false);
         player.SetActive(true); // Doing this so Cat doesnt start dancing when we click or press enter during tutorial
+        questManager.SetActive(true); // Same thing but the up button
     }
 
         private void SelectUIElement(GameObject element)
