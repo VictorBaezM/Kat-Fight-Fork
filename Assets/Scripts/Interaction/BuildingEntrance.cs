@@ -1,4 +1,3 @@
-using System.Collections;
 using GameState;
 using Player;
 using UnityEngine;
@@ -14,22 +13,12 @@ public class BuildingEntrance : MonoBehaviour, InterfaceInteractable
     [Header("Audio")]
     [SerializeField] private AudioClip doorSound;
 
-    [SerializeField] private float soundDelay = 0.5f;
-
-    private AudioSource _audioSource;
     private PlayerController _player;
 
     private void Start()
     {
         if (promptCanvas != null)
             promptCanvas.SetActive(false);
-
-        // Add an AudioSource at runtime if one isn't already on the object
-        _audioSource = GetComponent<AudioSource>();
-        if (_audioSource == null)
-            _audioSource = gameObject.AddComponent<AudioSource>();
-
-        _audioSource.playOnAwake = false;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -86,21 +75,19 @@ public class BuildingEntrance : MonoBehaviour, InterfaceInteractable
             _player = null;
         }
 
-        // Play the door sound, then load after a short delay
-        if (doorSound != null && _audioSource != null)
-        {
-            _audioSource.PlayOneShot(doorSound);
-            StartCoroutine(LoadSceneAfterDelay(soundDelay));
-        }
-        else
-        {
-            SceneManager.LoadScene(interiorScenePath);
-        }
+        if (doorSound != null)
+            PlaySoundAcrossScenes(doorSound);
+
+        SceneManager.LoadScene(interiorScenePath);
     }
 
-    private IEnumerator LoadSceneAfterDelay(float delay)
+    private void PlaySoundAcrossScenes(AudioClip clip)
     {
-        yield return new WaitForSeconds(delay);
-        SceneManager.LoadScene(interiorScenePath);
+        GameObject tempAudio = new GameObject("TempDoorSound");
+        AudioSource source = tempAudio.AddComponent<AudioSource>();
+        source.clip = clip;
+        source.Play();
+        DontDestroyOnLoad(tempAudio);
+        Destroy(tempAudio, clip.length);
     }
 }
