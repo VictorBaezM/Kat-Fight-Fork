@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour
     public string nextLevel;
     public GameObject bossPrefab;
     public Slider patienceSlider;
+    public Boolean pacifist = true;
     private GameObject _bossEnemy;
     [Header("UI References")] [SerializeField]
 
@@ -28,6 +29,7 @@ public class GameManager : MonoBehaviour
 
     [Header("UI References")]
     private GameObject victoryUI;
+    private GameObject victoryUIAlternate;
     [SerializeField] private GameObject gameOverUI;
     [SerializeField] private DanceLibrary danceLibrary;
     private readonly List<Enemy> _activeEnemies = new();
@@ -183,6 +185,8 @@ public class GameManager : MonoBehaviour
     public void RegisterGameOverUI(GameObject ui) => gameOverUI = ui;
     public void RegisterVictoryUI(GameObject ui) => victoryUI = ui;
 
+    public void RegisterVictoryUIAlternate(GameObject ui) => victoryUIAlternate = ui;
+
     public void TriggerVictory()
     {
         if (CurrentState != State.Playing) return;
@@ -232,7 +236,8 @@ public class GameManager : MonoBehaviour
 
     private void ShowVictoryUI()
     {
-        if (victoryUI != null) victoryUI.SetActive(true);
+        if (victoryUI != null && pacifist!=true) victoryUI.SetActive(true);
+        if (victoryUI != null && pacifist == true) victoryUIAlternate.SetActive(true);
         FreezeAndUnlockCursor();
     }
 
