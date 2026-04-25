@@ -44,14 +44,13 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
     {
         // Debug.Log($"You got {itemName}! That good stuff!");
 
-        Destroy(gameObject);
-
-        GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
         if (itemName == "Catnip")
         {
+            _player.Heal(25);
             GameManager.Instance.miscEvents.CatnipCollected();
         }
-        
+
+        GameManager.Instance.playerEvents.ExperienceGained(experienceReward);
         GameManager.Instance.miscEvents.PickedUpItem(itemName);
 
         if (_player != null)
@@ -59,5 +58,7 @@ public class Pickup : MonoBehaviour, InterfaceInteractable
             _player.ClearInteractable();
             _player = null;
         }
+
+        Destroy(gameObject);
     }
 }
