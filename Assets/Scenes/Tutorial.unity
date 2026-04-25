@@ -2914,6 +2914,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 631341451}
     - target: {fileID: 6892802605511351920, guid: 6bfe6a1cd4fea44759e6945c7ca01ae3, type: 3}
+      propertyPath: dialogueTree
+      value: 
+      objectReference: {fileID: 11400000, guid: 52394c399bcfb294e8eafd0a553abdba, type: 2}
+    - target: {fileID: 6892802605511351920, guid: 6bfe6a1cd4fea44759e6945c7ca01ae3, type: 3}
       propertyPath: onInteractTriggered.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
