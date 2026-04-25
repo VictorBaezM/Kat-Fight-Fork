@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PauseMenuController : MonoBehaviour
 {
+    public GameObject firstSelected;
+
     private InputAction pauseAction;
 
     private CanvasGroup cGroup;
@@ -36,6 +39,12 @@ public class PauseMenuController : MonoBehaviour
 
                 Time.timeScale = 0f;
                 AudioListener.pause = true;
+
+                if (firstSelected != null && EventSystem.current != null)
+                {
+                    EventSystem.current.SetSelectedGameObject(null);
+                    EventSystem.current.SetSelectedGameObject(firstSelected);
+                }
             }
         }
     }
