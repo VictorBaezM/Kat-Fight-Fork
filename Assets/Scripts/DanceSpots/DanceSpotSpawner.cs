@@ -31,10 +31,18 @@ public class DanceSpotSpawner : MonoBehaviour
     {
         _danceSpots = _danceSpots.Where((spot) => spot).ToList();
         _enemies = _enemies.Where((enemy) => enemy).ToList();
-        
+
+        if (!_lineRenderer.enabled)
+        {
+            foreach (var spot in _danceSpots)
+                if (spot) Destroy(spot.gameObject);
+            _danceSpots.Clear();
+            return;
+        }
+
         Enemy enemyTarget = _enemies.FirstOrDefault(enemy => enemy.GetComponent<EnemyStateMachine>().IsAttacking);
 
-        if (enemyTarget && Time.time >= _nextSpawnTime && _danceSpots.Count < 5 && _lineRenderer.enabled)
+        if (enemyTarget && Time.time >= _nextSpawnTime && _danceSpots.Count < 5)
         {
             var center = _drawCombatZone.center;
             var x = center.x + 
