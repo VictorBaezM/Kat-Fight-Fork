@@ -43,8 +43,8 @@ namespace Player
         [SerializeField] private bool ignoreMovement;
         [SerializeField] private RuntimeAnimatorController animatorController;
 
-        
-        [Header("Components")] 
+
+        [Header("Components")]
         private Animator _animator;
         private AudioSource _audioSource;
         private BackgroundMusicController _backgroundMusicController;
@@ -69,7 +69,7 @@ namespace Player
         private Vector2 _smoothedMotion;
         private Vector3 _airVelocity;
         private float _attackTimeout;
-        
+
         // Level and experience;
         private int _experience;
         private int _level;
@@ -99,7 +99,7 @@ namespace Player
         // used for enemy encounter
         public static event Action<bool, GameObject> OnCombatStateChanged;
 
-        private int _health = 50;
+        private int _health = 100;
 
         public int Health
         {
@@ -179,7 +179,7 @@ namespace Player
         {
             var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>();
             _animatorOverrideController.GetOverrides(overrides);
-            
+
             for (var i = 0; i < overrides.Count; i++)
             {
                 var key = overrides[i].Key;
@@ -196,7 +196,7 @@ namespace Player
 
             _animatorOverrideController.ApplyOverrides(overrides);
         }
-        
+
         private void OnEnable()
         {
             if (GameManager.Instance != null)
@@ -204,7 +204,7 @@ namespace Player
                 GameManager.Instance.playerEvents.onPlayerExperienceChange += OnExperienceChanged;
                 GameManager.Instance.playerEvents.onPlayerLevelChange += OnPlayerLevelChanged;
             }
-            
+
             RebindDanceSlots();
         }
 
@@ -316,7 +316,7 @@ namespace Player
             _animator.SetBool(Falling, isFalling);
             _animator.SetBool(Jumping, _jumping);
             _jumping = false;
-        } 
+        }
 
 
         private void OnAnimatorMove()
@@ -365,7 +365,7 @@ namespace Player
                     _attackTimeout = 0.5f;
                 }
 
-               
+
                 _move = value.Get<Vector2>();
             }
             else
