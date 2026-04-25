@@ -147,7 +147,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2127590228189502192}
   - component: {fileID: 7364967363088006615}
-  - component: {fileID: 9092129769734039991}
+  - component: {fileID: 1336443889454152079}
   m_Layer: 0
   m_Name: Catnip
   m_TagString: Untagged
@@ -193,7 +193,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.25
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &9092129769734039991
+--- !u!114 &1336443889454152079
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -207,7 +207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   promptCanvas: {fileID: 9070860189935443959}
   itemName: Catnip
-  experienceReward: 0
+  experienceReward: 10
 --- !u!1 &2092844994377784092
 GameObject:
   m_ObjectHideFlags: 0
