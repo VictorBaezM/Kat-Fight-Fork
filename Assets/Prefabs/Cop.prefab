@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 1371576959827501423}
   - component: {fileID: 3465071740050911447}
   - component: {fileID: 6892802605511351920}
+  - component: {fileID: 5350116485449234405}
   m_Layer: 0
   m_Name: Cop
   m_TagString: Untagged
@@ -156,6 +157,24 @@ MonoBehaviour:
   promptCanvas: {fileID: 2855269951630244521}
   dialogueUI: {fileID: 0}
   autoStartOnProximity: 0
+  onDialogueFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  onInteractTriggered:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &5350116485449234405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4412889346875029566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba8249803b0180847a99dd7438ff2ade, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8836296429186329408
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,8 +383,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c4798acab95bb4b8ebfa92a7b8ae68fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4231777788479925378}
   m_SourcePrefab: {fileID: 100100000, guid: c4798acab95bb4b8ebfa92a7b8ae68fd, type: 3}
+--- !u!1 &2832833825524165402 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c4798acab95bb4b8ebfa92a7b8ae68fd, type: 3}
+  m_PrefabInstance: {fileID: 3139385570558023243}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &4231777788479925378
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2832833825524165402}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7016e9f2068f87443b9d89723e7b43d5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &3178397803703726496 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c4798acab95bb4b8ebfa92a7b8ae68fd, type: 3}
