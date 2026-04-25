@@ -32,6 +32,7 @@ public class Enemy : MonoBehaviour
     public bool show_raycast = true;
     public Slider slider;
     public Slider patience_slider;
+    public GameObject patience_icon;
     public float speed = 10.0f;
     public float ray_vertical_adjust = 0.55f;
     public GameObject waypoints;
@@ -102,7 +103,13 @@ public class Enemy : MonoBehaviour
             return;
         }
         if (state_machine.getState() != State.Idle && patience <= 0)
-        {
+        {   
+            // remove the health bar and display the patience icon if enemy gets defeated by patience
+            if (slider != null)
+                slider.gameObject.SetActive(false);
+            if (patience_icon != null)
+                patience_icon.SetActive(true);
+        
             defeat();
             state_machine.giveUp();
         }
