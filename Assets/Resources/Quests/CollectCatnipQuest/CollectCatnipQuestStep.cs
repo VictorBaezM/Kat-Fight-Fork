@@ -20,6 +20,8 @@ public class CollectCatnipQuestStep : QuestStep
 
     private void OnDisable()
     {
+        if (GameManager.Instance == null || GameManager.Instance.miscEvents == null)
+            return;
         GameManager.Instance.miscEvents.onCatnipCollected -= CatnipCollected;
     }
 
