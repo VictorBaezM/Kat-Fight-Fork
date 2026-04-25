@@ -4420,6 +4420,34 @@ PrefabInstance:
       propertyPath: dialogueUI
       value: 
       objectReference: {fileID: 1571398929}
+    - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+      propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+      propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+      propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 628098208}
+    - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+      propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+      propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Interact
+      objectReference: {fileID: 0}
+    - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+      propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: QuestPoint, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+      propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4428,6 +4456,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1059251986}
   m_SourcePrefab: {fileID: 100100000, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+--- !u!114 &628098208 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1015783457944607754, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+  m_PrefabInstance: {fileID: 628098207}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059251981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6175031eb8c86a241a8cdd349c5ab10d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &638994497
 PrefabInstance:
   m_ObjectHideFlags: 0
