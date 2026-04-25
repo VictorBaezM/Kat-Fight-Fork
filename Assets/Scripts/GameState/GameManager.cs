@@ -69,7 +69,9 @@ public class GameManager : MonoBehaviour
     public bool HasStateToRestore { get; private set; }
 
     // ---- Level transition state ----
-    private int _savedPlayerLevel;
+    // GameManager is DontDestroyOnLoad, so these are the authoritative level/XP values
+    // across scene loads. PlayerLevelManager mirrors them on Start and writes back via events.
+    private int _savedPlayerLevel = 1;
     private int _savedPlayerExperience;
     private bool _isLevelTransition;
 
@@ -98,7 +100,6 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        
 
         Instance = this;
 
@@ -109,6 +110,9 @@ public class GameManager : MonoBehaviour
         playerEvents.onPlayerLevelChange += level => _savedPlayerLevel = level;
         playerEvents.onPlayerExperienceChange += xp => _savedPlayerExperience = xp;
 
+        // DontDestroyOnLoad only works on root GameObjects. In our scenes this prefab
+        // sits under a "Managers" parent, so we detach before persisting.
+        if (transform.parent != null) transform.SetParent(null, true);
         DontDestroyOnLoad(gameObject);
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
@@ -358,7 +362,7 @@ public class GameManager : MonoBehaviour
         _isInsideBuilding = false;
         _isLevelTransition = false;
         HasStateToRestore = false;
-        _savedPlayerLevel = 0;
+        _savedPlayerLevel = 1;
         _savedPlayerExperience = 0;
         nextLevel = null;
     }

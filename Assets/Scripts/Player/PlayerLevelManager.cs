@@ -38,11 +38,18 @@ public class PlayerLevelManager : MonoBehaviour
 
     private void Start()
     {
-        if (GameManager.Instance != null && GameManager.Instance.HasStateToRestore)
-        {
-            currentLevel = GameManager.Instance.SavedPlayerLevel;
-            currentExperience = GameManager.Instance.SavedPlayerExperience;
-        }
+        if (GameManager.Instance == null) return;
+
+        // Re-assert subscription: in the very first scene, OnEnable may have run before
+        // GameManager.Awake created playerEvents. Idempotent via paired -= / +=.
+        GameManager.Instance.playerEvents.onExperienceGained -= ExperienceGained;
+        GameManager.Instance.playerEvents.onExperienceGained += ExperienceGained;
+
+        // GameManager (DontDestroyOnLoad) holds the authoritative level/XP across scenes.
+        // Mirror its values unconditionally so every scene picks up the player's progression,
+        // not just the subset that routed through SaveStateFor*.
+        currentLevel = GameManager.Instance.SavedPlayerLevel;
+        currentExperience = GameManager.Instance.SavedPlayerExperience;
 
         GameManager.Instance.playerEvents.PlayerLevelChange(currentLevel);
         GameManager.Instance.playerEvents.PlayerExperienceChange(currentExperience);
