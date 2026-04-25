@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class TutorialPanel : MonoBehaviour
 {
@@ -8,15 +9,27 @@ public class TutorialPanel : MonoBehaviour
     public GameObject firstSelectedButton;
 
     public GameObject player;
-    public GameObject questManager;
+    private PlayerInput playerInput;
+
+    private void Awake()
+    {
+        // Grab the input component so we don't have to keep searching for it
+        if (player != null)
+        {
+            playerInput = player.GetComponent<PlayerInput>();
+        }
+    }
 
     private void OnEnable()
     {
         Time.timeScale = 0f;
         // AudioListener.pause = true;
 
-        player.SetActive(false);
-        questManager.SetActive(false);
+        if (playerInput != null)
+        {
+            playerInput.enabled = false;
+        }
+
         SelectUIElement(firstSelectedButton);
     }
 
@@ -29,8 +42,13 @@ public class TutorialPanel : MonoBehaviour
     public void CloseTutorial()
     {
         gameObject.SetActive(false);
-        player.SetActive(true); // Doing this so Cat doesnt start dancing when we click or press enter during tutorial
-        questManager.SetActive(true); // Same thing but the up button
+
+        // Doing this so Cat doesnt start dancing when we click or press enter during tutorial
+        // Also prevents quest log from showing up
+        if (playerInput != null)
+        {
+            playerInput.enabled = true;
+        }
     }
 
         private void SelectUIElement(GameObject element)

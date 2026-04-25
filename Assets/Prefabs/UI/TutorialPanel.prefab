@@ -546,7 +546,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   firstSelectedButton: {fileID: 5901421621823346706}
   player: {fileID: 0}
-  questManager: {fileID: 0}
 --- !u!1 &1685821563419946351
 GameObject:
   m_ObjectHideFlags: 0

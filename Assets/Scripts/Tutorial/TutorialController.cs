@@ -17,10 +17,11 @@ public class TutorialController : MonoBehaviour
     public TutorialType type;
     private TMP_Text tutorialText;
     private float timerCounter;
+    private bool hasTriggered = false;
 
     private void Start()
     {
-        if (tutorialPanel != null) tutorialText = tutorialPanel.transform.GetChild(0).GetComponent<TMP_Text>();
+        if (tutorialPanel != null) tutorialText = tutorialPanel.GetComponentInChildren<TMP_Text>(true);
     }
 
     private void Update()
@@ -38,6 +39,8 @@ public class TutorialController : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
+        if (hasTriggered) return;
+
         if (tutorialPanel != null)
             if (other.gameObject.name.Equals("CatPlayer"))
             {
@@ -65,7 +68,7 @@ public class TutorialController : MonoBehaviour
                         tutorialText.text = "?";
                         break;
                 }
-
+                hasTriggered = true;
                 timerCounter = 2;
             }
     }
