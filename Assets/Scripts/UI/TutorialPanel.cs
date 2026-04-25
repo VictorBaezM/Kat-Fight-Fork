@@ -14,7 +14,7 @@ public class TutorialPanel : MonoBehaviour
         Time.timeScale = 0f;
         // AudioListener.pause = true;
 
-        gameManager.SetActive(false);
+        player.SetActive(false);
         SelectUIElement(firstSelectedButton);
     }
 
