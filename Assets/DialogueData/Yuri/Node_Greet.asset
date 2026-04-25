@@ -12,12 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2e43bf1dfb794ddaaa0832d4e01f1dc, type: 3}
   m_Name: Node_Greet
   m_EditorClassIdentifier: 
-  speakerName: "\u3086\u308A\u3055\u3093"
-  dialogueText: "\u3053\u3093\u306B\u3061\u306F\uFF01\u732B\u3055\u3093\uFF01How
-    are you doing today? "
+  speakerName: Yuri
+  dialogueText: 'How are you doing today? '
   nextNode: {fileID: 0}
   choices:
-  - choiceLabel: "I'm alright. \u5143\u6C17\u3060\u3002"
+  - choiceLabel: I'm alright.
     nextNode: {fileID: 11400000, guid: ee66ab762d7c14a2f99ef01840db892b, type: 2}
-  - choiceLabel: "\u307E\u3042\u307E\u3042\u3002Could be better. "
+  - choiceLabel: 'Could be better. '
     nextNode: {fileID: 11400000, guid: dbecb502dbe174bffb5e01c1286530bf, type: 2}

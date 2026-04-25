@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2e43bf1dfb794ddaaa0832d4e01f1dc, type: 3}
   m_Name: Node_Oh
   m_EditorClassIdentifier: 
-  speakerName: "\u3086\u308A\u3055\u3093"
-  dialogueText: "Yeah... I left my sunglasses somwhere on one of the tables between
+  speakerName: Yuri
+  dialogueText: Yeah... I left my sunglasses somwhere on one of the tables between
     the buildings... but I couldn't find them and I can't leave because I'm working
-    right now. \u3042\u306E... \u304F\u305D\uFF01The sun is so bright out, I can't
-    see."
+    right now. The sun is so bright out, I can't see.
   nextNode: {fileID: 11400000, guid: c1f2e4565d02a470590eac20b0a3427e, type: 2}
   choices: []

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2e43bf1dfb794ddaaa0832d4e01f1dc, type: 3}
   m_Name: Node_Ok
   m_EditorClassIdentifier: 
-  speakerName: "\u3086\u308A\u3055\u3093"
-  dialogueText: "\u3059\u3054\u3044\uFF01That's great! However... I'm not so great."
+  speakerName: Yuri
+  dialogueText: That's great! However... I'm not so great.
   nextNode: {fileID: 0}
   choices:
   - choiceLabel: Oh?
