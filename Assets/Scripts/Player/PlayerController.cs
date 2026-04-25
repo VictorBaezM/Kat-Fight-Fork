@@ -428,8 +428,11 @@ namespace Player
             currentState = PlayerState.Exploring;
             combatZone.hideZone();
 
-            OnCombatStateChanged?.Invoke(false, _activeEnemy);
-            _activeEnemy = null;
+            if (_activeEnemy)
+            {
+                OnCombatStateChanged?.Invoke(false, _activeEnemy);
+                _activeEnemy = null;
+            }
         }
 
         private void OnAttack(InputValue value)

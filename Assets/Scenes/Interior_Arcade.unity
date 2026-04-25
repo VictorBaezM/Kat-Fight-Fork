@@ -3080,6 +3080,10 @@ PrefabInstance:
       propertyPath: m_text
       value: '[E] to Exit'
       objectReference: {fileID: 0}
+    - target: {fileID: 3394034826680471512, guid: 5e24343ca5d05495abfb1ca2420a1a47, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5177290064473356187, guid: 5e24343ca5d05495abfb1ca2420a1a47, type: 3}
       propertyPath: m_Name
       value: PressECanvas
@@ -6231,7 +6235,7 @@ MonoBehaviour:
   gameStateHandler: {fileID: 11400000, guid: 483dcc945158f456baedf04074134da4, type: 2}
   promptCanvas: {fileID: 957738546}
   doorSound: {fileID: 8300000, guid: 30b9bd549322e4e13a45f2133f94731d, type: 3}
-  soundDelay: 0.5
+  soundDelay: 1
 --- !u!65 &1877567879
 BoxCollider:
   m_ObjectHideFlags: 0
