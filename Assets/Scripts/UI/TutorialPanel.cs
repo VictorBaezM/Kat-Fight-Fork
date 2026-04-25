@@ -1,11 +1,18 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class TutorialPanel : MonoBehaviour
 {
+
+    [Header("Gamepad Navigation - First Selected Buttons")]
+    public GameObject firstSelectedButton;
+
     private void OnEnable()
     {
         Time.timeScale = 0f;
         // AudioListener.pause = true;
+
+        SelectUIElement(firstSelectedButton);
     }
 
     private void OnDisable()
@@ -14,8 +21,10 @@ public class TutorialPanel : MonoBehaviour
         // AudioListener.pause = false;
     }
 
-    public void CloseTutorial()
+        private void SelectUIElement(GameObject element)
     {
-        gameObject.SetActive(false);
+        if (element == null || EventSystem.current == null) return;
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(element);
     }
 }
