@@ -3731,6 +3731,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519082659}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &520208361 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7373457651486474411, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+  m_PrefabInstance: {fileID: 628098207}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &527354710
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4405,18 +4410,18 @@ PrefabInstance:
     - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
       propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 628098208}
+      objectReference: {fileID: 1059251991}
     - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
       propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
       propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Interact
+      value: OnInteract
       objectReference: {fileID: 0}
     - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
       propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: QuestPoint, Assembly-CSharp
+      value: YuriDialogHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8541722078038478406, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
       propertyPath: onDialogueFinished.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -4429,18 +4434,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 396719370468386172, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1059251986}
+    - targetCorrespondingSourceObject: {fileID: 396719370468386172, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1059251991}
+    - targetCorrespondingSourceObject: {fileID: 396719370468386172, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1059251990}
   m_SourcePrefab: {fileID: 100100000, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
---- !u!114 &628098208 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1015783457944607754, guid: 1655680343516433da8ae58a5e22a9f0, type: 3}
-  m_PrefabInstance: {fileID: 628098207}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1059251981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6175031eb8c86a241a8cdd349c5ab10d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &638994497
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6612,6 +6612,42 @@ MonoBehaviour:
   questInfoForPoint: {fileID: 11400000, guid: 761f90c564d754256bc606d2b4eaa06a, type: 2}
   startPoint: 1
   finishPoint: 1
+--- !u!95 &1059251990
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059251981}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1059251991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059251981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6400e9b60e99b404496725a5ae0e6df0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nextTree: {fileID: 11400000, guid: dc51b2a2d6e1440599303abf85b74860, type: 2}
+  glasses: {fileID: 520208361}
 --- !u!1001 &1070447512
 PrefabInstance:
   m_ObjectHideFlags: 0

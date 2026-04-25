@@ -154,7 +154,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6675907338909241854
 RectTransform:
   m_ObjectHideFlags: 0
@@ -286,6 +286,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bba5db5c3759f4320b4b35bb61de8482, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6280707463660543054}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bba5db5c3759f4320b4b35bb61de8482, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -9175420613813796834}
   m_SourcePrefab: {fileID: 100100000, guid: bba5db5c3759f4320b4b35bb61de8482, type: 3}
 --- !u!4 &1273430100161543904 stripped
 Transform:
@@ -304,7 +307,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1938783427236684890}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1e6ae8abd333f4e268beb35a534d3e6f, type: 3}
   m_Name: 
@@ -329,7 +332,21 @@ SphereCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Radius: 0.83
   m_Center: {x: 0, y: 0.0958201, z: 0}
+--- !u!114 &-9175420613813796834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938783427236684890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aed839d54983485ca2ea8943dbd305cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isFinished: 0
+  promptCanvas: {fileID: 2652909372833066967}

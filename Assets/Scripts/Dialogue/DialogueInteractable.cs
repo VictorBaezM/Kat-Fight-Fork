@@ -21,6 +21,8 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
     private PlayerController _playerInput;
     private bool _dialogueActive = false;
 
+    public DialogueTree DialogueTree => dialogueTree;
+    
     private void Start()
     {
         if (promptCanvas != null)
@@ -90,5 +92,10 @@ public class DialogueInteractable : MonoBehaviour, InterfaceInteractable
     {
         _dialogueActive = false;
         onDialogueFinished?.Invoke();
+    }
+
+    public void SetDialogueTree(DialogueTree tree)
+    {
+        dialogueTree = tree;
     }
 }
