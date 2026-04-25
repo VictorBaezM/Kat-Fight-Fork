@@ -17,5 +17,5 @@ MonoBehaviour:
   levelRequirement: 1
   questPrerequisites: []
   questStepPrefabs:
-  - {fileID: 4281022181851481660, guid: 437c98963da014e4cbab74c9f8a42173, type: 3}
+  - {fileID: 1938783427236684890, guid: 85260412612934338a50f0a1cda3d7be, type: 3}
   experienceReward: 1000

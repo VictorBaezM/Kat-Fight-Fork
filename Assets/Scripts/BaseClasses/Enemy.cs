@@ -73,6 +73,7 @@ public class Enemy : MonoBehaviour
         rigid_body = GetComponent<Rigidbody>();
         _uniqueId = BuildUniqueId();
         patience_slider = GameManager.Instance.patienceSlider;
+        patience_icon.SetActive(false);
         if (patience_slider != null)
             patience_slider.gameObject.SetActive(false);
         if (GameManager.Instance != null && GameManager.Instance.IsEnemyDefeated(_uniqueId))
@@ -108,8 +109,11 @@ public class Enemy : MonoBehaviour
             if (slider != null)
                 slider.gameObject.SetActive(false);
             if (patience_icon != null)
+            {
+                var rect = patience_icon.GetComponent<RectTransform>();
+                rect.localPosition = new Vector3(rect.localPosition.x, rect.localPosition.y-1.5f, rect.localPosition.z);
                 patience_icon.SetActive(true);
-        
+            }
             defeat();
             state_machine.giveUp();
         }

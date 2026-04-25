@@ -167,6 +167,7 @@ public class EnemyStateMachine : MonoBehaviour
 
     public void Kill()
     {
+        GameManager.Instance.pacifist = false;
         is_dying = true;
         enemy_animation.SetTrigger("Die");
         setState(State.Dying);
@@ -176,7 +177,7 @@ public class EnemyStateMachine : MonoBehaviour
 
     public void giveUp()
     {
-        enemy_animation.SetTrigger("Idle");
+        enemy_animation.SetTrigger("Die");
         setState(State.Idle);
         if (enemy.patience_slider != null)
             enemy.patience_slider.gameObject.SetActive(false);

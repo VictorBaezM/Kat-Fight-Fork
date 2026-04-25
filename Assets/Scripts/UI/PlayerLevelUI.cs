@@ -19,6 +19,16 @@ public class PlayerLevelUI : MonoBehaviour
         GameManager.Instance.playerEvents.onPlayerLevelChange += PlayerLevelChange;
     }
 
+    private void Start()
+    {
+        // Seed the UI from GameManager's cached values so a fresh scene shows the
+        // correct level/XP even if PlayerLevelManager's broadcast arrives later or
+        // was missed due to Awake-order races.
+        if (GameManager.Instance == null) return;
+        PlayerLevelChange(GameManager.Instance.SavedPlayerLevel);
+        PlayerExperienceChange(GameManager.Instance.SavedPlayerExperience);
+    }
+
     private void OnDisable() 
     {
         // Skip if GameManager already gone
