@@ -167,6 +167,7 @@ public class EnemyStateMachine : MonoBehaviour
 
     public void Kill()
     {
+        GameManager.Instance.pacifist = false;
         is_dying = true;
         enemy_animation.SetTrigger("Die");
         setState(State.Dying);
