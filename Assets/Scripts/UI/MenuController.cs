@@ -102,9 +102,14 @@ public class MainMenuController : MonoBehaviour
 
     public void QuitToTitle()
     {
-        Time.timeScale = 1f;
         AudioListener.pause = false;
-        SceneManager.LoadScene("Scenes/MainMenu");
+        if (GameManager.Instance != null)
+            GameManager.Instance.QuitToMainMenu();
+        else
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("Scenes/MainMenu");
+        }
     }
 
     public void QuitGame()
