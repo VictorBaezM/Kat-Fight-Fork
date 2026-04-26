@@ -229,13 +229,6 @@ namespace Player
 
         private void Update()
         {
-            // if (Keyboard.current.kKey.wasPressedThisFrame
-            //     && currentState == PlayerState.Fighting && _activeEnemy != null)
-            // {
-            //     var enemy = _activeEnemy.GetComponent<Enemy>();
-            //     if (enemy != null) enemy.life = 0;
-            // }
-
             // Stop all player motion when talking to something
             if (currentState == PlayerState.Interacting)
             {
