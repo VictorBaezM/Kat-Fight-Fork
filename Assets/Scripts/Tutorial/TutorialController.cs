@@ -9,7 +9,8 @@ public class TutorialController : MonoBehaviour
         PROXIMITY,
         ENEMY,
         COLLECTIBLE,
-        EXIT
+        EXIT,
+        QUEST
     }
 
     public GameObject tutorialPanel;
@@ -62,6 +63,9 @@ public class TutorialController : MonoBehaviour
                         break;
                     case TutorialType.EXIT:
                         tutorialText.text = "Got all that? Interact with this arcade machine and let's go!";
+                        break;
+                    case TutorialType.QUEST:
+                        tutorialText.text = "Some NPC's might have an Icon above their head! This means they might have a quest for you! Press Q or Up on the D-PAD to open up the Quest Log!";
                         break;
                     default:
                         tutorialText.text = "?";
