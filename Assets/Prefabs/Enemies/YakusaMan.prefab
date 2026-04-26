@@ -1451,7 +1451,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   projectile: {fileID: 2991572231334186731, guid: c62029c604d355649a5cd9458ee59d10, type: 3}
-  projectile_speed: 5
+  projectile_speed: 3
   baragge_timer: 0.3
   baragge_multiplier: 3
   start: 0
