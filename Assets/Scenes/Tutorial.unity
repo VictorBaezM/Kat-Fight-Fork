@@ -1824,6 +1824,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1095cbc4a045f4f58b987206f4c98f82, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1396904412}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1095cbc4a045f4f58b987206f4c98f82, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1890632241}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1095cbc4a045f4f58b987206f4c98f82, type: 3}
       insertIndex: -1
@@ -1834,9 +1837,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1095cbc4a045f4f58b987206f4c98f82, type: 3}
       insertIndex: -1
       addedObject: {fileID: 463473363}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1095cbc4a045f4f58b987206f4c98f82, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 463473366}
   m_SourcePrefab: {fileID: 100100000, guid: 1095cbc4a045f4f58b987206f4c98f82, type: 3}
 --- !u!1 &398390104
 GameObject:
@@ -2053,20 +2053,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2532215094185731904, guid: 1095cbc4a045f4f58b987206f4c98f82, type: 3}
---- !u!114 &463473366
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 463473357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8ac8d5c86933797d89b4d8f179ab75a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  tutorialPanel: {fileID: 820879751}
-  type: 4
 --- !u!1 &483480917
 GameObject:
   m_ObjectHideFlags: 0
@@ -7381,6 +7367,83 @@ MonoBehaviour:
   questInfoForPoint: {fileID: 11400000, guid: a56b2dc93a6af4306892312e2c2ce3e1, type: 2}
   startPoint: 1
   finishPoint: 0
+--- !u!1 &1890632240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1890632241}
+  - component: {fileID: 1890632244}
+  - component: {fileID: 1890632243}
+  - component: {fileID: 1890632242}
+  m_Layer: 0
+  m_Name: Sphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1890632241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1890632240}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 463473358}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1890632242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1890632240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8ac8d5c86933797d89b4d8f179ab75a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tutorialPanel: {fileID: 820879751}
+  type: 4
+--- !u!135 &1890632243
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1890632240}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &1890632244
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1890632240}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1891185182 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6805125804107453085, guid: 9dd4d2e71b04e73a8ae5ed7073b47ccf, type: 3}
