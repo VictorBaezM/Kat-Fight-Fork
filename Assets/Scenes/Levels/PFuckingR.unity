@@ -5963,12 +5963,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: tracks.Array.size
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: 'tracks.Array.data[0]'
       value: 
-      objectReference: {fileID: 8300000, guid: 1f853c0f6fd4c4b3fb8e83fd5abc984d, type: 3}
+      objectReference: {fileID: 8300000, guid: 64fb94d9bd2d5493fa83444ab7eeaa83, type: 3}
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: 'tracks.Array.data[1]'
       value: 
@@ -5976,7 +5976,7 @@ PrefabInstance:
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: 'tracks.Array.data[2]'
       value: 
-      objectReference: {fileID: 8300000, guid: 1f853c0f6fd4c4b3fb8e83fd5abc984d, type: 3}
+      objectReference: {fileID: 8300000, guid: e2c2583ecb2c54ee581160047f882dbd, type: 3}
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: 'tracks.Array.data[3]'
       value: 

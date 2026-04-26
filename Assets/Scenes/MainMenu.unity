@@ -2884,11 +2884,11 @@ PrefabInstance:
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: 'tracks.Array.data[0]'
       value: 
-      objectReference: {fileID: 8300000, guid: e2c2583ecb2c54ee581160047f882dbd, type: 3}
+      objectReference: {fileID: 8300000, guid: e44c21c216448c7b39fa55fc8ae57a4c, type: 3}
     - target: {fileID: 6245414428253311925, guid: f38af67a4982990bd8c890c6d6e6db14, type: 3}
       propertyPath: 'tracks.Array.data[1]'
       value: 
-      objectReference: {fileID: 8300000, guid: 6c614edbbf63441e7ab74ea267bda656, type: 3}
+      objectReference: {fileID: 8300000, guid: 5f681d514a5a14b7eafa28a58eeb0022, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
