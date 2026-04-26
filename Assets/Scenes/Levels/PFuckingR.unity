@@ -1083,6 +1083,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b70f8b23595a24d1dbf72f2faca2bd99, type: 3}
   m_PrefabInstance: {fileID: 103512993}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &114533396 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1981730784706551154, guid: 7ab1f35f2cb5a4d339f6fbf0cc9a74b9, type: 3}
+  m_PrefabInstance: {fileID: 1829464772566770512}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &126617448
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6445,6 +6456,10 @@ PrefabInstance:
       propertyPath: gameOverUI
       value: 
       objectReference: {fileID: 392329353}
+    - target: {fileID: 5593439490639218885, guid: f3c108056ff12452189689cb3fde9bc8, type: 3}
+      propertyPath: patienceSlider
+      value: 
+      objectReference: {fileID: 114533396}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
