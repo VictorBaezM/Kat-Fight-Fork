@@ -195,6 +195,14 @@ PrefabInstance:
       propertyPath: combatZone
       value: 
       objectReference: {fileID: 512045173}
+    - target: {fileID: 6830617959893249630, guid: cef8a9be72043f34bb0708f8c7172d0f, type: 3}
+      propertyPath: baragge_timer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6830617959893249630, guid: cef8a9be72043f34bb0708f8c7172d0f, type: 3}
+      propertyPath: projectile_speed
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7131790119723607779, guid: cef8a9be72043f34bb0708f8c7172d0f, type: 3}
       propertyPath: m_Name
       value: PatrollingEnemy
@@ -6376,6 +6384,18 @@ PrefabInstance:
       propertyPath: life
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 1621850544484412656, guid: b648a93e6358aaa42a0772720dec963c, type: 3}
+      propertyPath: baragge_timer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1621850544484412656, guid: b648a93e6358aaa42a0772720dec963c, type: 3}
+      propertyPath: projectile_speed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1621850544484412656, guid: b648a93e6358aaa42a0772720dec963c, type: 3}
+      propertyPath: baragge_multiplier
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3449588242384875295, guid: b648a93e6358aaa42a0772720dec963c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.5
@@ -8933,6 +8953,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6397445779156425888, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
+      propertyPath: projectile
+      value: 
+      objectReference: {fileID: 4415906021592500788, guid: b470ec5910e45984b888da4c745005b5, type: 3}
     - target: {fileID: 7131790119723607779, guid: 6735f15b6bb8de44f905e7447d489d8e, type: 3}
       propertyPath: m_Name
       value: CrossEnemy
