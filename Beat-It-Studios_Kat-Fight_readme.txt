@@ -79,7 +79,7 @@ A 3D rhythm-combat action game built in Unity where you play as a cat navigating
 
 | Asset | Contributor |
 |---|---|
-| `Betta Cat_Animations.fbx` — player character model | Victor Martinez |
+| `Betta Cat_Animations.fbx` — player character model | Sourced from [Sketchfab "Cartoon Cat" by Baydinman](https://sketchfab.com/3d-models/cartoon-cat-4a738eaed9d34547a3f5a705a0e37c6a) (CC BY 4.0); imported and integrated by Victor Martinez |
 | Enemy models (`CrossEnemy`, `CubeEnemy`, `YakusaMan`) | Victor Baez |
 | Cop NPC model | Victor Martinez |
 | City building meshes and props | Gabriel Amaral (sourced/placed) |
@@ -136,10 +136,15 @@ A 3D rhythm-combat action game built in Unity where you play as a cat navigating
 
 | Asset | Contributor |
 |---|---|
-| `Ether_Disco.mp3`, `Juniper.mp3`, `Living_Voyage.mp3`, `Lone_Harvest.mp3` — background music | Samuel Pak (sourced/integrated) |
+| `Ether_Disco.mp3`, `Juniper.mp3`, `Living_Voyage.mp3`, `Lone_Harvest.mp3` — background music | Kevin MacLeod (incompetech.com, CC BY 3.0); sourced/integrated by Samuel Pak |
+| `Loneliness.mp3` — background music | Late Night Dream 深夜の夢 future funk edit of Anri's "I Can't Stop The Loneliness"; sourced/integrated by Samuel Pak |
 | `Enemy_Encounter.mp3` — combat music | Samuel Pak |
+| `Door_Chime.wav` — door SFX | Sourced from [Mixkit](https://mixkit.co/free-sound-effects/doors/) (Mixkit Free SFX License); integrated by Victor Martinez |
+| `Parry.wav`, `Enemy_Attack.wav`, `Enemy_Death.wav`, `enemy_step.mp3`, `enemy_step2.mp3` — combat SFX | Sourced from Mixkit; integrated by Victor Baez |
 | `Footstep.mp3` | Victor Martinez |
 | `Cat Meow Death.mp3` | Victor Martinez |
+
+> Full third-party attribution list: see [CREDITS.md](CREDITS.md) at the project root.
 
 ### UI & Materials
 
@@ -158,7 +163,7 @@ A 3D rhythm-combat action game built in Unity where you play as a cat navigating
 ### Victor Martinez — `vmartinez43@gatech.edu`
 **Player, Animation & Scene Assembly**
 
-Built and animated the player character from the ground up. Created the cat model, rigged it with a full animation set including movement, attacks, damage, death, and multiple dance packs. Owned `PlayerController.cs` throughout the project (19 commits), implementing movement, rotation, attack logic, health/pickups, and player state management. Also co-authored the door trigger and interaction systems, fixed camera rotation bugs and audio issues, and assembled the Level 1 scene layout.
+Built and animated the player character. Imported the cat model (sourced from Sketchfab — see Manifest), rigged it with a full animation set including movement, attacks, damage, death, and multiple dance packs. Owned `PlayerController.cs` throughout the project (19 commits), implementing movement, rotation, attack logic, health/pickups, and player state management. Also co-authored the door trigger and interaction systems, fixed camera rotation bugs and audio issues, and assembled the Level 1 scene layout.
 
 ---
 
