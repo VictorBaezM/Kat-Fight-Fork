@@ -139,7 +139,7 @@ A 3D rhythm-combat action game built in Unity where you play as a cat navigating
 | `Ether_Disco.mp3`, `Juniper.mp3`, `Living_Voyage.mp3`, `Lone_Harvest.mp3` — background music | Kevin MacLeod (incompetech.com, CC BY 3.0); sourced/integrated by Samuel Pak |
 | `Loneliness.mp3` — background music | Late Night Dream 深夜の夢 future funk edit of Anri's "I Can't Stop The Loneliness"; sourced/integrated by Samuel Pak |
 | `Enemy_Encounter.mp3` — combat music | Samuel Pak |
-| `Door_Chime.wav` — door SFX | Sourced from [Mixkit](https://mixkit.co/free-sound-effects/doors/) (Mixkit Free SFX License); integrated by Victor Martinez |
+| `Door_Chime.wav` — door SFX | Sourced from [Mixkit](https://mixkit.co/free-sound-effects/doors/) (Mixkit Free SFX License); integrated by Gabriel Amaral |
 | `Parry.wav`, `Enemy_Attack.wav`, `Enemy_Death.wav`, `enemy_step.mp3`, `enemy_step2.mp3` — combat SFX | Sourced from Mixkit; integrated by Victor Baez |
 | `Footstep.mp3` | Victor Martinez |
 | `Cat Meow Death.mp3` | Victor Martinez |
