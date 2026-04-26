@@ -2343,6 +2343,40 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!95 &605541492
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605541489}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7016e9f2068f87443b9d89723e7b43d5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &605541493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605541489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba8249803b0180847a99dd7438ff2ade, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &654718047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3030,6 +3064,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 498461e89bff244f5be874f863748178, type: 3}
       insertIndex: -1
       addedObject: {fileID: 605541491}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 498461e89bff244f5be874f863748178, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 605541493}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 498461e89bff244f5be874f863748178, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 605541492}
   m_SourcePrefab: {fileID: 100100000, guid: 498461e89bff244f5be874f863748178, type: 3}
 --- !u!1 &835756840 stripped
 GameObject:
