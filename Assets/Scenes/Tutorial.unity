@@ -1117,6 +1117,83 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &261208116
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 261208117}
+  - component: {fileID: 261208121}
+  - component: {fileID: 261208119}
+  - component: {fileID: 261208118}
+  m_Layer: 0
+  m_Name: Sphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &261208117
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261208116}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1862575738}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &261208118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261208116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8ac8d5c86933797d89b4d8f179ab75a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tutorialPanel: {fileID: 820879751}
+  type: 5
+--- !u!135 &261208119
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261208116}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &261208121
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261208116}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &281129376
 GameObject:
   m_ObjectHideFlags: 0
@@ -2947,6 +3024,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3465071740050911447, guid: 6bfe6a1cd4fea44759e6945c7ca01ae3, type: 3}
+      propertyPath: m_Radius
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4412889346875029566, guid: 6bfe6a1cd4fea44759e6945c7ca01ae3, type: 3}
       propertyPath: m_Name
       value: Cop
@@ -2993,13 +3074,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1371576959827501423, guid: 6bfe6a1cd4fea44759e6945c7ca01ae3, type: 3}
       insertIndex: 0
       addedObject: {fileID: 641600503}
+    - targetCorrespondingSourceObject: {fileID: 1371576959827501423, guid: 6bfe6a1cd4fea44759e6945c7ca01ae3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 261208117}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4412889346875029566, guid: 6bfe6a1cd4fea44759e6945c7ca01ae3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1862575739}
-    - targetCorrespondingSourceObject: {fileID: 4412889346875029566, guid: 6bfe6a1cd4fea44759e6945c7ca01ae3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1862575743}
   m_SourcePrefab: {fileID: 100100000, guid: 6bfe6a1cd4fea44759e6945c7ca01ae3, type: 3}
 --- !u!114 &695102180 stripped
 MonoBehaviour:
@@ -7300,20 +7381,6 @@ MonoBehaviour:
   questInfoForPoint: {fileID: 11400000, guid: a56b2dc93a6af4306892312e2c2ce3e1, type: 2}
   startPoint: 1
   finishPoint: 0
---- !u!114 &1862575743
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1862575735}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8ac8d5c86933797d89b4d8f179ab75a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  tutorialPanel: {fileID: 820879751}
-  type: 5
 --- !u!1 &1891185182 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6805125804107453085, guid: 9dd4d2e71b04e73a8ae5ed7073b47ccf, type: 3}
